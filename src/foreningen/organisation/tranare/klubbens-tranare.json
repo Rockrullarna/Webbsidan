@@ -1,6 +1,6 @@
 {
   "meta": {
-    "senastUppdaterad": "2026-09-11",
+    "senastUppdaterad": "2026-09-24",
     "notes": "Lista över huvudtränare, tränare, assistenter och hjälpdansare. En person kan ha flera roller i flera sektioner. Editera gärna nedan.",
     "sektioner": [
       "Barndans",
@@ -483,7 +483,6 @@
     {
       "id": "johan-therus",
       "name": "Johan Thérus",
-      "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
         {
@@ -501,6 +500,10 @@
         {
           "section": "Fox",
           "role": "Assistent"
+        },
+        {
+          "section": "Fox",
+          "role": "Socialdans"
         }
       ]
     },

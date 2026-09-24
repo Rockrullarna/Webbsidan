@@ -2,7 +2,7 @@
   $header_title = "Tränare - Organisation - Föreningen";
   $header_description = "Klubbens tränare, assistenter och hjälpdansare inom Barndans, Bugg, Fox och West Coast Swing";
 
-  $page_updated = "2026-09-11 16:58";
+  $page_updated = "2026-09-24 21:47";
   $page_url = "/foreningen/organisation/tranare";
   $page_contact_name = "Tränare";
   $page_contact_email = "info@rockrullarna.se";
@@ -10,7 +10,7 @@
   $trainerCatalogFile = __DIR__ . DIRECTORY_SEPARATOR . 'klubbens-tranare.json';
   $trainer_sections = ['Barndans', 'Bugg', 'Fox', 'West Coast Swing'];
   $trainer_meta = [
-    'senastUppdaterad' => '',
+    'senastUppdaterad' => '2026-09-24',
     'notes' => '',
   ];
   $trainer_section_links = [
