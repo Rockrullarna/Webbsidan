@@ -54,10 +54,15 @@ include_once '../includes/header.php';
         <?php } ?>
         <h1 id="news-post-heading"><?= htmlspecialchars($postTitle, ENT_QUOTES, 'UTF-8') ?></h1>
         <p class="rr-news-post-meta">
-          <span><?= htmlspecialchars(rrPostsFormatDateTime((string) $post['published_at']), ENT_QUOTES, 'UTF-8') ?></span>
+          <time datetime="<?= htmlspecialchars(date(DATE_ATOM, strtotime((string) $post['published_at']) ?: time()), ENT_QUOTES, 'UTF-8') ?>">
+            <?= htmlspecialchars(rrPostsFormatDateTime((string) $post['published_at']), ENT_QUOTES, 'UTF-8') ?>
+          </time>
           <span>•</span>
-          <span><?= htmlspecialchars((string) $post['author'], ENT_QUOTES, 'UTF-8') ?></span>
+          <span>Av <?= htmlspecialchars((string) $post['author'], ENT_QUOTES, 'UTF-8') ?></span>
         </p>
+        <?php if (!empty($post['excerpt'])) { ?>
+          <p class="rr-news-post-lead"><?= htmlspecialchars((string) $post['excerpt'], ENT_QUOTES, 'UTF-8') ?></p>
+        <?php } ?>
       </header>
 
       <?php if ($postImage !== '') { ?>

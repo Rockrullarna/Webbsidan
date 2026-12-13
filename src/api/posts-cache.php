@@ -187,11 +187,91 @@ function rrPostsRenderBody(array $post): string
 
     $html = trim((string) ($post['content_html'] ?? ''));
     if ($html !== '') {
-        return strip_tags($html, '<p><br><strong><em><ul><ol><li><h2><h3><blockquote><a>');
+        return rrPostsSanitizeHtml($html);
     }
 
     $plain = trim((string) ($post['content'] ?? ''));
     return '<p>' . nl2br(htmlspecialchars($plain, ENT_QUOTES, 'UTF-8')) . '</p>';
+}
+
+function rrPostsSanitizeHtml(string $html): string
+{
+    $document = new DOMDocument('1.0', 'UTF-8');
+    $previousErrorSetting = libxml_use_internal_errors(true);
+    $document->loadHTML(
+        '<?xml encoding="UTF-8"><div id="rr-post-content">' . $html . '</div>',
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+    );
+    libxml_clear_errors();
+    libxml_use_internal_errors($previousErrorSetting);
+
+    $container = $document->getElementById('rr-post-content');
+    if ($container === null) {
+        return '';
+    }
+
+    $allowedTags = [
+        'a', 'blockquote', 'br', 'code', 'del', 'em', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+        'hr', 'i', 'li', 'ol', 'p', 'pre', 's', 'strong', 'table', 'tbody', 'td', 'th',
+        'thead', 'tr', 'u', 'ul',
+    ];
+    $removeWithContent = ['iframe', 'object', 'script', 'style', 'svg'];
+
+    $sanitizeNode = static function (DOMNode $node) use (&$sanitizeNode, $allowedTags, $removeWithContent): void {
+        foreach (iterator_to_array($node->childNodes) as $child) {
+            if ($child instanceof DOMElement) {
+                $tagName = strtolower($child->tagName);
+                if (in_array($tagName, $removeWithContent, true)) {
+                    $node->removeChild($child);
+                    continue;
+                }
+
+                $sanitizeNode($child);
+                if (!in_array($tagName, $allowedTags, true)) {
+                    while ($child->firstChild !== null) {
+                        $node->insertBefore($child->firstChild, $child);
+                    }
+                    $node->removeChild($child);
+                    continue;
+                }
+
+                foreach (iterator_to_array($child->attributes) as $attribute) {
+                    if ($tagName !== 'a' || $attribute->name !== 'href' || !rrPostsIsSafeLink($attribute->value)) {
+                        $child->removeAttribute($attribute->name);
+                    }
+                }
+            } else {
+                $sanitizeNode($child);
+            }
+        }
+    };
+
+    $sanitizeNode($container);
+    $result = '';
+    foreach ($container->childNodes as $child) {
+        $result .= $document->saveHTML($child);
+    }
+
+    return $result;
+}
+
+function rrPostsIsSafeLink(string $url): bool
+{
+    $url = trim($url);
+    if ($url === '' || str_starts_with($url, '//')) {
+        return false;
+    }
+
+    if (str_starts_with($url, '/') || str_starts_with($url, '#')) {
+        return true;
+    }
+
+    $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+    if ($scheme === '') {
+        return !str_contains($url, ':');
+    }
+
+    return in_array($scheme, ['http', 'https', 'mailto'], true);
 }
 
 function rrPostsLoadSourcePayload(): array

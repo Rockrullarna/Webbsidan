@@ -35,3 +35,6 @@ Noteringar:
 - `id` är valfritt (skapas automatiskt från slug/titel om det saknas).
 - Publiceringstid kan anges som `published_at`, `publishedAt`, `publish_at`, `publishAt`, `published`, `datetime` eller `date`.
 - Inlägg med framtida publiceringstid visas automatiskt först när tiden har passerat.
+- För rik text kan inlägg använda `content_html`. Tillåtna format är bland annat rubriker (`h1`–`h6`), fetstil, kursiv, understrykning, listor, citat, tabeller, länkar och kodblock. Innehållet saneras före visning; HTML-attribut och osäkra länkar tas bort.
+
+Administrationsgränssnittet för att skapa och redigera inlägg ligger i det separata privata projektet [Webbsidan-privat](https://github.com/Rockrullarna/Webbsidan-privat). Den här webbplatsen visar data därifrån och definierar det säkra format som rich-text-redigeraren kan spara.
