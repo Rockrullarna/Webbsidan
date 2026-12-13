@@ -1,0 +1,101 @@
+{
+  "Styrelse": {
+    "Firmatecknare": [],
+    "Ordförande": [],
+    "Vice ordförande": [],
+    "Ledamot": [],
+    "Suppleant": [],
+    "Sekreterare": [],
+    "Kassör": []
+  },
+  "Valberedning": {
+    "Ordförande": [],
+    "Ledamot": [],
+    "Roll ej angiven": []
+  },
+  "Revisor": {
+    "Revisor": ["Karl-Erik Wallin", "Kjell Englund"],
+    "Revisorersättare": ["Jonas Stenström", "Maria Carneland"]
+  },
+  "Danskommitté": {
+    "Danskommitté": [],
+    "Danskommittéansvarig": [],
+    "Tränar- och utbildningsansvarig": [],
+    "Kursadministratör": [],
+    "Marknadsföringsansvarig (sociala media)": [],
+    "Tävlingsansvarig": [],
+    "Tävlingsverksamhet": [],
+    "Socialdansansvarig": [],
+    "Socialdans": [],
+    "Musikansvarig": [],
+    "Huvudtränare": [],
+    "Tränare": [],
+    "Assistent": [],
+    "Hjälpdansare": []
+  },
+  "Ungdomskommitté": {
+    "Ungdomskommitté": ["Nellie Modin", "Emma Elfström"],
+    "Ungdomskommittéansvarig": [],
+    "Genomförandegrupp": []
+  },
+  "Teknikkommitté": {
+    "Teknikkommitté": [],
+    "Teknikkommittéansvarig": [],
+    "Genomförandegrupp": []
+  },
+  "Festkommitté": {
+    "Festkommitté": ["Anna Gahm"],
+    "Festkommittéansvarig": [],
+    "Genomförandegrupp": []
+  },
+  "Föreningsgemensamma roller": {
+    "Rollutbildningsansvarig": [],
+    "Bidragsansvarig": [],
+    "Marknadsföringsansvarig": [],
+    "Lokalansvarig": [],
+    "Dataskyddsombud": [],
+    "Café och receptionsansvarig": []
+  },
+  "Övriga kommittéer": {
+    "Ekonomikommitté": ["Helena Luthman", "Jonas Arvidson"],
+    "Ekonomikommitté – kassör och sammankallande": ["Helena Luthman"],
+    "Eventkommitté": ["Emil Schyman", "Jonas Arvidson"],
+    "Tävlingskommitté": ["Pernilla Söderqvist", "Jens Wiklund", "Elin Nordeman"],
+    "Marknadsföringskommitté": ["Nellie Modin", "Stefan Ericsson", "Jens Wiklund", "Jonas Arvidson"],
+    "Kursadministrationskommitté": ["Thomas Modin", "Elin Östlund", "Jonas Arvidson", "Sara Sjöström"],
+    "Socialdanskommitté": ["Thomas Modin", "Ulrika Aronsson", "David Pilblad", "Maria R Holm"],
+    "Musikkommitté": ["Jens Wiklund", "Jonas Arvidson", "Sara Sjöström"]
+  },
+  "Sektioner": {
+    "Bugg": {
+      "Danskommitté": ["Linnea Sohlberg Modin", "Stefan Ericsson", "Thomas Modin", "Pernilla Söderqvist", "Nellie Modin"],
+      "Danskommittéansvarig": ["Linnea Sohlberg Modin", "Stefan Ericsson"],
+      "Tränar- och utbildningsansvarig": ["Thomas Modin"],
+      "Kursadministratör": ["Thomas Modin"],
+      "Marknadsföringsansvarig (sociala media)": ["Nellie Modin", "Stefan Ericsson"],
+      "Tävlingsansvarig": ["Pernilla Söderqvist"],
+      "Socialdansansvarig": ["Thomas Modin"]
+    },
+    "Fox": {
+      "Danskommitté": ["Jens Wiklund", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Jonas Arvidson", "Åsa Nyström"],
+      "Danskommittéansvarig": ["Jens Wiklund"],
+      "Tränar- och utbildningsansvarig": ["Jens Wiklund"],
+      "Kursadministratör": ["Elin Östlund", "Jonas Arvidson"],
+      "Marknadsföringsansvarig (sociala media)": ["Jens Wiklund", "Jonas Arvidson"],
+      "Tävlingsansvarig": ["Jens Wiklund"],
+      "Socialdansansvarig": ["Ulrika Aronsson"],
+      "Musikansvarig": ["Jens Wiklund"]
+    },
+    "West Coast Swing": {
+      "Danskommitté": ["Sara Sjöström", "Jonas Arvidson", "Elin Nordeman", "Regina Holmberg"],
+      "Danskommittéansvarig": ["Sara Sjöström"],
+      "Tränar- och utbildningsansvarig": ["Sara Sjöström", "Jonas Arvidson"],
+      "Kursadministratör": ["Sara Sjöström", "Jonas Arvidson"],
+      "Marknadsföringsansvarig (sociala media)": ["Jonas Arvidson"],
+      "Tävlingsansvarig": ["Elin Nordeman"],
+      "Socialdansansvarig": ["Regina Holmberg"],
+      "Musikansvarig": ["Jonas Arvidson", "Sara Sjöström"]
+    },
+    "Barndans": {}
+  }
+}
