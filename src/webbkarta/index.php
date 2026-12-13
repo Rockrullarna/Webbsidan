@@ -100,7 +100,8 @@
                   <li><a href="/foreningen/organisation/tidigare-styrelser" title="Tidigare styrelser">Tidigare styrelser</a></li>
                   <li><a href="/foreningen/organisation/valberedningen" title="Valberedningen">Valberedningen</a></li>
                   <li><a href="/foreningen/organisation/revisorer" title="Revisorer">Revisorer</a></li>
-                  <li><a href="/foreningen/organisation/tranare" title="Tränare i klubben">Tränare i klubben</a></li>
+                  <li><a href="/foreningen/organisation/personer" title="Personer i föreningen">Personer i föreningen</a></li>
+                  <li><a href="/foreningen/organisation/tranare" title="Tränare och assistenter">Tränare och assistenter</a></li>
                 </ul>
               </li>
               <li><a href="/foreningen/medlemsrabatter" title="Medlemsrabatter">Medlemsrabatter</a></li>
