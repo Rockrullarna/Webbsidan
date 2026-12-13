@@ -86,6 +86,11 @@ Bra att känna till:
 .\dev-scripts\clear-cache.ps1 -Rebuild
 ```
 
+## Personer och roller
+Översikten på `/foreningen/organisation/personer` hämtar styrelse, valberedning och tränare från deras respektive JSON-filer i `src/foreningen/organisation/`. För valberedningen kan fältet `role` vara `Ordförande` eller `Ledamot`; saknas det visas personen med rollen ej angiven.
+
+Övriga uppdrag och revisorer underhålls i `src/foreningen/organisation/personer/roller.json`. Lägg personnamn i listan för önskad roll; en tom lista visas som ”Vakant”. Danskommitténs möjliga roller finns under `Danskommitté`, medan personerna fördelas under respektive dansstil i `Sektioner`, exempelvis `"Bugg": { "Danskommittéansvarig": ["Förnamn Efternamn"] }`. Tränaruppdrag hanteras fortsatt i `tranare/klubbens-tranare.json`. Samma person kan förekomma i flera roller.
+
 ## Dokumentation / wiki
 
 Samlad projektdokumentation finns i [wiki/ReadMe.md](wiki/ReadMe.md).

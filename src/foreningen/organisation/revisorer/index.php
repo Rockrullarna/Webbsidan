@@ -7,6 +7,8 @@
   $page_contact_name = "Revisorerna";
   $page_contact_email = "ekonomi@rockrullarna.se";
 
+  $roles = json_decode((string) file_get_contents(__DIR__ . '/../personer/roller.json'), true);
+
   include_once '../../../includes/header.php'
 ?>
     <div class="rr-page-shell rr-association-page">
@@ -41,10 +43,11 @@
           <p>Revisorerna ska även granska att styrelsen följer föreningens stadgar och de beslut som årsmötet fattat.</p>
         </div>
         <ul class="rr-association-inline-list">
-          <li><strong>Revisor (1 år):</strong> Karl-Erik Wallin</li>
-          <li><strong>Revisor (1 år):</strong> Kjell Englund</li>
-          <li><strong>Revisorersättare (1 år):</strong> Jonas Stenström</li>
-          <li><strong>Revisorersättare (1 år):</strong> Maria Carneland</li>
+          <?php foreach (['Revisor', 'Revisorersättare'] as $role) { ?>
+            <?php foreach (($roles['Revisor'][$role] ?? []) as $name) { ?>
+              <li><strong><?php echo htmlspecialchars($role, ENT_QUOTES, 'UTF-8'); ?> (1 år):</strong> <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></li>
+            <?php } ?>
+          <?php } ?>
         </ul>
       </section>
     </div>
