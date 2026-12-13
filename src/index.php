@@ -395,7 +395,7 @@
                       <div>
                         <h3 id="news-home-<?= htmlspecialchars((string) $newsPost['id'], ENT_QUOTES, 'UTF-8') ?>" class="rr-event-card-title"><?= htmlspecialchars((string) $newsPost['title'], ENT_QUOTES, 'UTF-8') ?></h3>
                         <small class="rr-event-card-meta">
-                          <?= htmlspecialchars(rrPostsFormatDate((string) $newsPost['published_at']), ENT_QUOTES, 'UTF-8') ?>
+                          <?= htmlspecialchars(rrPostsFormatDateTime((string) $newsPost['published_at']), ENT_QUOTES, 'UTF-8') ?>
                           •
                           <?= htmlspecialchars((string) $newsPost['author'], ENT_QUOTES, 'UTF-8') ?>
                           <?php if (!empty($newsPost['is_featured'])) { ?>

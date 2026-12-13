@@ -144,8 +144,8 @@ function rrPostsGetRelated(array $posts, array $currentPost, int $limit = 3): ar
 
 function rrPostsFormatDate(string $date): string
 {
-    $timestamp = strtotime($date);
-    if ($timestamp === false) {
+    $timestamp = rrPostsParseTimestamp($date);
+    if ($timestamp === null) {
         return $date;
     }
 
@@ -166,6 +166,16 @@ function rrPostsFormatDate(string $date): string
 
     $month = $months[(int) date('n', $timestamp)] ?? date('m', $timestamp);
     return date('j', $timestamp) . ' ' . $month . ' ' . date('Y', $timestamp);
+}
+
+function rrPostsFormatDateTime(string $date): string
+{
+    $timestamp = rrPostsParseTimestamp($date);
+    if ($timestamp === null) {
+        return $date;
+    }
+
+    return rrPostsFormatDate($date) . ' kl. ' . date('H:i', $timestamp);
 }
 
 function rrPostsRenderBody(array $post): string
@@ -285,11 +295,6 @@ function rrPostsWriteCache(string $cacheFile, string $sourceHash, array $posts):
 
 function rrPostsNormalizePost(array $post): ?array
 {
-    $id = trim((string) ($post['id'] ?? $post['post_id'] ?? ''));
-    if ($id === '') {
-        return null;
-    }
-
     $isPublished = rrPostsReadBool($post['is_published'] ?? null, true);
     $status = mb_strtolower(trim((string) ($post['status'] ?? '')), 'UTF-8');
     if ($status !== '' && $status !== 'published' && $status !== 'publish') {
@@ -301,15 +306,23 @@ function rrPostsNormalizePost(array $post): ?array
     }
 
     $title = trim((string) ($post['title'] ?? 'Untitled'));
+    $publishedAt = rrPostsNormalizeDate(rrPostsExtractPublishedAtRaw($post));
+    if (rrPostsParseTimestamp($publishedAt) > time()) {
+        return null;
+    }
+
     $slug = trim((string) ($post['slug'] ?? ''));
     if ($slug === '') {
-        $slug = rrPostsSlugify($title !== '' ? $title : $id);
+        $slug = rrPostsSlugify($title !== '' ? $title : $publishedAt);
+    }
+
+    $id = trim((string) ($post['id'] ?? $post['post_id'] ?? ''));
+    if ($id === '') {
+        $id = $slug !== '' ? $slug : rrPostsSlugify($title . '-' . $publishedAt);
     }
 
     $categories = rrPostsNormalizeCategories($post['categories'] ?? $post['category'] ?? []);
     $category = $categories[0] ?? '';
-
-    $publishedAt = rrPostsNormalizeDate((string) ($post['published_at'] ?? $post['date'] ?? ''));
     $contentMarkdown = trim((string) ($post['content_markdown'] ?? $post['markdown'] ?? ''));
     $contentHtml = trim((string) ($post['content_html'] ?? ''));
     $content = trim((string) ($post['content'] ?? $post['body'] ?? ''));
@@ -338,6 +351,18 @@ function rrPostsNormalizePost(array $post): ?array
     ];
 }
 
+function rrPostsExtractPublishedAtRaw(array $post): string
+{
+    $keys = ['published_at', 'publishedAt', 'publish_at', 'publishAt', 'published', 'datetime', 'date'];
+    foreach ($keys as $key) {
+        if (array_key_exists($key, $post)) {
+            return (string) $post[$key];
+        }
+    }
+
+    return '';
+}
+
 function rrPostsNormalizeCategories($input): array
 {
     if (is_string($input)) {
@@ -361,12 +386,32 @@ function rrPostsNormalizeCategories($input): array
 
 function rrPostsNormalizeDate(string $date): string
 {
-    $timestamp = strtotime($date);
-    if ($timestamp === false) {
+    $timestamp = rrPostsParseTimestamp($date);
+    if ($timestamp === null) {
         return date('Y-m-d H:i:s');
     }
 
     return date('Y-m-d H:i:s', $timestamp);
+}
+
+function rrPostsParseTimestamp(string $date): ?int
+{
+    $value = trim($date);
+    if ($value === '') {
+        return null;
+    }
+
+    if (is_numeric($value)) {
+        return (int) $value;
+    }
+
+    try {
+        $timezone = new DateTimeZone('Europe/Stockholm');
+        $dateTime = new DateTimeImmutable($value, $timezone);
+        return $dateTime->getTimestamp();
+    } catch (Exception $exception) {
+        return null;
+    }
 }
 
 function rrPostsReadBool($value, bool $default): bool

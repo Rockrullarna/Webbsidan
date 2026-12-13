@@ -54,7 +54,7 @@ include_once '../includes/header.php';
         <?php } ?>
         <h1 id="news-post-heading"><?= htmlspecialchars($postTitle, ENT_QUOTES, 'UTF-8') ?></h1>
         <p class="rr-news-post-meta">
-          <span><?= htmlspecialchars(rrPostsFormatDate((string) $post['published_at']), ENT_QUOTES, 'UTF-8') ?></span>
+          <span><?= htmlspecialchars(rrPostsFormatDateTime((string) $post['published_at']), ENT_QUOTES, 'UTF-8') ?></span>
           <span>•</span>
           <span><?= htmlspecialchars((string) $post['author'], ENT_QUOTES, 'UTF-8') ?></span>
         </p>
