@@ -13,7 +13,8 @@
   'use strict';
 
   // #region Config
-  var API_BASE = '/aktivitetskalender/data.php';
+  var BASE_PATH = /^\/beta(?:\/|$)/.test(window.location.pathname) ? '/beta' : '';
+  var API_BASE = BASE_PATH + '/aktivitetskalender/data.php';
   var DEFAULT_DAYS = 180;
   var DEFAULT_LIMIT = 500;
   var CONTAINER_ID = 'rr-kalender';

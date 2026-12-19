@@ -39,6 +39,7 @@ Följande ersättningar görs i relevanta filer:
 - `src="/` blir `src="/beta/`
 
 Detta gäller för filer som publiceras i beta-flödet, till exempel `.php`, `.html`, `.htm`, `.css` och `.js`.
+JavaScript som anropar backend-endpoints måste själv välja `/beta/`-sökvägen; vanliga strängar som `'/aktivitetskalender/data.php'` omfattas inte av dessa ersättningar.
 
 ## Viktigt att känna till
 

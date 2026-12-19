@@ -111,6 +111,36 @@ test('handles nested calendar API payloads', async ({ page }) => {
   await expect(page.getByText('Inga kommande aktiviteter hittades för de närmaste dagarna.')).toHaveCount(0);
 });
 
+test('uses the beta calendar API when the page is under /beta', async ({ page }) => {
+  let betaApiRequested = false;
+
+  await page.addInitScript(() => {
+    window.history.replaceState({}, '', '/beta/aktivitetskalender/');
+  });
+  await page.route('**/aktivitetskalender/data.php**', async (route) => {
+    betaApiRequested = new URL(route.request().url()).pathname.startsWith('/beta/');
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          name: 'Fixture beta event',
+          start: `${formatDate(5)} 18:30:00`,
+          end: `${formatDate(5)} 19:45:00`,
+          location: 'Fixture Hall',
+          url: null,
+          checkIn: true
+        }
+      ])
+    });
+  });
+
+  await page.goto('/aktivitetskalender/');
+
+  await expect(page.getByText('Fixture beta event')).toBeVisible();
+  expect(betaApiRequested).toBe(true);
+});
+
 test('renders backend-expanded recurring occurrences', async ({ page }) => {
   await mockCalendarApi(page, [
     {
