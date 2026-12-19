@@ -44,32 +44,14 @@
         <h2 id="organisation-diagram-heading">Så hänger <em>organisationen</em> ihop</h2>
 
         <div class="rr-org-diagram-grid">
-          <figure class="rr-org-diagram">
-            <img
-              src="./bilder/organisationstradet.svg"
-              data-org-svg="./bilder/organisationstradet.svg"
-              alt="Översikt av Rockrullarnas organisationsstruktur"
-              loading="lazy"
-            />
-            <figcaption>Styrelse, danskommittéer och gemensamma kommittéer.</figcaption>
-          </figure>
-          <figure class="rr-org-diagram">
-            <img
-              src="./bilder/sektionernas-koppling-till-styrelsen.svg"
-              data-org-svg="./bilder/sektionernas-koppling-till-styrelsen.svg"
-              alt="Danssektionernas koppling till styrelsen"
-              loading="lazy"
-            />
-            <figcaption>Danssektionernas samarbete med styrelsen och verksamheten.</figcaption>
-          </figure>
           <figure class="rr-org-diagram rr-org-diagram--wide">
             <img
-              src="./bilder/omrades-kommitteer.svg"
-              data-org-svg="./bilder/omrades-kommitteer.svg"
-              alt="Gemensamma områdeskommittéer"
-              loading="lazy"
+            src="./bilder/organisationstradet.svg"
+            data-org-svg="./bilder/organisationstradet.svg"
+            alt="Översikt av Rockrullarnas organisationsstruktur"
+            loading="lazy"
             />
-            <figcaption>Gemensamma områdeskommittéer bildas över danssektionerna.</figcaption>
+            <figcaption>Styrelse, danskommittéer och gemensamma kommittéer.</figcaption>
           </figure>
         </div>
       </section>
