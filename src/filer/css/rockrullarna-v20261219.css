@@ -2885,6 +2885,12 @@ header {
   background: rgba(255,210,94,0.16);
 }
 
+.rr-trainer-role-pill--musikgrupp {
+  border-color: rgba(255,230,150,0.58);
+  color: #fff0b8;
+  background: rgba(255,230,150,0.12);
+}
+
 .rr-trainer-role-pill--socialdansgrupp {
   border-color: rgba(255,111,169,0.58);
   color: #ffadd0;
@@ -4970,6 +4976,12 @@ header {
   border-color: #c89a24;
   color: #6f5510;
   background: #fff2c7;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--musikgrupp {
+  border-color: #d4b84f;
+  color: #73611a;
+  background: #fff8d9;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--socialdansgrupp {

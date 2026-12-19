@@ -33,6 +33,10 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   await expect(wcsGroup).toContainText('Regina Holmberg');
   await expect(wcsGroup).toContainText('Daniel Stephansen');
   await expect(wcsGroup).toContainText('Vakant – Försöka rekrytera bland våra kursdeltagare');
+  await expect(wcsGroup).toContainText('Alf Hulldin');
+  const alfCard = wcsGroup.locator('.rr-trainer-card').filter({ hasText: 'Alf Hulldin' });
+  await expect(alfCard.locator('.rr-trainer-role-pill').nth(0)).toContainText('Musikansvarig');
+  await expect(alfCard.locator('.rr-trainer-role-pill').nth(1)).toContainText('Musikgrupp');
 
   const roleClassNames = [
     'danskommitteansvarig',
@@ -42,7 +46,6 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
     'tavlingsansvarig',
     'socialdansansvarig',
     'socialdansgrupp',
-    'musikansvarig',
   ];
   for (const roleClassName of roleClassNames) {
     await expect(buggGroup.locator(`.rr-trainer-role-pill--${roleClassName}`).first()).toBeVisible();

@@ -43,6 +43,25 @@
     return strcasecmp((string) $left['name'], (string) $right['name']);
   }
 
+  function compareCommitteeMemberRoles(string $left, string $right): int {
+    $getPriority = static function (string $role): int {
+      if (str_contains($role, 'ansvarig') || str_contains($role, 'sammankallande')) {
+        return 0;
+      }
+      if (str_contains($role, 'grupp')) {
+        return 1;
+      }
+      return 2;
+    };
+
+    $leftPriority = $getPriority($left);
+    $rightPriority = $getPriority($right);
+    if ($leftPriority !== $rightPriority) {
+      return $leftPriority <=> $rightPriority;
+    }
+    return strcasecmp($left, $right);
+  }
+
   function getCommitteeRoleStyleClass(string $role): string {
     $roleStyleClasses = [
       'Danskommittéansvarig' => 'danskommitteansvarig',
@@ -55,6 +74,7 @@
       'Socialdans' => 'socialdans',
       'Socialdansgrupp' => 'socialdansgrupp',
       'Musikansvarig' => 'musikansvarig',
+      'Musikgrupp' => 'musikgrupp',
     ];
 
     return $roleStyleClasses[$role] ?? 'committee-other';
@@ -129,6 +149,7 @@
     $members = array_values($membersByName);
     foreach ($members as &$member) {
       $member['roles'] = array_values(array_unique($member['roles']));
+      usort($member['roles'], 'compareCommitteeMemberRoles');
     }
     unset($member);
     usort($members, 'compareCommitteePeople');
@@ -157,6 +178,7 @@
       'Socialdansgrupp',
       'Socialdansansvarig',
       'Musikansvarig',
+      'Musikgrupp',
     ];
     foreach ($overviewRoles as $role) {
       if ($role === 'Socialdansgrupp') {

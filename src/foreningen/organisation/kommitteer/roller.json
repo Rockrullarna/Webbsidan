@@ -28,6 +28,7 @@
     "Socialdansansvarig": [],
     "Socialdans": [],
     "Musikansvarig": [],
+    "Musikgrupp": [],
     "Huvudtränare": [],
     "Tränare": [],
     "Assistent": [],
@@ -74,7 +75,9 @@
       "Kursadministratör": ["Thomas Modin"],
       "Marknadsföringsansvarig (sociala media)": ["Nellie Modin", "Stefan Ericsson"],
       "Tävlingsansvarig": ["Pernilla Söderqvist"],
-      "Socialdansansvarig": ["Thomas Modin"]
+      "Socialdansansvarig": ["Thomas Modin"],
+      "Musikansvarig": [],
+      "Musikgrupp": []
     },
     "Fox": {
       "Danskommitté": ["Jens Wiklund", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Jonas Arvidson", "Åsa Nyström"],
@@ -84,7 +87,8 @@
       "Marknadsföringsansvarig (sociala media)": ["Jens Wiklund", "Jonas Arvidson"],
       "Tävlingsansvarig": ["Jens Wiklund"],
       "Socialdansansvarig": ["Ulrika Aronsson"],
-      "Musikansvarig": ["Jens Wiklund"]
+      "Musikansvarig": ["Jens Wiklund"],
+      "Musikgrupp": []
     },
     "West Coast Swing": {
       "Danskommitté": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson", "Daniel Stephansen", "Åsa Håkansson"],
@@ -94,7 +98,8 @@
       "Marknadsföringsansvarig (sociala media)": [],
       "Tävlingsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
       "Socialdansansvarig": ["Regina Holmberg"],
-      "Musikansvarig": ["Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson"],
+      "Musikansvarig": ["Alf Hulldin"],
+      "Musikgrupp": ["Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson"],
       "Socialdans": ["Daniel Stephansen", "Alf Hulldin", "Åsa Håkansson"]
     },
     "Barndans": {}
