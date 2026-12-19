@@ -1,0 +1,45 @@
+import { test, expect } from '@playwright/test';
+
+test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tränarroller', async ({ page, request }) => {
+  const root = '/foreningen/organisation';
+  const roles = await (await request.get(`${root}/kommitteer/roller.json`)).json();
+
+  await page.goto(`${root}/kommitteer/`);
+  await expect(page.getByRole('heading', { name: 'Kommittéer', level: 1 })).toBeVisible();
+
+  for (const group of ['Ungdomskommitté', 'Teknikkommitté', 'Festkommitté', 'Föreningsgemensamma roller', 'Övriga kommittéer']) {
+    const section = page.locator('section').filter({ has: page.getByRole('heading', { name: group, exact: true }) });
+    await expect(section).toBeVisible();
+  }
+
+  for (const sectionName of ['Bugg', 'Fox', 'West Coast Swing']) {
+    await expect(page.getByRole('heading', { name: `${sectionName} – Danskommitté`, exact: true, level: 3 })).toBeVisible();
+  }
+
+  await expect(page.getByRole('heading', { name: 'Styrelse', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Valberedning', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Revisor', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Tränare', exact: true, level: 3 })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Assistent', exact: true, level: 3 })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Hjälpdansare', exact: true, level: 3 })).toHaveCount(0);
+
+  const vacantRole = page.locator('.rr-people-role-block').filter({
+    has: page.getByRole('heading', { name: 'Dataskyddsombud', exact: true, level: 3 }),
+  });
+  await expect(vacantRole).toContainText('Vakant');
+
+  expect(roles.Sektionen).toBeUndefined();
+});
+
+test('organisationen länkar till kommittésidan', async ({ page }) => {
+  await page.goto('/foreningen/organisation/');
+  const committeeCard = page.locator('.rr-courses-link-card').filter({
+    has: page.getByRole('heading', { name: 'Kommittéer', exact: true }),
+  });
+  await expect(committeeCard).toHaveAttribute('href', /kommitteer/);
+
+  await page.goto('/foreningen/organisation/kommitteer/');
+  await expect(page.getByRole('heading', { name: 'Kommittéer', level: 1 })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Styrelsen', exact: false }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Tränarteamet', exact: false }).first()).toBeVisible();
+});

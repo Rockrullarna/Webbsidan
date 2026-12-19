@@ -299,7 +299,7 @@
           <h1 id="tranare-heading">Tränare</h1>
           <p class="rr-association-lead">Här hittar du våra tränare och assistenter inom Dansklubben Rockrullarna, uppdelat efter våra dansstilar Barndans, Bugg, Fox och West Coast Swing.</p>
           <p class="rr-association-lead">Flera av våra ledare bidrar i mer än en danssektion. Därför kan samma person visas med olika roller på flera ställen i sidan.</p>
-          <p>Se alla <a href="/foreningen/organisation/personer">personer och roller i föreningen</a>.</p>
+          <p>Se föreningens <a href="/foreningen/organisation/kommitteer">kommittéer och ansvarsroller</a>.</p>
 
           <nav class="rr-trainer-jump-nav" aria-label="Hoppa till danssektion">
             <?php foreach ($trainer_sections as $sectionName) { ?>

@@ -7,7 +7,7 @@
   $page_contact_name = "Revisorerna";
   $page_contact_email = "ekonomi@rockrullarna.se";
 
-  $roles = json_decode((string) file_get_contents(__DIR__ . '/../personer/roller.json'), true);
+  $roles = json_decode((string) file_get_contents(__DIR__ . '/../kommitteer/roller.json'), true);
 
   include_once '../../../includes/header.php'
 ?>

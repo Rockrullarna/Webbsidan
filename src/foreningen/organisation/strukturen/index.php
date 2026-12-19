@@ -84,7 +84,7 @@ include_once '../../../includes/header.php'
   <h2 id="kommitteer">Kommittéer och personer</h2>
   <span id="ungdoms-kommitteen"></span><span id="bugg-kommitteen"></span><span id="fox-kommitteen"></span><span id="wcs-kommitteen"></span>
   <span id="overgripande-kommitteer"></span><span id="ekonomi-kommitteen"></span><span id="fest-kommitteen"></span><span id="valberednings-kommitteen"></span><span id="evenemang-kommitteen"></span><span id="tavlings-kommitteen"></span><span id="marknadsforings-kommitteen"></span><span id="kursadministrations-kommitteen"></span><span id="socialdans-kommitteen"></span><span id="musik-kommitteen"></span>
-  <p>Se <a href="../personer">personer i föreningen</a> för aktuella kommittéer, personer och roller.</p>
+  <p>Se <a href="../kommitteer">kommittéer</a> för aktuella ansvarsroller och personer i föreningen.</p>
   <p><br /><br /><br /><br /></p>
   <p>
     <em>

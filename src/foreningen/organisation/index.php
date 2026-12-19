@@ -78,10 +78,10 @@
             <p>Se vilka som granskar föreningens ekonomi och förvaltning samt hur revisionen fungerar.</p>
             <span class="rr-courses-link-arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="rr-courses-link-card" href="./personer" title="Se personer i föreningen">
-            <span class="rr-courses-link-kicker">Personer och roller</span>
-            <h3>Personer i föreningen</h3>
-            <p>Möt personerna i styrelsen, kommittéerna och våra danssektioner.</p>
+          <a class="rr-courses-link-card" href="./kommitteer" title="Se kommittéer">
+            <span class="rr-courses-link-kicker">Kommittéer och roller</span>
+            <h3>Kommittéer</h3>
+            <p>Se kommittéer, ansvariga personer och uppdrag i föreningen.</p>
             <span class="rr-courses-link-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
