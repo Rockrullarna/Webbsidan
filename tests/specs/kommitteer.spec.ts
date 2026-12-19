@@ -12,8 +12,9 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
     await expect(section).toBeVisible();
   }
 
-  for (const sectionName of ['Bugg', 'Fox', 'West Coast Swing']) {
-    await expect(page.getByRole('heading', { name: `${sectionName} – Danskommitté`, exact: true, level: 3 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Danskommittégrupper', exact: true, level: 2 })).toBeVisible();
+  for (const sectionName of ['Barndans', 'Bugg', 'Fox', 'West Coast Swing']) {
+    await expect(page.getByRole('heading', { name: sectionName, exact: true, level: 3 })).toBeVisible();
   }
 
   await expect(page.getByRole('heading', { name: 'Styrelse', exact: true })).toHaveCount(0);
@@ -38,7 +39,7 @@ test('organisationen länkar till kommittésidan', async ({ page }) => {
   });
   await expect(committeeCard).toHaveAttribute('href', /kommitteer/);
   await expect(page.locator('.rr-org-diagram-grid')).toBeVisible();
-  await expect(page.locator('.rr-org-diagram img[src="./organisationstradet.svg"]')).toBeVisible();
+  await expect(page.locator('.rr-org-diagram img[src="./bilder/organisationstradet.svg"]')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Organisationens roller', exact: true })).toHaveCount(0);
   await expect(page.locator('table')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Strukturen', exact: true })).toHaveCount(0);

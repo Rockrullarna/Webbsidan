@@ -105,9 +105,12 @@
     usort($members, 'compareCommitteePeople');
 
     $sectionId = 'rr-dance-committee-' . md5($sectionName);
-    $sectionClass = strtolower(strtr($sectionName, [
-      'å' => 'a', 'ä' => 'a', 'ö' => 'o', ' ' => '-',
-    ]));
+    $sectionClass = [
+      'Barndans' => 'barndans',
+      'Bugg' => 'bugg',
+      'Fox' => 'fox',
+      'West Coast Swing' => 'wcs',
+    ][$sectionName] ?? 'committee';
 
     echo '<div id="' . htmlspecialchars($sectionId, ENT_QUOTES, 'UTF-8') . '" class="rr-association-roster-block rr-trainer-section rr-dance-committee-section rr-dance-committee-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '" aria-labelledby="' . htmlspecialchars($sectionId . '-heading', ENT_QUOTES, 'UTF-8') . '">';
     echo '<div class="rr-trainer-section-header">';
@@ -206,6 +209,16 @@
   $danceRoles = $groups['Danskommitté'] ?? [];
 
   $peopleCatalog = [];
+  $board = readCommitteeJson(__DIR__ . '/../styrelsen/medlemmar-styrelsen.json');
+  foreach ($board as $person) {
+    $name = trim((string) ($person['name'] ?? ''));
+    if ($name !== '') {
+      $peopleCatalog[$name] = [
+        'image' => trim((string) ($person['image'] ?? '')),
+        'thumbnailOffsetY' => clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+      ];
+    }
+  }
   $trainers = readCommitteeJson(__DIR__ . '/../tranare/klubbens-tranare.json');
   foreach ($trainers['data'] ?? [] as $person) {
     $name = trim((string) ($person['name'] ?? ''));
@@ -251,14 +264,14 @@
         </aside>
       </section>
 
-      <section class="rr-association-card rr-association-card--section">
-        <h2>Danskommittéer och danssektioner</h2>
-        <?php foreach ($sections as $section => $roles) { ?>
-          <div class="rr-association-roster-block">
-            <h3><?php echo htmlspecialchars($section, ENT_QUOTES, 'UTF-8'); ?> – Danskommitté</h3>
-            <?php showCommitteeRoles($roles, $peopleCatalog); ?>
-          </div>
-        <?php } ?>
+      <section class="rr-association-card rr-association-card--section" aria-labelledby="danskommittegrupper-heading">
+        <p class="rr-style-label" aria-hidden="true">Dansstilar</p>
+        <h2 id="danskommittegrupper-heading">Danskommittégrupper</h2>
+        <div class="rr-trainer-sections rr-dance-committee-sections">
+          <?php foreach (['Barndans', 'Bugg', 'Fox', 'West Coast Swing'] as $sectionName) { ?>
+            <?php showDanceCommitteeGroup($sectionName, $sections[$sectionName] ?? $danceRoles, $peopleCatalog); ?>
+          <?php } ?>
+        </div>
       </section>
 
       <?php foreach (['Ungdomskommitté', 'Teknikkommitté', 'Festkommitté', 'Föreningsgemensamma roller', 'Övriga kommittéer'] as $group) { ?>

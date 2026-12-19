@@ -2825,6 +2825,26 @@ header {
   background: rgba(255,174,46,0.12);
 }
 
+.rr-trainer-role-pill--danskommitteansvarig,
+.rr-trainer-role-pill--socialdansansvarig,
+.rr-trainer-role-pill--danskommitte {
+  border-color: rgba(0,171,214,0.48);
+  color: #5fd8ff;
+  background: rgba(0,171,214,0.14);
+}
+
+.rr-trainer-role-pill--danskommitteansvarig {
+  border-color: rgba(255,149,40,0.55);
+  color: #ffd7a6;
+  background: rgba(255,149,40,0.20);
+}
+
+.rr-trainer-role-pill--socialdansansvarig {
+  border-color: rgba(195,130,255,0.45);
+  color: #e2c2ff;
+  background: rgba(195,130,255,0.14);
+}
+
 .rr-trainer-role-pill--coach {
   border-color: rgba(195,130,255,0.45);
   color: #e2c2ff;
