@@ -23,6 +23,21 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   await expect(buggGroup.locator('.rr-trainer-role-pill--vacant').first()).toBeVisible();
   await expect(buggGroup.locator('.rr-trainer-card').first()).toContainText('Danskommittéansvarig');
 
+  const roleClassNames = [
+    'danskommitteansvarig',
+    'tranar-utbildningsansvarig',
+    'kursadministrator',
+    'marknadsforingsansvarig',
+    'tavlingsansvarig',
+    'socialdansansvarig',
+    'socialdans',
+    'musikansvarig',
+    'tavlingsverksamhet',
+  ];
+  for (const roleClassName of roleClassNames) {
+    await expect(buggGroup.locator(`.rr-trainer-role-pill--${roleClassName}`).first()).toBeVisible();
+  }
+
   await expect(page.getByRole('heading', { name: 'Styrelse', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Valberedning', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Revisor', exact: true })).toHaveCount(0);

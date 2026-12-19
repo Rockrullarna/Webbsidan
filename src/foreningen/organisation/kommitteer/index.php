@@ -43,6 +43,23 @@
     return strcasecmp((string) $left['name'], (string) $right['name']);
   }
 
+  function getCommitteeRoleStyleClass(string $role): string {
+    $roleStyleClasses = [
+      'Danskommittéansvarig' => 'danskommitteansvarig',
+      'Danskommitté' => 'danskommitte',
+      'Tränar- och utbildningsansvarig' => 'tranar-utbildningsansvarig',
+      'Kursadministratör' => 'kursadministrator',
+      'Marknadsföringsansvarig (sociala media)' => 'marknadsforingsansvarig',
+      'Tävlingsansvarig' => 'tavlingsansvarig',
+      'Socialdansansvarig' => 'socialdansansvarig',
+      'Socialdans' => 'socialdans',
+      'Musikansvarig' => 'musikansvarig',
+      'Tävlingsverksamhet' => 'tavlingsverksamhet',
+    ];
+
+    return $roleStyleClasses[$role] ?? 'committee-other';
+  }
+
   function showDanceCommitteeGroup(string $sectionName, array $roles, array $peopleCatalog): void {
     $membersByName = [];
 
@@ -135,18 +152,7 @@
         is_array($roles[$role] ?? null) ? $roles[$role] : [],
         static fn($name) => is_string($name) && trim($name) !== ''
       ));
-      $roleStyleClasses = [
-        'Danskommittéansvarig' => 'danskommitteansvarig',
-        'Tränar- och utbildningsansvarig' => 'tranar-utbildningsansvarig',
-        'Kursadministratör' => 'kursadministrator',
-        'Marknadsföringsansvarig (sociala media)' => 'marknadsforingsansvarig',
-        'Tävlingsansvarig' => 'tavlingsansvarig',
-        'Socialdansansvarig' => 'socialdansansvarig',
-        'Socialdans' => 'socialdans',
-        'Musikansvarig' => 'musikansvarig',
-        'Tävlingsverksamhet' => 'tavlingsverksamhet',
-      ];
-      $roleClass = $roleStyleClasses[$role];
+      $roleClass = getCommitteeRoleStyleClass($role);
       $vacantClass = empty($names) ? ' rr-trainer-role-pill--vacant' : '';
 
       echo '<div class="rr-dance-role-item">';
@@ -182,10 +188,7 @@
         echo '<h4 class="rr-trainer-name">' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</h4>';
         echo '<div class="rr-trainer-role-list" aria-label="Roller i ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '">';
         foreach ($member['roles'] as $role) {
-          $roleClass = strtolower(strtr((string) $role, [
-            'å' => 'a', 'ä' => 'a', 'ö' => 'o', ' ' => '-', '–' => '-', 'ä' => 'a',
-          ]));
-          $roleClass = preg_replace('/[^a-z0-9\-]/', '', $roleClass) ?? $roleClass;
+          $roleClass = getCommitteeRoleStyleClass((string) $role);
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
             . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
         }
