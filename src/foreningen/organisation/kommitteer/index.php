@@ -135,15 +135,24 @@
         is_array($roles[$role] ?? null) ? $roles[$role] : [],
         static fn($name) => is_string($name) && trim($name) !== ''
       ));
-      $roleClass = strtolower(strtr($role, [
-        'å' => 'a', 'ä' => 'a', 'ö' => 'o', ' ' => '-', '–' => '-', '(' => '-', ')' => '',
-      ]));
-      $roleClass = preg_replace('/[^a-z0-9\-]/', '', $roleClass) ?? $roleClass;
+      $roleStyleClasses = [
+        'Danskommittéansvarig' => 'danskommitteansvarig',
+        'Tränar- och utbildningsansvarig' => 'tranar-utbildningsansvarig',
+        'Kursadministratör' => 'kursadministrator',
+        'Marknadsföringsansvarig (sociala media)' => 'marknadsforingsansvarig',
+        'Tävlingsansvarig' => 'tavlingsansvarig',
+        'Socialdansansvarig' => 'socialdansansvarig',
+        'Socialdans' => 'socialdans',
+        'Musikansvarig' => 'musikansvarig',
+        'Tävlingsverksamhet' => 'tavlingsverksamhet',
+      ];
+      $roleClass = $roleStyleClasses[$role];
+      $vacantClass = empty($names) ? ' rr-trainer-role-pill--vacant' : '';
 
       echo '<div class="rr-dance-role-item">';
       echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
-      echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant', ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">'
+        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas', ENT_QUOTES, 'UTF-8') . '</span>';
       echo '</div>';
     }
     echo '</div>';

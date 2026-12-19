@@ -19,7 +19,8 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   const buggGroup = page.locator('.rr-dance-committee-section--bugg');
   await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Socialdansansvarig');
   await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Thomas Modin');
-  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Vakant');
+  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Vakant – saknas');
+  await expect(buggGroup.locator('.rr-trainer-role-pill--vacant').first()).toBeVisible();
   await expect(buggGroup.locator('.rr-trainer-card').first()).toContainText('Danskommittéansvarig');
 
   await expect(page.getByRole('heading', { name: 'Styrelse', exact: true })).toHaveCount(0);

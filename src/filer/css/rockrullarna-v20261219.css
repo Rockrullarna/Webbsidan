@@ -2845,6 +2845,53 @@ header {
   background: rgba(195,130,255,0.14);
 }
 
+.rr-trainer-role-pill--tranar-utbildningsansvarig {
+  border-color: rgba(55,197,255,0.55);
+  color: #84dcff;
+  background: rgba(55,197,255,0.16);
+}
+
+.rr-trainer-role-pill--kursadministrator {
+  border-color: rgba(82,225,180,0.55);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-trainer-role-pill--marknadsforingsansvarig {
+  border-color: rgba(255,140,77,0.58);
+  color: #ffc0a0;
+  background: rgba(255,140,77,0.16);
+}
+
+.rr-trainer-role-pill--tavlingsansvarig,
+.rr-trainer-role-pill--tavlingsverksamhet {
+  border-color: rgba(212,157,255,0.58);
+  color: #dfc2ff;
+  background: rgba(212,157,255,0.16);
+}
+
+.rr-trainer-role-pill--socialdans {
+  border-color: rgba(255,111,169,0.58);
+  color: #ffadd0;
+  background: rgba(255,111,169,0.15);
+}
+
+.rr-trainer-role-pill--musikansvarig {
+  border-color: rgba(255,210,94,0.60);
+  color: #ffe39a;
+  background: rgba(255,210,94,0.16);
+}
+
+.rr-trainer-role-pill--vacant {
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: rgba(255,105,105,0.72);
+  color: #ffaaaa;
+  background: rgba(255,105,105,0.12);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
 .rr-dance-role-overview {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4845,6 +4892,57 @@ header {
   border-color: #8bc95a;
   color: #2d5a11;
   background: #e8f7db;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--danskommitteansvarig {
+  border-color: #d87a2e;
+  color: #7f3500;
+  background: #ffe8d4;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--tranar-utbildningsansvarig {
+  border-color: #31a8d3;
+  color: #07557d;
+  background: #daf4ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--kursadministrator {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--marknadsforingsansvarig {
+  border-color: #d96d34;
+  color: #7b3615;
+  background: #ffe7d7;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--tavlingsansvarig,
+[data-bs-theme=light] .rr-trainer-role-pill--tavlingsverksamhet {
+  border-color: #9a64cf;
+  color: #59327d;
+  background: #f2e5ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--socialdans,
+[data-bs-theme=light] .rr-trainer-role-pill--socialdansansvarig {
+  border-color: #c95b8a;
+  color: #7a294c;
+  background: #ffe4ef;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--musikansvarig {
+  border-color: #c89a24;
+  color: #6f5510;
+  background: #fff2c7;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--vacant {
+  border: 1.5px dashed #b43b3b;
+  color: #7f1d1d;
+  background: #ffe5e5;
+  font-weight: 800;
 }
 
 [data-bs-theme=light] .rr-event-card-title {
