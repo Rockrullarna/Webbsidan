@@ -17,7 +17,7 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
     await expect(page.getByRole('heading', { name: sectionName, exact: true, level: 3 })).toBeVisible();
   }
   const buggGroup = page.locator('.rr-dance-committee-section--bugg');
-  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Socialdansgrupp');
+  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Socialdansgruppen');
   await expect(buggGroup.locator('.rr-trainer-role-pill--socialdansgrupp').first()).toBeVisible();
   await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Thomas Modin');
   await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Vakant – saknas');
@@ -36,7 +36,7 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   await expect(wcsGroup).toContainText('Alf Hulldin');
   const alfCard = wcsGroup.locator('.rr-trainer-card').filter({ hasText: 'Alf Hulldin' });
   await expect(alfCard.locator('.rr-trainer-role-pill').nth(0)).toContainText('Musikansvarig');
-  await expect(alfCard.locator('.rr-trainer-role-pill').nth(1)).toContainText('Musikgrupp');
+  await expect(alfCard.locator('.rr-trainer-role-pill').nth(1)).toContainText('Musikgruppen');
 
   const roleClassNames = [
     'danskommitteansvarig',

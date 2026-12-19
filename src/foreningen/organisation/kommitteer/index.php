@@ -73,11 +73,21 @@
       'Socialdansansvarig' => 'socialdansansvarig',
       'Socialdans' => 'socialdans',
       'Socialdansgrupp' => 'socialdansgrupp',
+      'Socialdansgruppen' => 'socialdansgrupp',
       'Musikansvarig' => 'musikansvarig',
       'Musikgrupp' => 'musikgrupp',
+      'Musikgruppen' => 'musikgrupp',
     ];
 
     return $roleStyleClasses[$role] ?? 'committee-other';
+  }
+
+  function getCommitteeRoleLabel(string $role): string {
+    $labels = [
+      'Socialdansgrupp' => 'Socialdansgruppen',
+      'Musikgrupp' => 'Musikgruppen',
+    ];
+    return $labels[$role] ?? $role;
   }
 
   function showDanceCommitteeGroup(string $sectionName, array $roles, array $peopleCatalog): void {
@@ -101,7 +111,7 @@
       if (!isset($membersByName[$name])) {
         $membersByName[$name] = ['name' => $name, 'roles' => []];
       }
-      $membersByName[$name]['roles'][] = 'Socialdansgrupp';
+      $membersByName[$name]['roles'][] = 'Socialdansgruppen';
       $membersByName[$name]['roles'][] = 'Socialdansansvarig';
     }
 
@@ -113,7 +123,7 @@
       if (!isset($membersByName[$name])) {
         $membersByName[$name] = ['name' => $name, 'roles' => []];
       }
-      $membersByName[$name]['roles'][] = 'Socialdansgrupp';
+      $membersByName[$name]['roles'][] = 'Socialdansgruppen';
     }
 
     foreach (($roles['Danskommitté'] ?? []) as $name) {
@@ -142,7 +152,7 @@
         if (!isset($membersByName[$name])) {
           $membersByName[$name] = ['name' => $name, 'roles' => []];
         }
-        $membersByName[$name]['roles'][] = (string) $role;
+        $membersByName[$name]['roles'][] = getCommitteeRoleLabel((string) $role);
       }
     }
 
@@ -175,13 +185,13 @@
       'Kursadministratör',
       'Marknadsföringsansvarig (sociala media)',
       'Tävlingsansvarig',
-      'Socialdansgrupp',
+      'Socialdansgruppen',
       'Socialdansansvarig',
       'Musikansvarig',
-      'Musikgrupp',
+      'Musikgruppen',
     ];
     foreach ($overviewRoles as $role) {
-      if ($role === 'Socialdansgrupp') {
+      if ($role === 'Socialdansgruppen') {
         $names = [];
         foreach (['Socialdansansvarig', 'Socialdans'] as $socialRole) {
           foreach (is_array($roles[$socialRole] ?? null) ? $roles[$socialRole] : [] as $name) {
@@ -191,6 +201,11 @@
             }
           }
         }
+      } elseif ($role === 'Musikgruppen') {
+        $names = array_values(array_filter(
+          is_array($roles['Musikgruppen'] ?? null) ? $roles['Musikgruppen'] : [],
+          static fn($name) => is_string($name) && trim($name) !== ''
+        ));
       } else {
         $names = array_values(array_filter(
           is_array($roles[$role] ?? null) ? $roles[$role] : [],

@@ -77,7 +77,7 @@
       "Tävlingsansvarig": ["Pernilla Söderqvist"],
       "Socialdansansvarig": ["Thomas Modin"],
       "Musikansvarig": [],
-      "Musikgrupp": []
+      "Musikgruppen": []
     },
     "Fox": {
       "Danskommitté": ["Jens Wiklund", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Jonas Arvidson", "Åsa Nyström"],
@@ -88,7 +88,7 @@
       "Tävlingsansvarig": ["Jens Wiklund"],
       "Socialdansansvarig": ["Ulrika Aronsson"],
       "Musikansvarig": ["Jens Wiklund"],
-      "Musikgrupp": []
+      "Musikgruppen": []
     },
     "West Coast Swing": {
       "Danskommitté": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson", "Daniel Stephansen", "Åsa Håkansson"],
@@ -99,7 +99,7 @@
       "Tävlingsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
       "Socialdansansvarig": ["Regina Holmberg"],
       "Musikansvarig": ["Alf Hulldin"],
-      "Musikgrupp": ["Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson"],
+      "Musikgruppen": ["Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson"],
       "Socialdans": ["Daniel Stephansen", "Alf Hulldin", "Åsa Håkansson"]
     },
     "Barndans": {}
