@@ -2925,6 +2925,24 @@ header {
   background: rgba(82,225,180,0.15);
 }
 
+.rr-committee-section-pill--bugg {
+  border-color: rgba(0,171,214,0.58);
+  color: #73dcf7;
+  background: rgba(0,171,214,0.16);
+}
+
+.rr-committee-section-pill--fox {
+  border-color: rgba(82,225,180,0.58);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-committee-section-pill--wcs {
+  border-color: rgba(240,180,41,0.58);
+  color: #f7cf73;
+  background: rgba(240,180,41,0.15);
+}
+
 .rr-trainer-role-pill--vacant {
   border-style: dashed;
   border-width: 1.5px;
@@ -5026,6 +5044,24 @@ header {
   border-color: #42ad8d;
   color: #175b49;
   background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill--bugg {
+  border-color: #259ec2;
+  color: #07557d;
+  background: #dff3ff;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill--fox {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill--wcs {
+  border-color: #c89a24;
+  color: #6f5510;
+  background: #fff2c7;
 }
 
 [data-bs-theme=light] .rr-event-card-title {

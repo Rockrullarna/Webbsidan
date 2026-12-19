@@ -258,12 +258,33 @@
         }
         echo '</div></div></article>';
       }
+
+      if ($danceRoleKey !== '') {
+        $coveredSections = [];
+        foreach ($names as $name) {
+          foreach (array_keys($roleSectionNames[trim((string) $name)] ?? []) as $sectionName) {
+            $coveredSections[$sectionName] = true;
+          }
+        }
+        foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) {
+          if (!isset($coveredSections[$sectionName])) {
+            $sectionClass = $sectionName === 'West Coast Swing' ? 'wcs' : strtolower(strtr($sectionName, ['å'=>'a','ä'=>'a','ö'=>'o',' '=>'-']));
+            echo '<article class="rr-trainer-card rr-committee-vacant-card">';
+            echo '<div class="rr-trainer-photo-placeholder" role="img" aria-label="Vakant inom ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '"><span>Vakant</span></div>';
+            echo '<div class="rr-trainer-card-content"><h4 class="rr-trainer-name">Vakant – ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</h4>';
+            echo '<div class="rr-trainer-role-list">';
+            echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas</span>';
+            echo '<span class="rr-trainer-role-pill rr-committee-section-pill rr-committee-section-pill--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</span>';
+            echo '</div></div></article>';
+          }
+        }
+      }
       echo '</div>';
     }
     echo '</div>';
   }
 
-  function showCommitteeCards(string $groupName, array $roles, array $peopleCatalog, array $sectionAffiliations, array $headPeople): void {
+  function showCommitteeCards(string $groupName, array $roles, array $peopleCatalog, array $sectionAffiliations, array $headPeople, array $danceSections): void {
     echo '<section class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="committee-' . md5($groupName) . '">';
     echo '<p class="rr-style-label" aria-hidden="true">Kommitté</p>';
     echo '<h2 id="committee-' . md5($groupName) . '">' . htmlspecialchars($groupName, ENT_QUOTES, 'UTF-8') . '</h2>';
@@ -278,6 +299,29 @@
         is_array($names) ? $names : [],
         static fn($name) => is_string($name) && trim($name) !== ''
       ));
+      $committeeRoleKeys = [
+        'Tränarkommitté' => 'Tränar- och utbildningsansvarig',
+        'Kursadministrationskommitté' => 'Kursadministratör',
+        'Marknadsföringskommitté' => 'Marknadsföringsansvarig (sociala media)',
+        'Tävlingskommitté' => 'Tävlingsansvarig',
+        'Socialdanskommitté' => 'Socialdansansvarig',
+        'Musikkommitté' => 'Musikansvarig',
+      ];
+      $danceRoleKey = $committeeRoleKeys[$role] ?? '';
+      $roleSectionNames = [];
+      if ($danceRoleKey !== '') {
+        foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) {
+          $sectionNames = is_array($danceSections[$sectionName][$danceRoleKey] ?? null)
+            ? $danceSections[$sectionName][$danceRoleKey]
+            : [];
+          foreach ($sectionNames as $sectionNamePerson) {
+            $sectionNamePerson = trim((string) $sectionNamePerson);
+            if ($sectionNamePerson !== '') {
+              $roleSectionNames[$sectionNamePerson][$sectionName] = true;
+            }
+          }
+        }
+      }
       $roleClass = getCommitteeRoleStyleClass($role);
       $sectionId = 'rr-committee-role-' . md5($role);
 
@@ -288,9 +332,23 @@
       echo '</div>';
 
       if (empty($names)) {
-        echo '<div class="rr-dance-role-item rr-dance-role-item--vacant">';
-        echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas</span>';
-        echo '</div>';
+        if ($danceRoleKey !== '') {
+          echo '<div class="rr-trainer-grid rr-dance-committee-grid" aria-label="' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . ' per dansstil">';
+          foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) {
+            echo '<article class="rr-trainer-card rr-committee-vacant-card">';
+            echo '<div class="rr-trainer-photo-placeholder" role="img" aria-label="Vakant inom ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '"><span>Vakant</span></div>';
+            echo '<div class="rr-trainer-card-content"><h4 class="rr-trainer-name">Vakant – ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</h4>';
+            echo '<div class="rr-trainer-role-list">';
+            echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas</span>';
+            echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--committee-section rr-committee-section-pill--' . htmlspecialchars(strtolower(strtr($sectionName, ['å'=>'a','ä'=>'a','ö'=>'o',' '=>'-'])), ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</span>';
+            echo '</div></div></article>';
+          }
+          echo '</div>';
+        } else {
+          echo '<div class="rr-dance-role-item rr-dance-role-item--vacant">';
+          echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas</span>';
+          echo '</div>';
+        }
       } else {
         echo '<div class="rr-trainer-grid rr-dance-committee-grid" aria-label="' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . ' i kortformat">';
         foreach ($names as $name) {
@@ -318,8 +376,12 @@
           }
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
             . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
-          foreach ($sectionAffiliations[$name] ?? [] as $sectionName) {
-            $sectionClass = strtolower(strtr($sectionName, ['å'=>'a','ä'=>'a','ö'=>'o',' '=>'-']));
+          $personSections = array_keys($roleSectionNames[$name] ?? []);
+          if ($danceRoleKey === '') {
+            $personSections = [];
+          }
+          foreach ($personSections as $sectionName) {
+            $sectionClass = $sectionName === 'West Coast Swing' ? 'wcs' : strtolower(strtr($sectionName, ['å'=>'a','ä'=>'a','ö'=>'o',' '=>'-']));
             echo '<span class="rr-trainer-role-pill rr-committee-section-pill rr-committee-section-pill--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '">'
               . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</span>';
           }
@@ -480,7 +542,7 @@
         'Föreningsgemensamma roller' => 'Föreningsgemensamma roller',
       ] as $displayName => $sourceName) { ?>
         <?php if (!isset($groups[$sourceName]) || !is_array($groups[$sourceName])) continue; ?>
-        <?php showCommitteeCards($displayName, $groups[$sourceName], $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople); ?>
+        <?php showCommitteeCards($displayName, $groups[$sourceName], $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections); ?>
       <?php } ?>
     </div>
 <?php
