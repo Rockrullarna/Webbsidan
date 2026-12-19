@@ -449,10 +449,32 @@
         continue;
       }
 
-      $names = array_values(array_filter(
-        is_array($names) ? $names : [],
-        static fn($name) => is_string($name) && trim($name) !== ''
-      ));
+      $committeeRoleKeys = [
+        'Tränarkommitté' => 'Tränar- och utbildningsansvarig',
+        'Kursadministrationskommitté' => 'Kursadministratör',
+        'Marknadsföringskommitté' => 'Marknadsföringsansvarig (sociala media)',
+        'Tävlingskommitté' => 'Tävlingsansvarig',
+        'Socialdanskommitté' => 'Socialdansansvarig',
+        'Musikkommitté' => 'Musikansvarig',
+      ];
+      $danceRoleKey = $committeeRoleKeys[$role] ?? '';
+      if ($danceRoleKey !== '') {
+        $syncedNames = [];
+        foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) {
+          foreach (is_array($danceSections[$sectionName][$danceRoleKey] ?? null) ? $danceSections[$sectionName][$danceRoleKey] : [] as $name) {
+            $name = trim((string) $name);
+            if ($name !== '' && !in_array($name, $syncedNames, true)) {
+              $syncedNames[] = $name;
+            }
+          }
+        }
+        $names = $syncedNames;
+      } else {
+        $names = array_values(array_filter(
+          is_array($names) ? $names : [],
+          static fn($name) => is_string($name) && trim($name) !== ''
+        ));
+      }
       $committeeRoleKeys = [
         'Tränarkommitté' => 'Tränar- och utbildningsansvarig',
         'Kursadministrationskommitté' => 'Kursadministratör',
