@@ -46,10 +46,13 @@ Normal användning:
     "start": "2026-04-13 18:00:00",
     "end": "2026-04-13 20:00:00",
     "location": "Lilla salen",
-    "url": null
+    "url": null,
+    "checkIn": false
   }
 ]
 ```
+
+`checkIn` är `true` när ett tillfälle för samma event matchar aktivitetens datum. Backend använder först `schedule.occasions` från public events-API:t. Om den listan saknas hämtas eventets bokningssida och dess `Planned occasions`-tabell används som reservkälla. Finns inget tillfälle för datumet är `checkIn` `false`, och frontend visar då pillen `Ingen incheckning`. Eventuella fel vid hämtning av bokningssidor redovisas i debug-svarets `meta.sources.eventPageFetchFailures`.
 
 Debug-läge:
 

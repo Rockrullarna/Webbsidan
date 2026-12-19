@@ -54,28 +54,32 @@ test('handles nested calendar API payloads', async ({ page }) => {
         start: `${formatDate(5)} 18:30:00`,
         end: `${formatDate(5)} 19:45:00`,
         location: 'Fixture Hall A',
-        url: 'https://example.test/signup/fixture-a'
+        url: 'https://example.test/signup/fixture-a',
+        checkIn: true
       },
       {
         name: 'Fixture follow-up event',
         start: `${formatDate(6)} 19:00:00`,
         end: `${formatDate(6)} 20:30:00`,
         location: 'Fixture Hall B',
-        url: null
+        url: null,
+        checkIn: true
       },
       {
         name: 'Fixture event with booking link',
         start: `${formatDate(7)} 15:00:00`,
         end: `${formatDate(7)} 16:00:00`,
         location: 'Fixture Hall C',
-        url: 'https://example.test/signup/direct-schedule'
+        url: 'https://example.test/signup/direct-schedule',
+        checkIn: true
       },
       {
         name: 'Fixture room split event',
         start: `${formatDate(8)} 18:00:00`,
         end: `${formatDate(8)} 20:00:00`,
         location: 'Lilla salen',
-        url: null
+        url: null,
+        checkIn: false
       }
     ],
     debug: {
@@ -100,8 +104,41 @@ test('handles nested calendar API payloads', async ({ page }) => {
   await expect(page.getByText('15:00–16:00')).toBeVisible();
   await expect(page.getByText('18:00–20:00')).toBeVisible();
   await expect(page.locator('.rr-kal-location-pill--lilla')).toBeVisible();
+  await expect(page.locator('.rr-kal-location-pill--no-check-in')).toHaveText('Ingen incheckning');
+  await expect(page.locator('.rr-kal-location-pill--no-check-in')).toHaveCount(1);
+  await expect(page.locator('.rr-kal-location-pill--no-check-in').locator('..')).toHaveClass(/rr-kal-pills/);
   await expect(page.getByRole('link', { name: 'Fixture event with booking link' })).toHaveAttribute('href', 'https://example.test/signup/direct-schedule');
   await expect(page.getByText('Inga kommande aktiviteter hittades för de närmaste dagarna.')).toHaveCount(0);
+});
+
+test('uses the beta calendar API when the page is under /beta', async ({ page }) => {
+  let betaApiRequested = false;
+
+  await page.addInitScript(() => {
+    window.history.replaceState({}, '', '/beta/aktivitetskalender/');
+  });
+  await page.route('**/aktivitetskalender/data.php**', async (route) => {
+    betaApiRequested = new URL(route.request().url()).pathname.startsWith('/beta/');
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          name: 'Fixture beta event',
+          start: `${formatDate(5)} 18:30:00`,
+          end: `${formatDate(5)} 19:45:00`,
+          location: 'Fixture Hall',
+          url: null,
+          checkIn: true
+        }
+      ])
+    });
+  });
+
+  await page.goto('/aktivitetskalender/');
+
+  await expect(page.getByText('Fixture beta event')).toBeVisible();
+  expect(betaApiRequested).toBe(true);
 });
 
 test('renders backend-expanded recurring occurrences', async ({ page }) => {
@@ -111,7 +148,8 @@ test('renders backend-expanded recurring occurrences', async ({ page }) => {
       start: `${formatDate(offsetToWeekday(1, 1))} 18:00:00`,
       end: `${formatDate(offsetToWeekday(1, 1))} 20:00:00`,
       location: 'Fixture Hall E',
-      url: 'https://example.test/signup/ongoing-series'
+      url: 'https://example.test/signup/ongoing-series',
+      checkIn: true
     }
   ]);
 
@@ -133,14 +171,16 @@ test('renders October events with correct autumn booking links', async ({ page }
       start: `${octDate} 18:30:00`,
       end: `${octDate} 20:00:00`,
       location: 'Stora salen',
-      url: 'https://example.test/signup/autumn-course'
+      url: 'https://example.test/signup/autumn-course',
+      checkIn: true
     },
     {
       name: 'Fixture hösttermin utan länk',
       start: `${octDate} 19:00:00`,
       end: `${octDate} 21:00:00`,
       location: 'Lilla salen',
-      url: null
+      url: null,
+      checkIn: true
     }
   ]);
 

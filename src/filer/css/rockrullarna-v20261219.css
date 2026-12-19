@@ -1787,9 +1787,10 @@ header {
   }
 }
 .rr-kal-location-pill {
-  display: block;
+  display: inline-flex;
+  align-items: center;
   width: fit-content;
-  margin-top: 0.3rem;
+  margin: 0;
   padding: 0.15rem 0.55rem 0.18rem 0.4rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1804,14 +1805,20 @@ header {
 .rr-kal-location-pill::before {
   content: '';
   display: inline-block;
+  flex: 0 0 0.4rem;
   width: 0.4rem;
   height: 0.4rem;
   margin-right: 0.35rem;
   border-radius: 999px;
   background: currentColor;
-  vertical-align: middle;
-  position: relative;
-  top: -0.05em;
+}
+
+.rr-kal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.4rem;
+  margin-top: 0.3rem;
 }
 
 .rr-kal-location-pill--stora {
@@ -1824,6 +1831,12 @@ header {
   border-color: rgba(160, 100, 240, 0.28);
   background: rgba(160, 100, 240, 0.07);
   color: #a064f0;
+}
+
+.rr-kal-location-pill--no-check-in {
+  border-color: rgba(255, 193, 7, 0.35);
+  background: rgba(255, 193, 7, 0.1);
+  color: #e0ad00;
 }
 
 [data-bs-theme=light] .rr-kal-location-pill {
@@ -1842,6 +1855,12 @@ header {
   border-color: rgba(120, 60, 200, 0.22);
   background: rgba(120, 60, 200, 0.07);
   color: #783cc8;
+}
+
+[data-bs-theme=light] .rr-kal-location-pill--no-check-in {
+  border-color: rgba(154, 107, 0, 0.25);
+  background: rgba(255, 193, 7, 0.16);
+  color: #805900;
 }
 
 /* #endregion Aktivitetskalender */

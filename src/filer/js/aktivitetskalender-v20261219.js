@@ -13,7 +13,8 @@
   'use strict';
 
   // #region Config
-  var API_BASE = '/aktivitetskalender/data.php';
+  var BASE_PATH = /^\/beta(?:\/|$)/.test(window.location.pathname) ? '/beta' : '';
+  var API_BASE = BASE_PATH + '/aktivitetskalender/data.php';
   var DEFAULT_DAYS = 180;
   var DEFAULT_LIMIT = 500;
   var CONTAINER_ID = 'rr-kalender';
@@ -91,6 +92,12 @@
       modifier = ' rr-kal-location-pill--lilla';
     }
     return el('span', { 'class': 'rr-kal-location-pill' + modifier }, location);
+  }
+
+  function buildNoCheckInPill() {
+    return el('span', {
+      'class': 'rr-kal-location-pill rr-kal-location-pill--no-check-in'
+    }, 'Ingen incheckning');
   }
 
   function buildDateBadge(date, extraClassName) {
@@ -172,7 +179,8 @@
         start: startDate,
         end: endDate,
         location: item && item.location ? String(item.location).trim() : '',
-        url: item && item.url ? String(item.url).trim() : ''
+        url: item && item.url ? String(item.url).trim() : '',
+        checkIn: item && item.checkIn === true
       });
     });
 
@@ -264,6 +272,7 @@
       var isNewDate = dateStr !== previousDate;
       var dateCell = el('td', { 'class': 'rr-kal-date text-nowrap' });
       var nameCell = el('td', { 'class': 'rr-kal-name' });
+      var pills;
       var timeStr = formatTime(eventItem.start);
 
       // Mobil-layouten använder radens datum-attribut för kortens rubrik.
@@ -293,8 +302,15 @@
         nameCell.textContent = eventItem.name;
       }
 
-      if (eventItem.location) {
-        nameCell.appendChild(buildLocationPill(eventItem.location));
+      if (eventItem.location || !eventItem.checkIn) {
+        pills = el('div', { 'class': 'rr-kal-pills' });
+        if (eventItem.location) {
+          pills.appendChild(buildLocationPill(eventItem.location));
+        }
+        if (!eventItem.checkIn) {
+          pills.appendChild(buildNoCheckInPill());
+        }
+        nameCell.appendChild(pills);
       }
       row.appendChild(nameCell);
 

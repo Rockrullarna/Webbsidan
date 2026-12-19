@@ -5,7 +5,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 // #region Config
 $cacheTtlSeconds = 15 * 60;
-$cacheSchemaVersion = 4;
+$cacheSchemaVersion = 5;
 $debug = filter_input(INPUT_GET, 'debug', FILTER_VALIDATE_BOOLEAN) ?? false;
 $org = 'rockrullarna';
 const DANS_BASE_URL = 'https://dans.se';
@@ -23,11 +23,11 @@ $cacheFile = $cacheDir . DIRECTORY_SEPARATOR . 'calendar-' . $org . '-' . $days 
 // #endregion
 
 // #region Cache And Remote Fetch
-function fetch_remote_text(string $url): string
+function fetch_remote_text(string $url, int $timeoutSeconds = 20): string
 {
     $context = stream_context_create([
         'http' => [
-            'timeout' => 20,
+            'timeout' => $timeoutSeconds,
             'user_agent' => 'RR-Webbsidan aktivitetskalender'
         ]
     ]);
@@ -42,7 +42,7 @@ function fetch_remote_text(string $url): string
         curl_setopt_array($curlHandle, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_TIMEOUT => 20,
+            CURLOPT_TIMEOUT => $timeoutSeconds,
             CURLOPT_USERAGENT => 'RR-Webbsidan aktivitetskalender'
         ]);
 
@@ -160,8 +160,8 @@ function is_current_cache_version(array $meta, int $cacheSchemaVersion): bool
 function normalize_text(string $value): string
 {
     $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    $value = preg_replace('/\s+/u', ' ', trim($value)) ?? trim($value);
-    return mb_strtolower($value, 'UTF-8');
+    $value = preg_replace('/[\s\p{Z}]+/u', ' ', trim($value)) ?? trim($value);
+    return mb_strtolower(trim($value), 'UTF-8');
 }
 
 function extract_month_day(string $headingText): ?array
@@ -373,8 +373,15 @@ function build_event_start_key(string $name, string $start): string
 
 function create_datetime_from_timestamp(string $value): ?DateTimeImmutable
 {
-    $dateTime = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $value);
-    return $dateTime === false ? null : $dateTime;
+    if (trim($value) === '') {
+        return null;
+    }
+
+    try {
+        return (new DateTimeImmutable($value))->setTimezone(new DateTimeZone(date_default_timezone_get()));
+    } catch (Exception $exception) {
+        return null;
+    }
 }
 
 function add_event_url_lookup(array &$urlsByExactKey, array &$urlsByStartKey, string $name, DateTimeImmutable $start, DateTimeImmutable $end, string $url): void
@@ -389,6 +396,7 @@ function build_event_url_lookups(array $sourceEvents): array
 {
     $urlsByExactKey = [];
     $urlsByStartKey = [];
+    $occasionsByEventDate = [];
     $recurringEvents = [];
 
     foreach ($sourceEvents as $event) {
@@ -399,7 +407,17 @@ function build_event_url_lookups(array $sourceEvents): array
         $timeRange = extract_time_range_from_info((string) ($schedule['dayAndTimeInfo'] ?? ''));
         $url = build_event_url($event);
 
-        if ($name === '' || $url === null || empty($startInfo['date'])) {
+        $occasions = is_array($schedule['occasions'] ?? null) ? $schedule['occasions'] : [];
+        if ($url !== null) {
+            foreach ($occasions as $occasion) {
+                $occasionStart = create_datetime_from_timestamp((string) ($occasion['startDateTime'] ?? ''));
+                if ($occasionStart !== null) {
+                    $occasionsByEventDate[$url][$occasionStart->format('Y-m-d')] = true;
+                }
+            }
+        }
+
+        if ($name === '' || empty($startInfo['date'])) {
             continue;
         }
 
@@ -422,12 +440,13 @@ function build_event_url_lookups(array $sourceEvents): array
 
         $plannedOccasions = max(1, (int) ($schedule['numberOfPlannedOccasions'] ?? 0));
         if ($plannedOccasions <= 1) {
-            add_event_url_lookup($urlsByExactKey, $urlsByStartKey, $name, $eventStart, $eventEnd, $url);
+            if ($url !== null) {
+                add_event_url_lookup($urlsByExactKey, $urlsByStartKey, $name, $eventStart, $eventEnd, $url);
+            }
             continue;
         }
 
-        $occasions = is_array($schedule['occasions'] ?? null) ? $schedule['occasions'] : [];
-        if (!empty($occasions)) {
+        if (!empty($occasions) && $url !== null) {
             $defaultDurationSeconds = max(0, $eventEnd->getTimestamp() - $eventStart->getTimestamp());
 
             foreach ($occasions as $occasion) {
@@ -466,22 +485,13 @@ function build_event_url_lookups(array $sourceEvents): array
     return [
         'exact' => $urlsByExactKey,
         'start' => $urlsByStartKey,
+        'occasions' => $occasionsByEventDate,
         'recurring' => $recurringEvents
     ];
 }
 
-function find_matching_event_url(array $eventUrlLookups, string $name, string $start, string $end): ?string
+function find_matching_recurring_event(array $eventUrlLookups, string $name, string $start, string $end): ?array
 {
-    $exactKey = build_event_key($name, $start, $end);
-    if (isset($eventUrlLookups['exact'][$exactKey])) {
-        return $eventUrlLookups['exact'][$exactKey];
-    }
-
-    $startKey = build_event_start_key($name, $start);
-    if (isset($eventUrlLookups['start'][$startKey])) {
-        return $eventUrlLookups['start'][$startKey];
-    }
-
     $scheduleStart = create_datetime_from_timestamp($start);
     if ($scheduleStart === null) {
         return null;
@@ -540,7 +550,34 @@ function find_matching_event_url(array $eventUrlLookups, string $name, string $s
         }
     }
 
-    return $bestMatch !== null ? $bestMatch['url'] : null;
+    return $bestMatch;
+}
+
+function find_matching_event_url(array $eventUrlLookups, string $name, string $start, string $end): ?string
+{
+    $exactKey = build_event_key($name, $start, $end);
+    if (isset($eventUrlLookups['exact'][$exactKey])) {
+        return $eventUrlLookups['exact'][$exactKey];
+    }
+
+    $startKey = build_event_start_key($name, $start);
+    if (isset($eventUrlLookups['start'][$startKey])) {
+        return $eventUrlLookups['start'][$startKey];
+    }
+
+    $recurringEvent = find_matching_recurring_event($eventUrlLookups, $name, $start, $end);
+    return $recurringEvent['url'] ?? null;
+}
+
+function event_has_checkin(array $eventUrlLookups, ?string $eventUrl, string $start): bool
+{
+    if ($eventUrl === null || $eventUrl === '') {
+        return false;
+    }
+
+    $startDate = create_datetime_from_timestamp($start);
+    return $startDate !== null
+        && isset($eventUrlLookups['occasions'][$eventUrl][$startDate->format('Y-m-d')]);
 }
 
 function append_unique_event(array &$events, array &$eventKeys, array $event): void
@@ -567,6 +604,8 @@ function append_unique_event(array &$events, array &$eventKeys, array $event): v
             (string) ($existingEvent['location'] ?? ''),
             (string) ($event['location'] ?? '')
         );
+        $events[$existingIndex]['checkIn'] = ($existingEvent['checkIn'] ?? false)
+            || ($event['checkIn'] ?? false);
 
         if (($existingEvent['end'] ?? '') === '' && !empty($event['end'])) {
             $events[$existingIndex]['end'] = $event['end'];
@@ -651,7 +690,8 @@ function parse_schedule_events(string $scheduleHtml, array $eventUrlLookups): ar
                     'start' => $start,
                     'end' => $end,
                     'location' => $location,
-                    'url' => $eventUrl
+                    'url' => $eventUrl,
+                    'checkIn' => event_has_checkin($eventUrlLookups, $eventUrl, $start)
                 ]);
             }
         }
@@ -660,7 +700,7 @@ function parse_schedule_events(string $scheduleHtml, array $eventUrlLookups): ar
     return $events;
 }
 
-function parse_api_events(string $eventsJson, int $days): array
+function parse_api_events(string $eventsJson, int $days, array $eventUrlLookups): array
 {
     $sourceEvents = parse_events_payload($eventsJson);
     $events = [];
@@ -716,9 +756,174 @@ function parse_api_events(string $eventsJson, int $days): array
             'start' => $seriesStart->format('Y-m-d H:i:s'),
             'end' => $eventEnd->format('Y-m-d H:i:s'),
             'location' => $location,
-            'url' => $eventUrl
+            'url' => $eventUrl,
+            'checkIn' => event_has_checkin($eventUrlLookups, $eventUrl, $seriesStart->format('Y-m-d H:i:s'))
         ]);
     }
+
+    return $events;
+}
+
+function is_dans_shop_url(string $url): bool
+{
+    $parts = parse_url($url);
+    if (!is_array($parts)
+        || strtolower((string) ($parts['scheme'] ?? '')) !== 'https'
+        || strtolower((string) ($parts['host'] ?? '')) !== 'dans.se'
+        || !preg_match('~^/[a-z0-9_-]+/shop/new$~i', (string) ($parts['path'] ?? ''))
+    ) {
+        return false;
+    }
+
+    parse_str((string) ($parts['query'] ?? ''), $query);
+    return isset($query['event']) && ctype_digit((string) $query['event']);
+}
+
+function parse_event_page_occurrences(string $html): array
+{
+    $previousLibxmlErrorSetting = libxml_use_internal_errors(true);
+    $document = new DOMDocument();
+    $loaded = $document->loadHTML($html);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previousLibxmlErrorSetting);
+
+    if (!$loaded) {
+        return [];
+    }
+
+    $xpath = new DOMXPath($document);
+    $headings = $xpath->query('//b[normalize-space(.)="Planned occasions"]');
+    $heading = $headings === false ? null : $headings->item(0);
+    if (!$heading instanceof DOMNode) {
+        return [];
+    }
+
+    $tables = $xpath->query('following-sibling::table[1]', $heading);
+    $table = $tables === false ? null : $tables->item(0);
+    if (!$table instanceof DOMNode) {
+        return [];
+    }
+
+    $occurrences = [];
+    foreach ($xpath->query('.//tr', $table) ?: [] as $row) {
+        $cells = $xpath->query('./td', $row);
+        if ($cells === false || $cells->length < 4) {
+            continue;
+        }
+
+        $date = extract_month_day(trim($cells->item(2)?->textContent ?? ''));
+        if ($date === null || extract_time_range_from_info(trim($cells->item(3)?->textContent ?? '')) === null) {
+            continue;
+        }
+
+        $occurrences[sprintf('%02d-%02d', $date['month'], $date['day'])] = true;
+    }
+
+    return $occurrences;
+}
+
+function fetch_event_page_occurrences(array $events, array &$errors): array
+{
+    $urls = [];
+    foreach ($events as $event) {
+        $url = (string) ($event['url'] ?? '');
+        if (empty($event['checkIn']) && is_dans_shop_url($url)) {
+            $urls[$url] = true;
+        }
+    }
+
+    if ($urls === []) {
+        return [];
+    }
+
+    $pages = [];
+    if (function_exists('curl_multi_init') && function_exists('curl_init')) {
+        $multiHandle = curl_multi_init();
+        $handles = [];
+
+        foreach (array_keys($urls) as $url) {
+            $handle = curl_init($url);
+            if ($handle === false) {
+                $errors[] = ['url' => $url, 'message' => 'Kunde inte initiera hämtning av bokningssidan.'];
+                continue;
+            }
+
+            curl_setopt_array($handle, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_CONNECTTIMEOUT => 3,
+                CURLOPT_TIMEOUT => 6,
+                CURLOPT_USERAGENT => 'RR-Webbsidan aktivitetskalender'
+            ]);
+            curl_multi_add_handle($multiHandle, $handle);
+            $handles[$url] = $handle;
+        }
+
+        do {
+            do {
+                $multiStatus = curl_multi_exec($multiHandle, $active);
+            } while ($multiStatus === CURLM_CALL_MULTI_PERFORM);
+
+            if ($active > 0 && $multiStatus === CURLM_OK) {
+                $selected = curl_multi_select($multiHandle, 0.2);
+                if ($selected === -1) {
+                    usleep(100000);
+                }
+            }
+        } while ($active > 0 && $multiStatus === CURLM_OK);
+
+        foreach ($handles as $url => $handle) {
+            $content = curl_multi_getcontent($handle);
+            $statusCode = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+            $error = curl_error($handle);
+            if (is_string($content) && $statusCode >= 200 && $statusCode < 300) {
+                $pages[$url] = $content;
+            } else {
+                $errors[] = [
+                    'url' => $url,
+                    'message' => $error !== '' ? $error : 'HTTP-status ' . $statusCode
+                ];
+            }
+
+            curl_multi_remove_handle($multiHandle, $handle);
+            curl_close($handle);
+        }
+
+        curl_multi_close($multiHandle);
+    } else {
+        foreach (array_keys($urls) as $url) {
+            try {
+                $pages[$url] = fetch_remote_text($url, 6);
+            } catch (RuntimeException $exception) {
+                $errors[] = ['url' => $url, 'message' => $exception->getMessage()];
+            }
+        }
+    }
+
+    $occurrencesByUrl = [];
+    foreach ($pages as $url => $html) {
+        $occurrencesByUrl[$url] = parse_event_page_occurrences($html);
+    }
+
+    return $occurrencesByUrl;
+}
+
+function apply_event_page_checkin(array $events, array $occurrencesByUrl): array
+{
+    foreach ($events as &$event) {
+        if (!empty($event['checkIn'])) {
+            continue;
+        }
+
+        $url = (string) ($event['url'] ?? '');
+        $start = create_datetime_from_timestamp((string) ($event['start'] ?? ''));
+        if ($start !== null
+            && isset($occurrencesByUrl[$url][$start->format('m-d')])
+        ) {
+            $event['checkIn'] = true;
+        }
+    }
+    unset($event);
 
     return $events;
 }
@@ -770,9 +975,16 @@ try {
     // Schedule är huvudkälla för faktiska visningstillfällen.
     // API:t används både för kompletterande poster och för att hitta bokningslänkar.
     $sourceEvents = parse_events_payload($eventsJson);
-    $apiEvents = parse_api_events($eventsJson, $days);
     $eventUrlLookups = build_event_url_lookups($sourceEvents);
+    $apiEvents = parse_api_events($eventsJson, $days, $eventUrlLookups);
     $scheduleEvents = parse_schedule_events($scheduleHtml, $eventUrlLookups);
+    $eventPageErrors = [];
+    $eventPageOccurrences = fetch_event_page_occurrences(
+        array_merge($scheduleEvents, $apiEvents),
+        $eventPageErrors
+    );
+    $scheduleEvents = apply_event_page_checkin($scheduleEvents, $eventPageOccurrences);
+    $apiEvents = apply_event_page_checkin($apiEvents, $eventPageOccurrences);
     $mergedEvents = merge_events($scheduleEvents, $apiEvents);
     $meta = [
         'schemaVersion' => $cacheSchemaVersion,
@@ -782,7 +994,8 @@ try {
         'sources' => [
             'scheduleCount' => count($scheduleEvents),
             'apiCount' => count($apiEvents),
-            'mergedCount' => count($mergedEvents)
+            'mergedCount' => count($mergedEvents),
+            'eventPageFetchFailures' => $eventPageErrors
         ],
         'cache' => [
             'status' => 'miss',
