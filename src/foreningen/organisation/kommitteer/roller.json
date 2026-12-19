@@ -58,8 +58,7 @@
     "Café och receptionsansvarig": []
   },
   "Övriga kommittéer": {
-    "Ekonomikommitté": ["Helena Luthman", "Jonas Arvidson"],
-    "Ekonomikommitté – kassör och sammankallande": ["Annica Kindborg"],
+    "Ekonomikommitté": ["Annica Kindborg", "Jonas Arvidson"],
     "Eventkommitté": ["Emil Schyman", "Jonas Arvidson"],
     "Tävlingskommitté": ["Pernilla Söderqvist", "Jens Wiklund", "Elin Nordeman"],
     "Marknadsföringskommitté": ["Nellie Modin", "Stefan Ericsson", "Jens Wiklund", "Jonas Arvidson"],
@@ -68,7 +67,7 @@
     "Socialdanskommitté": ["Thomas Modin", "Ulrika Aronsson", "David Pilblad", "Maria R Holm"],
     "Musikkommitté": ["Jens Wiklund", "Jonas Arvidson", "Sara Sjöström"],
     "Huvudansvariga": {
-      "Ekonomikommitté – kassör och sammankallande": "Annica Kindborg",
+      "Ekonomikommitté": "Annica Kindborg",
       "Tränarkommitté": "Thomas Modin"
     }
   },

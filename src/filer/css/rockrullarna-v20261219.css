@@ -2912,6 +2912,19 @@ header {
   --trainer-section-accent: linear-gradient(90deg, #00abd6, #23c6ef);
 }
 
+.rr-committee-responsible-pill {
+  border-color: rgba(255,149,40,0.55);
+  color: #ffd7a6;
+  background: rgba(255,149,40,0.20);
+  font-weight: 800;
+}
+
+.rr-committee-section-pill {
+  border-color: rgba(82,225,180,0.55);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
 .rr-trainer-role-pill--vacant {
   border-style: dashed;
   border-width: 1.5px;
@@ -5001,6 +5014,18 @@ header {
   color: #7f1d1d;
   background: #ffe5e5;
   font-weight: 800;
+}
+
+[data-bs-theme=light] .rr-committee-responsible-pill {
+  border-color: #d87a2e;
+  color: #7f3500;
+  background: #ffe8d4;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
 }
 
 [data-bs-theme=light] .rr-event-card-title {

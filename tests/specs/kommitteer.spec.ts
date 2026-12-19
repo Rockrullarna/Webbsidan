@@ -7,7 +7,7 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   await page.goto(`${root}/kommitteer/`);
   await expect(page.getByRole('heading', { name: 'Kommittéer', level: 1 })).toBeVisible();
 
-  for (const group of ['Ungdomskommitté', 'Teknikkommitté', 'Festkommitté', 'Föreningsgemensamma roller', 'Övriga kommittéer']) {
+  for (const group of ['Ungdomskommitté', 'Teknikkommitté', 'Festkommitté', 'Gemensamma kommittéer', 'Föreningsgemensamma roller']) {
     const section = page.locator('section').filter({ has: page.getByRole('heading', { name: group, exact: true }) });
     await expect(section).toBeVisible();
   }
@@ -37,6 +37,13 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   const alfCard = wcsGroup.locator('.rr-trainer-card').filter({ hasText: 'Alf Hulldin' });
   await expect(alfCard.locator('.rr-trainer-role-pill').nth(0)).toContainText('Musikansvarig');
   await expect(alfCard.locator('.rr-trainer-role-pill').nth(1)).toContainText('Musikgruppen');
+
+  const commonCommitteeSection = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Gemensamma kommittéer', exact: true }) });
+  await expect(commonCommitteeSection).toContainText('Annica Kindborg');
+  await expect(commonCommitteeSection).not.toContainText('Helena Luthman');
+  await expect(commonCommitteeSection).toContainText('Huvudansvarig');
+  await expect(commonCommitteeSection).toContainText('Tränarkommitté');
+  await expect(commonCommitteeSection).toContainText('Thomas Modin');
 
   const roleClassNames = [
     'danskommitteansvarig',
