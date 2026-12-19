@@ -87,14 +87,15 @@
       "Musikansvarig": ["Jens Wiklund"]
     },
     "West Coast Swing": {
-      "Danskommitté": ["Sara Sjöström", "Jonas Arvidson", "Elin Nordeman", "Regina Holmberg"],
-      "Danskommittéansvarig": ["Sara Sjöström"],
-      "Tränar- och utbildningsansvarig": ["Sara Sjöström", "Jonas Arvidson"],
-      "Kursadministratör": ["Sara Sjöström", "Jonas Arvidson"],
-      "Marknadsföringsansvarig (sociala media)": ["Jonas Arvidson"],
-      "Tävlingsansvarig": ["Elin Nordeman"],
+      "Danskommitté": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson", "Daniel Stephansen", "Åsa Håkansson"],
+      "Danskommittéansvarig": ["Kalle Burbeck"],
+      "Tränar- och utbildningsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
+      "Kursadministratör": ["Annette Asplund", "Gunnar Håkansson"],
+      "Marknadsföringsansvarig (sociala media)": [],
+      "Tävlingsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
       "Socialdansansvarig": ["Regina Holmberg"],
-      "Musikansvarig": ["Jonas Arvidson", "Sara Sjöström"]
+      "Musikansvarig": ["Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson"],
+      "Socialdans": ["Daniel Stephansen", "Alf Hulldin", "Åsa Håkansson"]
     },
     "Barndans": {}
   }

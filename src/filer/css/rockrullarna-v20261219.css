@@ -2885,6 +2885,27 @@ header {
   background: rgba(255,210,94,0.16);
 }
 
+.rr-trainer-role-pill--socialdansgrupp {
+  border-color: rgba(255,111,169,0.58);
+  color: #ffadd0;
+  background: rgba(255,111,169,0.15);
+}
+
+.rr-trainer-role-pill--committee-other {
+  border-color: rgba(0,171,214,0.48);
+  color: #5fd8ff;
+  background: rgba(0,171,214,0.14);
+}
+
+.rr-dance-role-item--vacant {
+  margin-top: 0.15rem;
+}
+
+.rr-committee-role-section {
+  margin-top: 1.25rem;
+  --trainer-section-accent: linear-gradient(90deg, #00abd6, #23c6ef);
+}
+
 .rr-trainer-role-pill--vacant {
   border-style: dashed;
   border-width: 1.5px;
@@ -4949,6 +4970,18 @@ header {
   border-color: #c89a24;
   color: #6f5510;
   background: #fff2c7;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--socialdansgrupp {
+  border-color: #b94b76;
+  color: #74213f;
+  background: #fff0f5;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--committee-other {
+  border-color: #44a6d6;
+  color: #07557d;
+  background: #dff3ff;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--vacant {

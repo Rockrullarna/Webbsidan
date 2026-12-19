@@ -17,11 +17,22 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
     await expect(page.getByRole('heading', { name: sectionName, exact: true, level: 3 })).toBeVisible();
   }
   const buggGroup = page.locator('.rr-dance-committee-section--bugg');
-  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Socialdansansvarig');
+  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Socialdansgrupp');
+  await expect(buggGroup.locator('.rr-trainer-role-pill--socialdansgrupp').first()).toBeVisible();
   await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Thomas Modin');
   await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Vakant – saknas');
   await expect(buggGroup.locator('.rr-trainer-role-pill--vacant').first()).toBeVisible();
   await expect(buggGroup.locator('.rr-trainer-card').first()).toContainText('Danskommittéansvarig');
+
+  const wcsGroup = page.locator('.rr-dance-committee-section--wcs');
+  await expect(wcsGroup).toContainText('Kalle Burbeck');
+  await expect(wcsGroup).toContainText('Håkan Viklund');
+  await expect(wcsGroup).toContainText('Elin Reuterwall');
+  await expect(wcsGroup).toContainText('Annette Asplund');
+  await expect(wcsGroup).toContainText('Gunnar Håkansson');
+  await expect(wcsGroup).toContainText('Regina Holmberg');
+  await expect(wcsGroup).toContainText('Daniel Stephansen');
+  await expect(wcsGroup).toContainText('Vakant – Försöka rekrytera bland våra kursdeltagare');
 
   const roleClassNames = [
     'danskommitteansvarig',
@@ -30,9 +41,8 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
     'marknadsforingsansvarig',
     'tavlingsansvarig',
     'socialdansansvarig',
-    'socialdans',
+    'socialdansgrupp',
     'musikansvarig',
-    'tavlingsverksamhet',
   ];
   for (const roleClassName of roleClassNames) {
     await expect(buggGroup.locator(`.rr-trainer-role-pill--${roleClassName}`).first()).toBeVisible();
