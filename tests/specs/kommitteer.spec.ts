@@ -44,6 +44,9 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   await expect(commonCommitteeSection).toContainText('Huvudansvarig');
   await expect(commonCommitteeSection).toContainText('Tränarkommitté');
   await expect(commonCommitteeSection).toContainText('Thomas Modin');
+  await expect(commonCommitteeSection).toContainText('Jens Wiklund');
+  await expect(commonCommitteeSection).toContainText('Sara Sjöström');
+  await expect(commonCommitteeSection).toContainText('Jonas Arvidson');
   await expect(commonCommitteeSection).toContainText('Kursadministration');
   await expect(commonCommitteeSection).toContainText('Huvudansvarig: Vakant – saknas');
 

@@ -259,26 +259,6 @@
         echo '</div></div></article>';
       }
 
-      if ($danceRoleKey !== '') {
-        $coveredSections = [];
-        foreach ($names as $name) {
-          foreach (array_keys($roleSectionNames[trim((string) $name)] ?? []) as $sectionName) {
-            $coveredSections[$sectionName] = true;
-          }
-        }
-        foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) {
-          if (!isset($coveredSections[$sectionName])) {
-            $sectionClass = $sectionName === 'West Coast Swing' ? 'wcs' : strtolower(strtr($sectionName, ['å'=>'a','ä'=>'a','ö'=>'o',' '=>'-']));
-            echo '<article class="rr-trainer-card rr-committee-vacant-card">';
-            echo '<div class="rr-trainer-photo-placeholder" role="img" aria-label="Vakant inom ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '"><span>Vakant</span></div>';
-            echo '<div class="rr-trainer-card-content"><h4 class="rr-trainer-name">Vakant – ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</h4>';
-            echo '<div class="rr-trainer-role-list">';
-            echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas</span>';
-            echo '<span class="rr-trainer-role-pill rr-committee-section-pill rr-committee-section-pill--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</span>';
-            echo '</div></div></article>';
-          }
-        }
-      }
       echo '</div>';
     }
     echo '</div>';
