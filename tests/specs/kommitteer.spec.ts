@@ -16,6 +16,11 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   for (const sectionName of ['Barndans', 'Bugg', 'Fox', 'West Coast Swing']) {
     await expect(page.getByRole('heading', { name: sectionName, exact: true, level: 3 })).toBeVisible();
   }
+  const buggGroup = page.locator('.rr-dance-committee-section--bugg');
+  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Socialdansansvarig');
+  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Thomas Modin');
+  await expect(buggGroup.locator('.rr-dance-role-overview')).toContainText('Vakant');
+  await expect(buggGroup.locator('.rr-trainer-card').first()).toContainText('Danskommittéansvarig');
 
   await expect(page.getByRole('heading', { name: 'Styrelse', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Valberedning', exact: true })).toHaveCount(0);

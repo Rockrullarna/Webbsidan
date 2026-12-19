@@ -112,10 +112,40 @@
       'West Coast Swing' => 'wcs',
     ][$sectionName] ?? 'committee';
 
-    echo '<div id="' . htmlspecialchars($sectionId, ENT_QUOTES, 'UTF-8') . '" class="rr-association-roster-block rr-trainer-section rr-dance-committee-section rr-dance-committee-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '" aria-labelledby="' . htmlspecialchars($sectionId . '-heading', ENT_QUOTES, 'UTF-8') . '">';
+    echo '<div id="' . htmlspecialchars($sectionId, ENT_QUOTES, 'UTF-8') . '" class="rr-association-roster-block rr-trainer-section rr-trainer-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . ' rr-dance-committee-section rr-dance-committee-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '" aria-labelledby="' . htmlspecialchars($sectionId . '-heading', ENT_QUOTES, 'UTF-8') . '">';
     echo '<div class="rr-trainer-section-header">';
     echo '<h3 id="' . htmlspecialchars($sectionId . '-heading', ENT_QUOTES, 'UTF-8') . '" class="rr-association-roster-title">' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</h3>';
     echo '<p class="rr-association-roster-meta">' . count($members) . ' personer</p>';
+    echo '</div>';
+
+    echo '<div class="rr-dance-role-overview" aria-label="Sektionsroller för ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '">';
+    $overviewRoles = [
+      'Danskommittéansvarig',
+      'Tränar- och utbildningsansvarig',
+      'Kursadministratör',
+      'Marknadsföringsansvarig (sociala media)',
+      'Tävlingsansvarig',
+      'Socialdansansvarig',
+      'Socialdans',
+      'Musikansvarig',
+      'Tävlingsverksamhet',
+    ];
+    foreach ($overviewRoles as $role) {
+      $names = array_values(array_filter(
+        is_array($roles[$role] ?? null) ? $roles[$role] : [],
+        static fn($name) => is_string($name) && trim($name) !== ''
+      ));
+      $roleClass = strtolower(strtr($role, [
+        'å' => 'a', 'ä' => 'a', 'ö' => 'o', ' ' => '-', '–' => '-', '(' => '-', ')' => '',
+      ]));
+      $roleClass = preg_replace('/[^a-z0-9\-]/', '', $roleClass) ?? $roleClass;
+
+      echo '<div class="rr-dance-role-item">';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
+        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant', ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '</div>';
+    }
     echo '</div>';
 
     if (empty($members)) {
