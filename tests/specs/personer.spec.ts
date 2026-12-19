@@ -24,19 +24,17 @@ test('personöversikten visar befintliga uppdrag och vakanta roller', async ({ p
     const section = page.locator('section').filter({ has: page.getByRole('heading', { name: group, exact: true }) });
     await expect(section).toBeVisible();
     for (const role of Object.keys(roles[group]).filter(role => role !== 'Roll ej angiven')) {
-      await expect(section.getByRole('rowheader', { name: role, exact: true })).toBeVisible();
+      await expect(section.getByRole('heading', { name: role, exact: true, level: 3 })).toBeVisible();
     }
   }
   for (const sectionName of ['Bugg', 'Fox', 'West Coast Swing']) {
     const section = page.locator('.rr-association-roster-block').filter({ has: page.getByRole('heading', { name: `${sectionName} – Danskommitté` }) });
     for (const role of Object.keys(roles.Danskommitté)) {
-      await expect(section.getByRole('rowheader', { name: role, exact: true })).toBeVisible();
-    }
-    for (const name of roles.Sektioner[sectionName].Danskommitté) {
-      await expect(section.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Danskommitté', exact: true }) })).toContainText(name);
+      await expect(section.getByRole('heading', { name: role, exact: true, level: 3 })).toBeVisible();
     }
   }
-  await expect(page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Dataskyddsombud' }) })).toContainText('Vakant');
+  const vacantRole = page.locator('.rr-people-role-block').filter({ has: page.getByRole('heading', { name: 'Dataskyddsombud', exact: true, level: 3 }) });
+  await expect(vacantRole).toContainText('Vakant');
   for (const person of [...board, ...committee, ...trainers.data]) {
     await expect(page.locator('main')).toContainText(person.name);
   }

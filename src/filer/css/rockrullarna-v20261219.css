@@ -2840,6 +2840,32 @@ header {
   margin-top: 0.3rem;
 }
 
+.rr-people-role-block {
+  padding: 1rem 0 0.2rem;
+}
+
+.rr-people-role-block + .rr-people-role-block {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--b-border);
+  padding-top: 1.25rem;
+}
+
+.rr-people-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rr-people-vacant {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  border: 1px dashed var(--b-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: var(--b-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .rr-association-table {
   margin-top: 1rem;
   overflow-x: auto;
