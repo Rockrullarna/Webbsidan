@@ -2903,6 +2903,27 @@ header {
   background: rgba(0,171,214,0.14);
 }
 
+.rr-trainer-role-pill--ungdom-kommitteansvarig,
+.rr-trainer-role-pill--ungdom-kommittegrupp {
+  border-color: rgba(82,225,180,0.55);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-trainer-role-pill--teknik-kommitteansvarig,
+.rr-trainer-role-pill--teknik-kommittegrupp {
+  border-color: rgba(55,197,255,0.55);
+  color: #84dcff;
+  background: rgba(55,197,255,0.16);
+}
+
+.rr-trainer-role-pill--fest-kommitteansvarig,
+.rr-trainer-role-pill--fest-kommittegrupp {
+  border-color: rgba(255,149,40,0.55);
+  color: #ffd7a6;
+  background: rgba(255,149,40,0.20);
+}
+
 .rr-dance-role-item--vacant {
   margin-top: 0.15rem;
 }
@@ -5031,6 +5052,27 @@ header {
   border-color: #44a6d6;
   color: #07557d;
   background: #dff3ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--ungdom-kommitteansvarig,
+[data-bs-theme=light] .rr-trainer-role-pill--ungdom-kommittegrupp {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--teknik-kommitteansvarig,
+[data-bs-theme=light] .rr-trainer-role-pill--teknik-kommittegrupp {
+  border-color: #31a8d3;
+  color: #07557d;
+  background: #daf4ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--fest-kommitteansvarig,
+[data-bs-theme=light] .rr-trainer-role-pill--fest-kommittegrupp {
+  border-color: #d87a2e;
+  color: #7f3500;
+  background: #ffe8d4;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--vacant {

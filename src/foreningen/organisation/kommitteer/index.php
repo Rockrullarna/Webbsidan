@@ -77,6 +77,13 @@
       'Musikansvarig' => 'musikansvarig',
       'Musikgrupp' => 'musikgrupp',
       'Musikgruppen' => 'musikgrupp',
+      'Ungdomskommittéansvarig' => 'ungdom-kommitteansvarig',
+      'Ungdomskommittégrupp' => 'ungdom-kommittegrupp',
+      'Teknikkommittéansvarig' => 'teknik-kommitteansvarig',
+      'Teknikkommittégrupp' => 'teknik-kommittegrupp',
+      'Festkommittéansvarig' => 'fest-kommitteansvarig',
+      'Festkommittégrupp' => 'fest-kommittegrupp',
+      'Musikgruppen' => 'musikgrupp',
     ];
 
     return $roleStyleClasses[$role] ?? 'committee-other';

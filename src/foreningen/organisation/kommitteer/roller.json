@@ -35,19 +35,16 @@
     "Hjälpdansare": []
   },
   "Ungdomskommitté": {
-    "Ungdomskommitté": ["Nellie Modin", "Emma Elfström"],
     "Ungdomskommittéansvarig": [],
-    "Genomförandegrupp": []
+    "Ungdomskommittégrupp": ["Nellie Modin", "Emma Elfström"]
   },
   "Teknikkommitté": {
-    "Teknikkommitté": [],
     "Teknikkommittéansvarig": [],
-    "Genomförandegrupp": []
+    "Teknikkommittégrupp": []
   },
   "Festkommitté": {
-    "Festkommitté": ["Anna Gahm"],
     "Festkommittéansvarig": [],
-    "Genomförandegrupp": []
+    "Festkommittégrupp": ["Anna Gahm"]
   },
   "Föreningsgemensamma roller": {
     "Rollutbildningsansvarig": [],
