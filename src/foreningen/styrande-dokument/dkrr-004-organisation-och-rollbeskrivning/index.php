@@ -85,7 +85,7 @@
             <div class="underavsnitt"><a href="#kap4-7-1">4.7.1 Festkommittéansvarig</a></div>
             <div class="underavsnitt"><a href="#kap4-7-2">4.7.2 Genomförandegrupp</a></div>
             <div class="avsnitt"><a href="#kap4-8">4.8 Föreningsgemensamma roller</a></div>
-            <div class="underavsnitt"><a href="#kap4-8-1">4.8.1 Rollutbildningsansvarig</a></div>
+            <div class="underavsnitt"><a href="#kap4-8-1">4.8.1 Utbildningsansvarig</a></div>
             <div class="underavsnitt"><a href="#kap4-8-2">4.8.2 Bidragsansvarig</a></div>
             <div class="underavsnitt"><a href="#kap4-8-3">4.8.3 Marknadsföringsansvarig</a></div>
             <div class="underavsnitt"><a href="#kap4-8-4">4.8.4 Lokalansvarig</a></div>
@@ -274,7 +274,7 @@
       </tr>
       <tr>
         <td rowspan="6">Föreningsgemensamma<br />roller</td>
-        <td>Rollutbildningsansvarig</td>
+        <td>Utbildningsansvarig</td>
         <td>1–2 st</td>
       </tr>
       <tr>
@@ -1023,9 +1023,9 @@
     <p>Med föreningsgemensamma roller menas roller som varken ingår i styrelsen eller kommittéer men som är centrala och gemensamma för föreningen.</p>
     <p>&nbsp;</p>
 
-    <h4><a id="kap4-8-1" href="#kap4-8-1" class="anchor-link">🔗</a>4.8.1 Rollutbildningsansvarig</h4>
+    <h4><a id="kap4-8-1" href="#kap4-8-1" class="anchor-link">🔗</a>4.8.1 Utbildningsansvarig</h4>
     <h5>Uppdragsbeskrivning</h5>
-    <p>Som rollutbildningsansvarig ansvarar du för att säkerställa att alla rollinnehavare får den utbildning som rollen förutsätter (omfattar ej utbildning av tränare/assistent/hjälpdansare). Rollutbildningsansvarig utgör en viktig del för att bidra till att föreningens kompetens och kvalitet upprätthålls över tid.</p>
+    <p>Som utbildningsansvarig ansvarar du för att säkerställa att alla rollinnehavare får den utbildning som rollen förutsätter (omfattar ej utbildning av tränare/assistent/hjälpdansare). Utbildningsansvarig utgör en viktig del för att bidra till att föreningens kompetens och kvalitet upprätthålls över tid.</p>
     <h5>Huvudsakliga uppgifter</h5>
     <ul>
       <li>Säkerställa att alla rollinnehavare får nödvändig utbildning.
@@ -1201,7 +1201,7 @@
             <a class="nav-link underavsnitt" href="#kap4-7-1">4.7.1 Festkommittéansvarig</a>
             <a class="nav-link underavsnitt" href="#kap4-7-2">4.7.2 Genomförandegrupp</a>
             <a class="nav-link avsnitt" href="#kap4-8">4.8 Föreningsgemensamma roller</a>
-            <a class="nav-link underavsnitt" href="#kap4-8-1">4.8.1 Rollutbildningsansvarig</a>
+            <a class="nav-link underavsnitt" href="#kap4-8-1">4.8.1 Utbildningsansvarig</a>
             <a class="nav-link underavsnitt" href="#kap4-8-2">4.8.2 Bidragsansvarig</a>
             <a class="nav-link underavsnitt" href="#kap4-8-3">4.8.3 Marknadsföringsansvarig</a>
             <a class="nav-link underavsnitt" href="#kap4-8-4">4.8.4 Lokalansvarig</a>
