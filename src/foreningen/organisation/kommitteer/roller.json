@@ -1,39 +1,4 @@
 {
-  "Styrelse": {
-    "Firmatecknare": [],
-    "Ordförande": [],
-    "Vice ordförande": [],
-    "Ledamot": [],
-    "Suppleant": [],
-    "Sekreterare": [],
-    "Kassör": []
-  },
-  "Valberedning": {
-    "Ordförande": [],
-    "Ledamot": [],
-    "Roll ej angiven": []
-  },
-  "Revisor": {
-    "Revisor": ["Karl-Erik Wallin", "Kjell Englund"],
-    "Revisorersättare": ["Jonas Stenström", "Maria Carneland"]
-  },
-  "Danskommitté": {
-    "Danskommitté": [],
-    "Danskommittéansvarig": [],
-    "Tränar- och utbildningsansvarig": [],
-    "Kursadministratör": [],
-    "Marknadsföringsansvarig (sociala media)": [],
-    "Tävlingsansvarig": [],
-    "Tävlingsverksamhet": [],
-    "Socialdansansvarig": [],
-    "Socialdans": [],
-    "Musikansvarig": [],
-    "Musikgrupp": [],
-    "Huvudtränare": [],
-    "Tränare": [],
-    "Assistent": [],
-    "Hjälpdansare": []
-  },
   "Ungdomskommitté": {
     "Ungdomskommittéansvarig": [],
     "Ungdomskommittégrupp": ["Nellie Modin", "Emma Elfström"]
