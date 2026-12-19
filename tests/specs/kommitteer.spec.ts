@@ -37,9 +37,14 @@ test('organisationen länkar till kommittésidan', async ({ page }) => {
     has: page.getByRole('heading', { name: 'Kommittéer', exact: true }),
   });
   await expect(committeeCard).toHaveAttribute('href', /kommitteer/);
+  await expect(page.locator('.rr-org-diagram-grid')).toBeVisible();
+  await expect(page.locator('.rr-org-diagram img[src="./organisationstradet.svg"]')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Organisationens roller', exact: true })).toHaveCount(0);
+  await expect(page.locator('table')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Strukturen', exact: true })).toHaveCount(0);
 
   await page.goto('/foreningen/organisation/kommitteer/');
   await expect(page.getByRole('heading', { name: 'Kommittéer', level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Styrelsen', exact: false }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Tränarteamet', exact: false }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Se tränare och assistenter med bilder', exact: true })).toBeVisible();
 });

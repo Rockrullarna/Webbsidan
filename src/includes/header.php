@@ -236,7 +236,6 @@
                   <ul class="dropdown-menu shadow collapse rr-submenu-collapse" id="submenu-foreningen-organisation" data-bs-parent="#menu-foreningen">
                     <li><a class="dropdown-item" href="/foreningen/organisation">Vår organisation</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="/foreningen/organisation/strukturen">Strukturen</a></li>
                     <li><a class="dropdown-item" href="/foreningen/organisation/styrelsen">Styrelsen</a></li>
                     <li><a class="dropdown-item" href="/foreningen/organisation/tidigare-styrelser">Tidigare styrelser</a></li>
                     <li><hr class="dropdown-divider"></li>

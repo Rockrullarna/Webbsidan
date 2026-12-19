@@ -95,7 +95,6 @@
               <li>
                 <a href="/foreningen/organisation" title="Organisation">Organisation</a>
                 <ul>
-                  <li><a href="/foreningen/organisation/strukturen" title="Strukturen">Strukturen</a></li>
                   <li><a href="/foreningen/organisation/styrelsen" title="Styrelsen">Styrelsen</a></li>
                   <li><a href="/foreningen/organisation/tidigare-styrelser" title="Tidigare styrelser">Tidigare styrelser</a></li>
                   <li><a href="/foreningen/organisation/valberedningen" title="Valberedningen">Valberedningen</a></li>

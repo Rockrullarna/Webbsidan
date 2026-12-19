@@ -2,7 +2,7 @@
   $header_title = "Organisation - Föreningen";
   $header_description = "Vår ideella förenings organisationsträd";
 
-  $page_updated = "2026-07-25 20:10";
+  $page_updated = "2026-12-19 22:23";
   $page_url = "/foreningen/organisation";
   $page_contact_name = "Styrelsen";
   $page_contact_email = "styrelsen@rockrullarna.se";
@@ -32,11 +32,46 @@
           <p class="rr-style-label" aria-hidden="true">Utforska</p>
           <h2 id="organisation-snabblankar-heading">Viktiga delar</h2>
           <ul class="rr-association-list">
-            <li><strong>Strukturen</strong><br /><a href="./strukturen" title="Strukturen">Se organisationsstrukturen</a></li>
             <li><strong>Styrelsen</strong><br /><a href="./styrelsen" title="Styrelsen">Nuvarande styrelse</a></li>
             <li><strong>Valberedning och revisorer</strong><br /><a href="./valberedningen" title="Valberedningen">Valberedningen</a> och <a href="./revisorer" title="Revisorer">revisorer</a></li>
+            <li><strong>Kommittéer</strong><br /><a href="./kommitteer" title="Kommittéer">Se kommittéer och ansvariga personer</a></li>
           </ul>
         </aside>
+      </section>
+
+      <section class="rr-association-card rr-association-card--section rr-org-diagrams" aria-labelledby="organisation-diagram-heading">
+        <p class="rr-style-label" aria-hidden="true">Organisationsmodell</p>
+        <h2 id="organisation-diagram-heading">Så hänger <em>organisationen</em> ihop</h2>
+
+        <div class="rr-org-diagram-grid">
+          <figure class="rr-org-diagram">
+            <img
+              src="./bilder/organisationstradet.svg"
+              data-org-svg="./bilder/organisationstradet.svg"
+              alt="Översikt av Rockrullarnas organisationsstruktur"
+              loading="lazy"
+            />
+            <figcaption>Styrelse, danskommittéer och gemensamma kommittéer.</figcaption>
+          </figure>
+          <figure class="rr-org-diagram">
+            <img
+              src="./bilder/sektionernas-koppling-till-styrelsen.svg"
+              data-org-svg="./bilder/sektionernas-koppling-till-styrelsen.svg"
+              alt="Danssektionernas koppling till styrelsen"
+              loading="lazy"
+            />
+            <figcaption>Danssektionernas samarbete med styrelsen och verksamheten.</figcaption>
+          </figure>
+          <figure class="rr-org-diagram rr-org-diagram--wide">
+            <img
+              src="./bilder/omrades-kommitteer.svg"
+              data-org-svg="./bilder/omrades-kommitteer.svg"
+              alt="Gemensamma områdeskommittéer"
+              loading="lazy"
+            />
+            <figcaption>Gemensamma områdeskommittéer bildas över danssektionerna.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="rr-courses-links-section" aria-labelledby="organisation-links-heading">
@@ -48,12 +83,6 @@
         </div>
 
         <div class="rr-courses-links-grid">
-          <a class="rr-courses-link-card" href="./strukturen" title="Se organisationsstrukturen">
-            <span class="rr-courses-link-kicker">Översikt</span>
-            <h3>Strukturen</h3>
-            <p>Få en visuell bild av hur styrelse, kommittéer och övriga roller hänger ihop.</p>
-            <span class="rr-courses-link-arrow" aria-hidden="true">&rarr;</span>
-          </a>
           <a class="rr-courses-link-card" href="./styrelsen" title="Se nuvarande styrelse">
             <span class="rr-courses-link-kicker">Nuvarande mandatperiod</span>
             <h3>Styrelsen</h3>
@@ -84,55 +113,39 @@
             <p>Se kommittéer, ansvariga personer och uppdrag i föreningen.</p>
             <span class="rr-courses-link-arrow" aria-hidden="true">&rarr;</span>
           </a>
+          <a class="rr-courses-link-card" href="./tranare" title="Se tränare och assistenter">
+            <span class="rr-courses-link-kicker">Tränarteamet</span>
+            <h3>Tränare och assistenter</h3>
+            <p>Se klubbens tränare och assistenter uppdelade per dansstil.</p>
+            <span class="rr-courses-link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </section>
 
-      <section class="rr-association-card rr-association-card--section" aria-labelledby="organisation-roller-heading">
-        <p class="rr-style-label" aria-hidden="true">Rollfördelning</p>
-        <h2 id="organisation-roller-heading">Organisationens roller</h2>
-        <p class="rr-association-lead">För att se vem som ingår i de olika kommittéerna, se <a href="./strukturen#kommitteer" title="Strukturen med våra kommittéer">strukturen med klubbens olika kommittéer</a>. Tabellen nedan visar vilka roller som ingår i organisationen.</p>
-        <div class="rr-association-table">
-          <table class="table table-striped table-hover">
-            <thead>
-              <tr>
-                <th>Roll</th>
-                <th>Antal</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Firmatecknare (styrelse)</td><td>2 st</td></tr>
-              <tr><td>Ordförande (styrelse)</td><td>1 st</td></tr>
-              <tr><td>Ledamot inkl. vice ordförande (styrelse)</td><td>1 st</td></tr>
-              <tr><td>Ledamot inkl. kassör (styrelse)</td><td>1 st</td></tr>
-              <tr><td>Ledamot inkl. sekreterare (styrelse)</td><td>1 st</td></tr>
-              <tr><td>Ledamot (styrelse)</td><td>3 st</td></tr>
-              <tr><td>Suppleant (styrelse)</td><td>2 st</td></tr>
-              <tr><td>Ordförande (valberedning)</td><td>1 st</td></tr>
-              <tr><td>Ledamot (valberedning)</td><td>2 st</td></tr>
-              <tr><td>Revisor</td><td>2 st</td></tr>
-              <tr><td>Ersättande revisor</td><td>2 st</td></tr>
-              <tr><td>Kurs och medlemsansvarig</td><td>1 st</td></tr>
-              <tr><td>Evenemangsansvarig</td><td>1 st</td></tr>
-              <tr><td>Utbildningsansvarig</td><td>1 st</td></tr>
-              <tr><td>Bidragsansvarig</td><td>1 st</td></tr>
-              <tr><td>Marknadsföringsansvarig</td><td>1 st</td></tr>
-              <tr><td>Data och IT-ansvarig</td><td>1 st</td></tr>
-              <tr><td>Dataskyddsombud</td><td>1 st</td></tr>
-              <tr><td>Lokal och materialansvarig</td><td>1 st</td></tr>
-              <tr><td>Café &amp; receptionsansvarig</td><td>1 st</td></tr>
-              <tr><td>Festkommittéansvarig</td><td>1 st</td></tr>
-              <tr><td>Barn och ungdomsansvarig</td><td>1 st</td></tr>
-              <tr><td>Tävlingsansvarig Bugg</td><td>1 st</td></tr>
-              <tr><td>Tävlingsansvarig WCS</td><td>1 st</td></tr>
-              <tr><td>Tränaransvarig</td><td>1 st</td></tr>
-              <tr><td>Tränare</td><td>Behovsstyrt</td></tr>
-              <tr><td>Tränarassistent</td><td>Behovsstyrt</td></tr>
-              <tr><td>Hjälpdansare</td><td>Behovsstyrt</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
     </div>
+    <script>
+      (() => {
+        const updateOrganizationDiagrams = () => {
+          const theme = document.documentElement.getAttribute('data-bs-theme') || 'dark';
+          document.querySelectorAll('img[data-org-svg]').forEach((image) => {
+            const baseSource = image.dataset.orgSvg;
+            const dotIndex = baseSource.lastIndexOf('.');
+            const themedSource = theme === 'light'
+              ? `${baseSource.slice(0, dotIndex)}-light.svg`
+              : baseSource;
+            if (image.getAttribute('src') !== themedSource) {
+              image.setAttribute('src', themedSource);
+            }
+          });
+        };
+
+        updateOrganizationDiagrams();
+        new MutationObserver(updateOrganizationDiagrams).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-bs-theme'],
+        });
+      })();
+    </script>
 <?php
   include_once '../../includes/footer.php'
 ?>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Danssektionernas koppling till styrelsen</title>
+  <desc id="desc">Danskommittéer kopplas till gemensamma kommittéer och styrelsen.</desc>
+  <rect width="1200" height="720" rx="24" fill="#0b1118"/>
+  <g font-family="Arial, sans-serif">
+    <text x="50" y="55" fill="#ffffff" font-size="24" font-weight="700">Exempel</text>
+
+    <g fill="none" stroke="#00abd6" stroke-width="3">
+      <path d="M300 180 H390"/>
+      <path d="M300 290 H390"/>
+      <path d="M300 400 H390"/>
+      <path d="M300 510 H390"/>
+      <path d="M610 180 H700 V300 H810"/>
+      <path d="M610 290 H700"/>
+      <path d="M610 400 H700 V300"/>
+      <path d="M610 510 H700 V300"/>
+    </g>
+
+    <g text-anchor="middle" font-weight="700">
+      <rect x="50" y="130" width="250" height="100" rx="50" fill="#b9ec91"/>
+      <text x="175" y="172" fill="#091117" font-size="21">Bugg-kommittén</text>
+      <text x="175" y="202" fill="#091117" font-size="16" font-weight="400">Tävlings- och marknadsansvar</text>
+
+      <rect x="50" y="250" width="250" height="80" rx="40" fill="#f7ec9b"/>
+      <text x="175" y="298" fill="#091117" font-size="21">Fox-kommittén</text>
+
+      <rect x="50" y="360" width="250" height="80" rx="40" fill="#dfc9ef"/>
+      <text x="175" y="408" fill="#091117" font-size="21">WCS-kommittén</text>
+
+      <rect x="50" y="470" width="250" height="80" rx="40" fill="#9fe2c2"/>
+      <text x="175" y="518" fill="#091117" font-size="21">Ungdomskommittén</text>
+
+      <rect x="390" y="130" width="220" height="100" rx="18" fill="#0e5f91" stroke="#00abd6" stroke-width="2"/>
+      <text x="500" y="172" fill="#ffffff" font-size="20">Tävlingskommittén</text>
+
+      <rect x="390" y="250" width="220" height="80" rx="18" fill="#0e5f91" stroke="#00abd6" stroke-width="2"/>
+      <text x="500" y="298" fill="#ffffff" font-size="20">Marknadskommittén</text>
+
+      <rect x="390" y="370" width="220" height="80" rx="18" fill="#0e5f91" stroke="#00abd6" stroke-width="2"/>
+      <text x="500" y="418" fill="#ffffff" font-size="20">Festkommittén</text>
+
+      <rect x="390" y="490" width="220" height="80" rx="18" fill="#0e5f91" stroke="#00abd6" stroke-width="2"/>
+      <text x="500" y="538" fill="#ffffff" font-size="20">Utbildningskommittén</text>
+
+      <rect x="810" y="130" width="340" height="380" rx="22" fill="#87bae4" stroke="#091117" stroke-width="3"/>
+      <text x="980" y="178" fill="#091117" font-size="23">Sammanlänkande roller</text>
+    </g>
+
+    <g fill="#091117" font-size="18">
+      <text x="840" y="225">• Huvudtränaransvarig</text>
+      <text x="840" y="265">• Samordnande marknadsansvarig</text>
+      <text x="840" y="305">• Kommunikationsansvarig</text>
+      <text x="840" y="345">• Kursadministratör</text>
+      <text x="840" y="385">• Representant från varje sektion</text>
+    </g>
+
+    <ellipse cx="980" cy="85" rx="150" ry="50" fill="#bce1ff"/>
+    <text x="980" y="93" fill="#091117" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Styrelsen</text>
+    <rect x="810" y="550" width="340" height="90" rx="18" fill="#121d27" stroke="#00abd6" stroke-width="3"/>
+    <text x="980" y="588" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Styrelsemöte</text>
+    <text x="980" y="618" fill="#9eb0be" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Beslut, information och uppföljning</text>
+  </g>
+</svg>

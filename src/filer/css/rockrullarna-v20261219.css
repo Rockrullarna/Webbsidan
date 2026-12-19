@@ -2537,6 +2537,44 @@ header {
   margin-top: 1.5rem;
 }
 
+.rr-org-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.rr-org-diagram {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--b-border);
+  border-radius: 16px;
+  background: #0b1118;
+}
+
+[data-bs-theme=light] .rr-org-diagram {
+  background: #f7fafc;
+}
+
+.rr-org-diagram--wide {
+  grid-column: 1 / -1;
+}
+
+.rr-org-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b1118;
+}
+
+.rr-org-diagram figcaption {
+  padding: 0.75rem 0.9rem;
+  color: var(--b-muted);
+  background: var(--b-surface);
+  border-top: 1px solid var(--b-border);
+  font-size: 0.88rem;
+}
+
 .rr-trainer-page {
   gap: 1.6rem;
 }
@@ -4160,6 +4198,14 @@ header {
 @media (max-width: 767px) {
   .rr-page-shell {
     padding-bottom: 2rem;
+  }
+
+  .rr-org-diagram-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-org-diagram--wide {
+    grid-column: auto;
   }
 
   .rr-association-page {
