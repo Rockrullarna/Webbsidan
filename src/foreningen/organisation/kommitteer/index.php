@@ -263,14 +263,14 @@
     echo '</div>';
   }
 
-  function showCommitteeCards(string $groupName, array $roles, array $peopleCatalog): void {
+  function showCommitteeCards(string $groupName, array $roles, array $peopleCatalog, array $sectionAffiliations, array $headPeople): void {
     echo '<section class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="committee-' . md5($groupName) . '">';
     echo '<p class="rr-style-label" aria-hidden="true">Kommitté</p>';
     echo '<h2 id="committee-' . md5($groupName) . '">' . htmlspecialchars($groupName, ENT_QUOTES, 'UTF-8') . '</h2>';
     echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
 
     foreach ($roles as $role => $names) {
-      if ($role === 'Roll ej angiven' || isCommitteeTrainerRole($role)) {
+      if ($role === 'Roll ej angiven' || $role === 'Huvudansvariga' || isCommitteeTrainerRole($role)) {
         continue;
       }
 
@@ -313,8 +313,16 @@
           echo '</div><div class="rr-trainer-card-content">';
           echo '<h4 class="rr-trainer-name">' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</h4>';
           echo '<div class="rr-trainer-role-list">';
+          if (($headPeople[$role] ?? '') === $name) {
+            echo '<span class="rr-trainer-role-pill rr-committee-responsible-pill">Huvudansvarig</span>';
+          }
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
             . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+          foreach ($sectionAffiliations[$name] ?? [] as $sectionName) {
+            $sectionClass = strtolower(strtr($sectionName, ['å'=>'a','ä'=>'a','ö'=>'o',' '=>'-']));
+            echo '<span class="rr-trainer-role-pill rr-committee-section-pill rr-committee-section-pill--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '">'
+              . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</span>';
+          }
           echo '</div></div></article>';
         }
         echo '</div>';
@@ -404,6 +412,26 @@
     $sections[$section] = array_replace($danceRoles, $assignments);
   }
 
+  $sectionAffiliations = [];
+  foreach ($sections as $sectionName => $roles) {
+    foreach ($roles as $names) {
+      if (!is_array($names)) {
+        continue;
+      }
+      foreach ($names as $name) {
+        $name = trim((string) $name);
+        if ($name !== '' && !in_array($sectionName, $sectionAffiliations[$name] ?? [], true)) {
+          $sectionAffiliations[$name][] = $sectionName;
+        }
+      }
+    }
+  }
+
+  $commonCommitteeHeadPeople = $groups['Övriga kommittéer']['Huvudansvariga'] ?? [];
+  if (!is_array($commonCommitteeHeadPeople)) {
+    $commonCommitteeHeadPeople = [];
+  }
+
   include_once '../../../includes/header.php';
 ?>
     <div class="rr-page-shell rr-association-page">
@@ -444,9 +472,15 @@
         </div>
       </section>
 
-      <?php foreach (['Ungdomskommitté', 'Teknikkommitté', 'Festkommitté', 'Föreningsgemensamma roller', 'Övriga kommittéer'] as $group) { ?>
-        <?php if (!isset($groups[$group]) || !is_array($groups[$group])) continue; ?>
-        <?php showCommitteeCards($group, $groups[$group], $peopleCatalog); ?>
+      <?php foreach ([
+        'Ungdomskommitté' => 'Ungdomskommitté',
+        'Teknikkommitté' => 'Teknikkommitté',
+        'Festkommitté' => 'Festkommitté',
+        'Gemensamma kommittéer' => 'Övriga kommittéer',
+        'Föreningsgemensamma roller' => 'Föreningsgemensamma roller',
+      ] as $displayName => $sourceName) { ?>
+        <?php if (!isset($groups[$sourceName]) || !is_array($groups[$sourceName])) continue; ?>
+        <?php showCommitteeCards($displayName, $groups[$sourceName], $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople); ?>
       <?php } ?>
     </div>
 <?php
