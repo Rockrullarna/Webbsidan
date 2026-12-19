@@ -47,4 +47,9 @@ test('organisationen länkar till kommittésidan', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Kommittéer', level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Styrelsen', exact: false }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Se tränare och assistenter med bilder', exact: true })).toBeVisible();
+
+  await page.goto('/foreningen/organisation/tranare/');
+  await expect(page.getByRole('heading', { name: 'Tränare', level: 1 })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Se kommittéer och ansvarsroller', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Se styrelsen och dess ledamöter', exact: true })).toBeVisible();
 });

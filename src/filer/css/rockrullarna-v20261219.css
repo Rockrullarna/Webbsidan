@@ -2590,6 +2590,12 @@ header {
   margin-top: 0.9rem;
 }
 
+.rr-trainer-contact-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
 .rr-trainer-jump-nav {
   display: flex;
   flex-wrap: wrap;
@@ -4246,6 +4252,11 @@ header {
     padding-bottom: 0.2rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
+  }
+
+  .rr-trainer-contact-meta {
+    grid-template-columns: 1fr;
+    margin-top: 1.1rem;
   }
 
   .rr-trainer-highlights .rr-trainer-highlight {

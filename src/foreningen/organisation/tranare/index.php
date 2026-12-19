@@ -299,8 +299,6 @@
           <h1 id="tranare-heading">Tränare</h1>
           <p class="rr-association-lead">Här hittar du våra tränare och assistenter inom Dansklubben Rockrullarna, uppdelat efter våra dansstilar Barndans, Bugg, Fox och West Coast Swing.</p>
           <p class="rr-association-lead">Flera av våra ledare bidrar i mer än en danssektion. Därför kan samma person visas med olika roller på flera ställen i sidan.</p>
-          <p>Se föreningens <a href="/foreningen/organisation/kommitteer">kommittéer och ansvarsroller</a>.</p>
-
           <nav class="rr-trainer-jump-nav" aria-label="Hoppa till danssektion">
             <?php foreach ($trainer_sections as $sectionName) { ?>
               <?php if (!empty($trainer_section_ids[$sectionName])) { ?>
@@ -323,12 +321,8 @@
               <span>danssektioner</span>
             </div>
           </div>
-        </div>
 
-        <aside class="rr-association-card rr-association-card--aside" aria-labelledby="tranare-kontakt-heading">
-          <p class="rr-style-label" aria-hidden="true">Kontakt</p>
-          <h2 id="tranare-kontakt-heading">Tränarteamet</h2>
-          <div class="rr-association-meta">
+          <div class="rr-association-meta rr-trainer-contact-meta">
             <div class="rr-association-meta-item">
               <strong>Kontakt för träningsfrågor</strong>
               <p><a href="mailto:info@rockrullarna.se" title="Mejla till Rockrullarna">info@rockrullarna.se</a></p>
@@ -339,6 +333,21 @@
                 <p><?php echo htmlspecialchars($trainer_meta['senastUppdaterad']); ?></p>
               </div>
             <?php } ?>
+          </div>
+        </div>
+
+        <aside class="rr-association-card rr-association-card--aside" aria-labelledby="tranare-lankar-heading">
+          <p class="rr-style-label" aria-hidden="true">Fler organisationssidor</p>
+          <h2 id="tranare-lankar-heading">Andra uppdrag</h2>
+          <div class="rr-association-meta">
+            <div class="rr-association-meta-item">
+              <strong>Kommittéer</strong>
+              <p><a href="/foreningen/organisation/kommitteer">Se kommittéer och ansvarsroller</a></p>
+            </div>
+            <div class="rr-association-meta-item">
+              <strong>Styrelsen</strong>
+              <p><a href="/foreningen/organisation/styrelsen">Se styrelsen och dess ledamöter</a></p>
+            </div>
           </div>
         </aside>
       </section>
