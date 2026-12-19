@@ -621,12 +621,32 @@
         'Ungdomskommitté' => 'Ungdomskommitté',
         'Teknikkommitté' => 'Teknikkommitté',
         'Festkommitté' => 'Festkommitté',
-        'Gemensamma kommittéer' => 'Övriga kommittéer',
+        'Ekonomikommitté' => 'Övriga kommittéer',
+        'Gemensamma danskommittéer' => 'Övriga kommittéer',
         'Föreningsgemensamma roller' => 'Föreningsgemensamma roller',
       ] as $displayName => $sourceName) { ?>
         <?php if (!isset($groups[$sourceName]) || !is_array($groups[$sourceName])) continue; ?>
         <?php if ($displayName === 'Ungdomskommitté') { ?>
           <?php showStandaloneCommitteeGroup($displayName, $groups[$sourceName], $peopleCatalog); ?>
+        <?php } elseif ($displayName === 'Teknikkommitté' || $displayName === 'Festkommitté') { ?>
+          <?php showStandaloneCommitteeGroup($displayName, $groups[$sourceName], $peopleCatalog); ?>
+        <?php } elseif ($displayName === 'Ekonomikommitté') { ?>
+          <?php
+            $economyRoles = $groups[$sourceName]['Ekonomikommitté'] ?? [];
+            $economyHead = $commonCommitteeHeadPeople['Ekonomikommitté'] ?? '';
+            $economicCommitteeRoles = [
+              'Ekonomikommitté' => is_array($economyRoles) ? $economyRoles : [],
+              'Ekonomikommittéansvarig' => $economyHead !== '' ? [$economyHead] : [],
+            ];
+            showStandaloneCommitteeGroup('Ekonomikommitté', $economicCommitteeRoles, $peopleCatalog);
+          ?>
+        <?php } elseif ($displayName === 'Gemensamma danskommittéer') { ?>
+          <?php
+            $commonCommitteeRoles = $groups[$sourceName];
+            unset($commonCommitteeRoles['Ekonomikommitté']);
+            unset($commonCommitteeRoles['Huvudansvariga']);
+            showCommitteeCards($displayName, $commonCommitteeRoles, $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
+          ?>
         <?php } else { ?>
           <?php showCommitteeCards($displayName, $groups[$sourceName], $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections); ?>
         <?php } ?>

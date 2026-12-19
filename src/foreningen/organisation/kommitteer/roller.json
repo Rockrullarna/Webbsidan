@@ -51,11 +51,11 @@
   },
   "Föreningsgemensamma roller": {
     "Rollutbildningsansvarig": [],
-    "Bidragsansvarig": [],
+    "Bidragsansvarig": ["Andreas Milton"],
     "Marknadsföringsansvarig": [],
     "Lokalansvarig": ["Jonas Arvidson"],
     "Dataskyddsombud": ["Jonas Arvidson"],
-    "Café och receptionsansvarig": []
+    "Café och receptionsansvarig": ["Anna Gahm"]
   },
   "Övriga kommittéer": {
     "Ekonomikommitté": ["Annica Kindborg", "Jonas Arvidson"],
