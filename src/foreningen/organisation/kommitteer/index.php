@@ -366,6 +366,78 @@
     echo '</section>';
   }
 
+  function showAssociationRolesGroup(array $roles, array $peopleCatalog): void {
+    echo '<section class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="association-roles-heading">';
+    echo '<p class="rr-style-label" aria-hidden="true">Föreningsgemensamma uppdrag</p>';
+    echo '<h2 id="association-roles-heading">Föreningsgemensamma roller</h2>';
+    echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
+    echo '<div class="rr-association-roster-block rr-trainer-section rr-association-roles-section" aria-labelledby="association-roles-list-heading">';
+    echo '<div class="rr-trainer-section-header">';
+    echo '<h3 id="association-roles-list-heading" class="rr-association-roster-title">Ansvariga roller</h3>';
+    echo '<p class="rr-association-roster-meta">' . count(array_filter($roles, static fn($names) => is_array($names) && count(array_filter($names, static fn($name) => is_string($name) && trim($name) !== '')) > 0)) . ' tillsatta roller</p>';
+    echo '</div>';
+
+    echo '<div class="rr-dance-role-overview rr-association-role-overview" aria-label="Föreningsgemensamma roller">';
+    foreach ($roles as $role => $names) {
+      $names = array_values(array_filter(
+        is_array($names) ? $names : [],
+        static fn($name) => is_string($name) && trim($name) !== ''
+      ));
+      $roleClass = getCommitteeRoleStyleClass($role);
+      $vacantClass = empty($names) ? ' rr-trainer-role-pill--vacant' : '';
+      echo '<div class="rr-dance-role-item">';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">';
+      echo htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas', ENT_QUOTES, 'UTF-8');
+      echo '</span></div>';
+    }
+    echo '</div>';
+
+    echo '<div class="rr-trainer-grid rr-dance-committee-grid rr-association-role-grid" aria-label="Personer med föreningsgemensamma roller">';
+    $membersByName = [];
+    foreach ($roles as $role => $names) {
+      foreach (is_array($names) ? $names : [] as $name) {
+        $name = trim((string) $name);
+        if ($name === '') continue;
+        if (!isset($membersByName[$name])) {
+          $membersByName[$name] = ['name' => $name, 'roles' => []];
+        }
+        $membersByName[$name]['roles'][] = (string) $role;
+      }
+    }
+    $members = array_values($membersByName);
+    usort($members, static fn(array $left, array $right) => strcasecmp((string) $left['name'], (string) $right['name']));
+    foreach ($members as $member) {
+      $name = (string) $member['name'];
+      $person = getCommitteePersonImageCatalog($peopleCatalog, $name);
+      $personImage = trim((string) ($person['image'] ?? ''));
+      $thumbFocusY = clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+      echo '<article class="rr-trainer-card">';
+      echo '<div class="rr-trainer-photo-shell">';
+      if ($personImage !== '') {
+        echo '<img src="https://rockrullarna.se' . htmlspecialchars($personImage, ENT_QUOTES, 'UTF-8')
+          . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
+          . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
+          . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
+      } else {
+        echo '<div class="rr-trainer-photo-placeholder" role="img" aria-label="Bild saknas för '
+          . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '"><span>Bild saknas</span></div>';
+      }
+      echo '</div><div class="rr-trainer-card-content">';
+      echo '<h4 class="rr-trainer-name">' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</h4>';
+      echo '<div class="rr-trainer-role-list">';
+      foreach ($member['roles'] as $role) {
+        $roleClass = getCommitteeRoleStyleClass((string) $role);
+        echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
+          . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+      }
+      echo '</div></div></article>';
+    }
+    echo '</div>';
+    echo '</div></div>';
+    echo '</section>';
+  }
+
   function showCommitteeCards(string $groupName, array $roles, array $peopleCatalog, array $sectionAffiliations, array $headPeople, array $danceSections): void {
     echo '<section class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="committee-' . md5($groupName) . '">';
     echo '<p class="rr-style-label" aria-hidden="true">Kommitté</p>';
@@ -655,7 +727,13 @@
             showCommitteeCards($displayName, $commonCommitteeRoles, $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
           ?>
         <?php } else { ?>
-          <?php showCommitteeCards($displayName, $groups[$sourceName], $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections); ?>
+          <?php
+            if ($displayName === 'Föreningsgemensamma roller') {
+              showAssociationRolesGroup($groups[$sourceName], $peopleCatalog);
+            } else {
+              showCommitteeCards($displayName, $groups[$sourceName], $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
+            }
+          ?>
         <?php } ?>
       <?php } ?>
     </div>
