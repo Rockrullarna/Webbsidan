@@ -270,7 +270,7 @@
     echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
 
     foreach ($roles as $role => $names) {
-      if ($role === 'Roll ej angiven' || $role === 'Huvudansvariga' || isCommitteeTrainerRole($role)) {
+      if ($role === 'Roll ej angiven' || $role === 'Huvudansvariga') {
         continue;
       }
 
