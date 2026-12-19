@@ -328,8 +328,16 @@
       echo '<div class="rr-association-roster-block rr-trainer-section rr-committee-role-section" aria-labelledby="' . $sectionId . '">';
       echo '<div class="rr-trainer-section-header">';
       echo '<h3 id="' . $sectionId . '" class="rr-association-roster-title">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</h3>';
-      echo '<p class="rr-association-roster-meta">' . ($names ? count($names) . ' personer' : 'Vakant') . '</p>';
+      echo '<div class="rr-committee-head-status">';
+      if (isset($headPeople[$role]) && trim((string) $headPeople[$role]) !== '') {
+        echo '<span class="rr-trainer-role-pill rr-committee-responsible-pill">Huvudansvarig: '
+          . htmlspecialchars((string) $headPeople[$role], ENT_QUOTES, 'UTF-8') . '</span>';
+      } else {
+        echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Huvudansvarig: Vakant – saknas</span>';
+      }
       echo '</div>';
+      echo '</div>';
+      echo '<p class="rr-association-roster-meta">' . ($names ? count($names) . ' personer' : 'Vakant') . '</p>';
 
       if (empty($names)) {
         if ($danceRoleKey !== '') {
@@ -375,7 +383,7 @@
             echo '<span class="rr-trainer-role-pill rr-committee-responsible-pill">Huvudansvarig</span>';
           }
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+            . htmlspecialchars($role === 'Kursadministrationskommitté' ? 'Kursadministration' : $role, ENT_QUOTES, 'UTF-8') . '</span>';
           $personSections = array_keys($roleSectionNames[$name] ?? []);
           if ($danceRoleKey === '') {
             $personSections = [];

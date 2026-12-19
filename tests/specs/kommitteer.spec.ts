@@ -44,6 +44,8 @@ test('kommittésidan visar kommittéer men inte styrelse, valberedning eller tr�
   await expect(commonCommitteeSection).toContainText('Huvudansvarig');
   await expect(commonCommitteeSection).toContainText('Tränarkommitté');
   await expect(commonCommitteeSection).toContainText('Thomas Modin');
+  await expect(commonCommitteeSection).toContainText('Kursadministration');
+  await expect(commonCommitteeSection).toContainText('Huvudansvarig: Vakant – saknas');
 
   const roleClassNames = [
     'danskommitteansvarig',

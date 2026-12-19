@@ -2943,6 +2943,12 @@ header {
   background: rgba(240,180,41,0.15);
 }
 
+.rr-committee-head-status {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
 .rr-trainer-role-pill--vacant {
   border-style: dashed;
   border-width: 1.5px;
