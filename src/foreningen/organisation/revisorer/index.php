@@ -2,7 +2,7 @@
   $header_title = "Revisorer - Organisation - Föreningen";
   $header_description = "Information om den ideella föreningens valberedning";
 
-  $page_updated = "2026-03-31 22:21";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/foreningen/organisation/revisorer";
   $page_contact_name = "Revisorerna";
   $page_contact_email = "ekonomi@rockrullarna.se";

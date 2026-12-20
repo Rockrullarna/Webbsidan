@@ -2,7 +2,7 @@
   $header_title = "Fox - Kursöversikt - Danskurser";
   $header_description = "Svensk fox, är en modern utveckling av den traditionella dansen Foxtrot. Det är en pardans med fokus på samspel i paret";
 
-  $page_updated = "2026-07-25 20:10";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/danskurser/kursoversikt/fox";
   $page_contact_name = "Kurser";
   $page_contact_email = "kurser@rockrullarna.se";

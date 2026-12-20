@@ -2,7 +2,7 @@
   $header_title = "Kursöversikt - Danskurser";
   $header_description = "Här finns en kursöversikt över alla våra dansstilar och vårt kursutbud";
 
-  $page_updated = "2026-04-02 22:08";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/danskurser/kursoversikt";
   $page_contact_name = "Kurser";
   $page_contact_email = "kurser@rockrullarna.se";

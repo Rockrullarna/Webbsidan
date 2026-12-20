@@ -1,7 +1,7 @@
 <?php
   $header_title = "Kommittéer - Organisation - Föreningen";
   $header_description = "Kommittéer och ansvarsroller i Dansklubben Rockrullarna";
-  $page_updated = "2026-12-19 22:11";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/foreningen/organisation/kommitteer";
   $page_contact_name = "Styrelsen";
   $page_contact_email = "styrelsen@rockrullarna.se";

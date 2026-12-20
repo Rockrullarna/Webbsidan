@@ -2,7 +2,7 @@
   $header_title = "Bugg - Kursöversikt - Danskurser";
   $header_description = "Bugg är en vanlig svensk pardans som dansas till musik i fyrafjärdedelstakt i vanligtvis snabbt tempo, 120-180 BPM. Dansen är helt improviserad där föraren har till uppgift att föra följaren i olika snurrar, turer och kombinationer";
 
-  $page_updated = "2026-07-25 20:10";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/danskurser/kursoversikt/bugg";
   $page_contact_name = "Kurser";
   $page_contact_email = "kurser@rockrullarna.se";

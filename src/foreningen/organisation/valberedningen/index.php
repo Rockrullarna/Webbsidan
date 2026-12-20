@@ -2,7 +2,7 @@
   $header_title = "Valberedningen - Organisation - Föreningen";
   $header_description = "Information om den ideella föreningens valberedning";
 
-  $page_updated = "2026-03-31 22:39";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/foreningen/organisation/valberedningen";
   $page_contact_name = "Valberedningen";
   $page_contact_email = "valberedningen@rockrullarna.se";
