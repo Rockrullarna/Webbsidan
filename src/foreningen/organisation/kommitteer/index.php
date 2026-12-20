@@ -119,8 +119,6 @@
       'id' => (string) ($metadata['id'] ?? ('danskommitte-' . md5($sectionName))),
       'name' => (string) ($metadata['name'] ?? $sectionName),
       'class' => (string) ($metadata['class'] ?? 'committee'),
-      'jumpClass' => (string) ($metadata['class'] ?? 'committee'),
-      'trainerClass' => 'rr-trainer-section--' . (string) ($metadata['class'] ?? 'committee'),
       'courseLink' => (string) ($metadata['courseLink'] ?? ''),
     ];
   }
