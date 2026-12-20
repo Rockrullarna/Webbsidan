@@ -20,37 +20,43 @@
       "id": "styrelsen-styrelsen-ordforande",
       "category": "styrelsen",
       "section": "Styrelsen",
-      "role": "Ordförande"
+      "role": "Ordförande",
+      "term": "1 år"
     },
     {
       "id": "styrelsen-styrelsen-vice-ordforande",
       "category": "styrelsen",
       "section": "Styrelsen",
-      "role": "Vice ordförande"
+      "role": "Vice ordförande",
+      "term": "1 år"
     },
     {
       "id": "styrelsen-styrelsen-kassor",
       "category": "styrelsen",
       "section": "Styrelsen",
-      "role": "Kassör"
+      "role": "Kassör",
+      "term": "1 år"
     },
     {
       "id": "styrelsen-styrelsen-sekreterare",
       "category": "styrelsen",
       "section": "Styrelsen",
-      "role": "Sekreterare"
+      "role": "Sekreterare",
+      "term": "1 år"
     },
     {
       "id": "styrelsen-styrelsen-ledamot",
       "category": "styrelsen",
       "section": "Styrelsen",
-      "role": "Ledamot"
+      "role": "Ledamot",
+      "term": "1 år"
     },
     {
       "id": "styrelsen-styrelsen-suppleant",
       "category": "styrelsen",
       "section": "Styrelsen",
-      "role": "Suppleant"
+      "role": "Suppleant",
+      "term": "1 år"
     },
     {
       "id": "tranare-fox-tranare",
@@ -1212,6 +1218,42 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         "kommitteer-west-coast-swing-socialdans"
+      ]
+    },
+    {
+      "id": "karl-erik-wallin",
+      "name": "Karl-Erik Wallin",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "revisorer-revisorer-revisor"
+      ]
+    },
+    {
+      "id": "kjell-englund",
+      "name": "Kjell Englund",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "revisorer-revisorer-revisor"
+      ]
+    },
+    {
+      "id": "jonas-stenstrom",
+      "name": "Jonas Stenström",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "revisorer-revisorer-revisorersattare"
+      ]
+    },
+    {
+      "id": "maria-carneland",
+      "name": "Maria Carneland",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "revisorer-revisorer-revisorersattare"
       ]
     }
   ]
