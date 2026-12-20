@@ -1,6 +1,13 @@
 {
   "UI": {
     "ExkluderadeRollOrd": ["tränare", "tränar", "assistent", "hjälpdansare"],
+    "Föreningsgemensamma stödfunktioner": [
+      "Ansvariga roller",
+      "Ekonomikommitté",
+      "Ungdomskommitté",
+      "Festkommitté",
+      "Teknikkommitté"
+    ],
     "DanskommittéRollOrdning": [
       "Danskommittéansvarig",
       "Tränar- och utbildningsansvarig",

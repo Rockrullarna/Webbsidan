@@ -3010,6 +3010,18 @@ header {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
+.rr-support-function-block {
+  --trainer-section-accent: linear-gradient(90deg, #00abd6, #23c6ef);
+}
+
+.rr-support-role-overview {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rr-support-person-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
 .rr-dance-role-item {
   display: grid;
   gap: 0.35rem;
@@ -4403,6 +4415,14 @@ header {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .rr-support-role-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-support-person-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .rr-trainer-highlights {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -4467,6 +4487,14 @@ header {
   }
 
   .rr-association-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-support-role-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-support-person-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

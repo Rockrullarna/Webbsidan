@@ -347,6 +347,109 @@
     echo '</section>';
   }
 
+  function showSupportFunctionBlock(string $title, array $roles, array $peopleCatalog): void {
+    $membersByName = [];
+    foreach ($roles as $role => $names) {
+      foreach (is_array($names) ? $names : [] as $name) {
+        $name = trim((string) $name);
+        if ($name === '') {
+          continue;
+        }
+        if (!isset($membersByName[$name])) {
+          $membersByName[$name] = ['name' => $name, 'roles' => []];
+        }
+        $membersByName[$name]['roles'][] = (string) $role;
+      }
+    }
+
+    $members = array_values($membersByName);
+    foreach ($members as &$member) {
+      $member['roles'] = array_values(array_unique($member['roles']));
+      usort($member['roles'], 'compareCommitteeMemberRoles');
+    }
+    unset($member);
+    usort($members, static fn(array $left, array $right) => strcasecmp((string) $left['name'], (string) $right['name']));
+
+    $blockId = 'rr-support-function-' . md5($title);
+    echo '<div class="rr-association-roster-block rr-trainer-section rr-support-function-block" aria-labelledby="' . $blockId . '">';
+    echo '<div class="rr-trainer-section-header">';
+    echo '<h3 id="' . $blockId . '" class="rr-association-roster-title">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h3>';
+    echo '<p class="rr-association-roster-meta">' . count($members) . ' personer</p>';
+    echo '</div>';
+
+    echo '<div class="rr-dance-role-overview rr-support-role-overview" aria-label="Roller i ' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '">';
+    foreach ($roles as $role => $names) {
+      $names = array_values(array_filter(
+        is_array($names) ? $names : [],
+        static fn($name) => is_string($name) && trim($name) !== ''
+      ));
+      $roleClass = getCommitteeRoleStyleClass($role);
+      echo '<div class="rr-dance-role-item">';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . (empty($names) ? ' rr-trainer-role-pill--vacant' : '') . '">'
+        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas', ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '</div>';
+    }
+    echo '</div>';
+
+    if (!empty($members)) {
+      echo '<div class="rr-trainer-grid rr-dance-committee-grid rr-support-person-grid" aria-label="Personer i ' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '">';
+      foreach ($members as $member) {
+        $name = (string) $member['name'];
+        $person = getCommitteePersonImageCatalog($peopleCatalog, $name);
+        $personImage = trim((string) ($person['image'] ?? ''));
+        $thumbFocusY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+
+        echo '<article class="rr-trainer-card">';
+        echo '<div class="rr-trainer-photo-shell">';
+        if ($personImage !== '') {
+          echo '<img src="' . htmlspecialchars(productionPersonImageUrl($personImage), ENT_QUOTES, 'UTF-8')
+            . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
+            . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
+            . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
+        } else {
+          echo '<div class="rr-trainer-photo-placeholder" role="img" aria-label="Bild saknas för '
+            . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '"><span>Bild saknas</span></div>';
+        }
+        echo '</div><div class="rr-trainer-card-content">';
+        echo '<h4 class="rr-trainer-name">' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</h4>';
+        echo '<div class="rr-trainer-role-list">';
+        foreach ($member['roles'] as $role) {
+          $roleClass = getCommitteeRoleStyleClass((string) $role);
+          echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
+            . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+        }
+        echo '</div></div></article>';
+      }
+      echo '</div>';
+    }
+
+    echo '</div>';
+  }
+
+  function showSupportFunctionsGroup(array $groups, array $peopleCatalog, array $commonCommitteeHeadPeople): void {
+    echo '<section class="rr-association-card rr-association-card--section" aria-labelledby="support-functions-heading">';
+    echo '<p class="rr-style-label" aria-hidden="true">Föreningen</p>';
+    echo '<h2 id="support-functions-heading">Föreningsgemensamma stödfunktioner</h2>';
+    echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
+
+    showSupportFunctionBlock('Ansvariga roller', $groups['Föreningsgemensamma roller'] ?? [], $peopleCatalog);
+
+    $economyRoles = $groups['Övriga kommittéer']['Ekonomikommitté'] ?? [];
+    $economyHead = $commonCommitteeHeadPeople['Ekonomikommitté'] ?? '';
+    showSupportFunctionBlock('Ekonomikommitté', [
+      'Ekonomikommittéansvarig' => $economyHead !== '' ? [$economyHead] : [],
+      'Ekonomikommittégrupp' => is_array($economyRoles) ? $economyRoles : [],
+    ], $peopleCatalog);
+
+    showSupportFunctionBlock('Ungdomskommitté', $groups['Ungdomskommitté'] ?? [], $peopleCatalog);
+    showSupportFunctionBlock('Festkommitté', $groups['Festkommitté'] ?? [], $peopleCatalog);
+    showSupportFunctionBlock('Teknikkommitté', $groups['Teknikkommitté'] ?? [], $peopleCatalog);
+
+    echo '</div>';
+    echo '</section>';
+  }
+
   function showAssociationRolesGroup(array $roles, array $peopleCatalog): void {
     echo '<section class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="association-roles-heading">';
     echo '<p class="rr-style-label" aria-hidden="true">Föreningsgemensamma uppdrag</p>';
@@ -700,45 +803,19 @@
       </section>
 
       <?php foreach ([
-        'Ungdomskommitté' => 'Ungdomskommitté',
-        'Teknikkommitté' => 'Teknikkommitté',
-        'Festkommitté' => 'Festkommitté',
-        'Ekonomikommitté' => 'Övriga kommittéer',
         'Gemensamma danskommittéer' => 'Övriga kommittéer',
-        'Föreningsgemensamma roller' => 'Föreningsgemensamma roller',
       ] as $displayName => $sourceName) { ?>
         <?php if (!isset($groups[$sourceName]) || !is_array($groups[$sourceName])) continue; ?>
-        <?php if ($displayName === 'Ungdomskommitté') { ?>
-          <?php showStandaloneCommitteeGroup($displayName, $groups[$sourceName], $peopleCatalog); ?>
-        <?php } elseif ($displayName === 'Teknikkommitté' || $displayName === 'Festkommitté') { ?>
-          <?php showStandaloneCommitteeGroup($displayName, $groups[$sourceName], $peopleCatalog); ?>
-        <?php } elseif ($displayName === 'Ekonomikommitté') { ?>
-          <?php
-            $economyRoles = $groups[$sourceName]['Ekonomikommitté'] ?? [];
-            $economyHead = $commonCommitteeHeadPeople['Ekonomikommitté'] ?? '';
-            $economicCommitteeRoles = [
-              'Ekonomikommittéansvarig' => $economyHead !== '' ? [$economyHead] : [],
-              'Ekonomikommittégrupp' => is_array($economyRoles) ? $economyRoles : [],
-            ];
-            showStandaloneCommitteeGroup('Ekonomikommitté', $economicCommitteeRoles, $peopleCatalog);
-          ?>
-        <?php } elseif ($displayName === 'Gemensamma danskommittéer') { ?>
+        <?php if ($displayName === 'Gemensamma danskommittéer') { ?>
           <?php
             $commonCommitteeRoles = $groups[$sourceName];
             unset($commonCommitteeRoles['Ekonomikommitté']);
             unset($commonCommitteeRoles['Huvudansvariga']);
             showCommitteeCards($displayName, $commonCommitteeRoles, $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
           ?>
-        <?php } else { ?>
-          <?php
-            if ($displayName === 'Föreningsgemensamma roller') {
-              showAssociationRolesGroup($groups[$sourceName], $peopleCatalog);
-            } else {
-              showCommitteeCards($displayName, $groups[$sourceName], $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
-            }
-          ?>
         <?php } ?>
       <?php } ?>
+      <?php showSupportFunctionsGroup($groups, $peopleCatalog, $commonCommitteeHeadPeople); ?>
     </div>
     <script src="/filer/js/personbilder.js"></script>
 <?php
