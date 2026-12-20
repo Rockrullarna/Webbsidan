@@ -32,7 +32,7 @@ jobs:
       - name: Add version.txt file
         run: |
           VERSION_DateTimeTZ="$(TZ=Europe/Stockholm date +'%Y%m%d.%H%M')"
-          echo "v14.${VERSION_DateTimeTZ}-beta" > ./src/version.txt
+          echo "v15.${VERSION_DateTimeTZ}-beta" > ./src/version.txt
 
       - name: Rewrite paths for /beta/
         run: |

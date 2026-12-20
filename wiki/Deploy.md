@@ -7,14 +7,14 @@ Projektet deployas via GitHub Actions och SFTP.
 - Workflow: [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml)
 - Trigger: push till `main`
 - Publicerar innehållet i `src/` till webbroten
-- Skapar `src/version.txt` i formatet `v14.yyyyMMdd.hhmm`
+- Skapar `src/version.txt` i formatet `v15.yyyyMMdd.hhmm`
 
 ## Beta
 
 - Workflow: [`.github/workflows/deploy-beta.yml`](../.github/workflows/deploy-beta.yml)
 - Trigger: push till brancher som börjar med `dev` eller `feature`
 - Publicerar innehållet i `src/` till `/beta/`
-- Skapar `src/version.txt` i formatet `v14.yyyyMMdd.hhmm-beta`
+- Skapar `src/version.txt` i formatet `v15.yyyyMMdd.hhmm-beta`
 - Skriver om absoluta länkar (`href="/`, `src="/`) till `/beta/` före uppladdning
 
 ## Secrets

@@ -30,9 +30,9 @@
 
       $page_updated = $formattedDateTime; // "2026-04-02 22:02"
     } else {
-      // Visar datum/tid för senaste version v14.20260402.2202
+      // Visar datum/tid för senaste version v15.20261220.1337
       // om det inte går att läsa innehållet från version.txt
-      $page_updated = "2026-04-02 22:02";
+      $page_updated = "2026-12-20 13:37";
     }
   }
 

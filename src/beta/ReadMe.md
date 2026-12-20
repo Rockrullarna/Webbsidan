@@ -19,7 +19,7 @@ Beta-publiceringen är tänkt att ske automatiskt via ett separat GitHub Actions
 
 Exempel:
 
-- `dev/v14.20260402`
+- `dev/v15.20261220`
 - `feature/ny-funktion-pa-sidan`
 
 Vid push till en sådan branch ska workflowet:

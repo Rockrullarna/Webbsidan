@@ -1,4 +1,4 @@
-v14.20260402.2202
+v15.20261220.1337
 
 # Denna fil innehåller enbart versionsnummer efter uppdatering från GItHub release-pipeline. 
 
@@ -6,6 +6,6 @@ v14.20260402.2202
 # https://rockrullarna.se/version.txt
 
 # Så visas versionummer: 
-# v14.20260402.2202
+# v15.20261220.1337
 
 # Efter en release den 02 april 2026, kl 22:02.
