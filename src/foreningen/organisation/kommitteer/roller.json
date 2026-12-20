@@ -181,6 +181,36 @@
         "name": "Eventkommittégrupp",
         "class": "committee-other",
         "description": ""
+      },
+      "Utbildningsansvarig": {
+        "name": "Utbildningsansvarig",
+        "class": "tranar-utbildningsansvarig",
+        "description": ""
+      },
+      "Bidragsansvarig": {
+        "name": "Bidragsansvarig",
+        "class": "marknadsforingsansvarig",
+        "description": ""
+      },
+      "Marknadsforingsansvarig": {
+        "name": "Marknadsföringsansvarig",
+        "class": "marknadsforingsansvarig",
+        "description": ""
+      },
+      "Lokalansvarig": {
+        "name": "Lokalansvarig",
+        "class": "lokalansvarig",
+        "description": ""
+      },
+      "Dataskyddsombud": {
+        "name": "Dataskyddsombud",
+        "class": "dataskyddsombud",
+        "description": ""
+      },
+      "Cafeochreceptionsansvarig": {
+        "name": "Café och receptionsansvarig",
+        "class": "cafe-receptionsansvarig",
+        "description": ""
       }
     }
   },

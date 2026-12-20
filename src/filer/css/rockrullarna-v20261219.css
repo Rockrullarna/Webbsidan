@@ -2914,6 +2914,24 @@ header {
   background: rgba(0,171,214,0.14);
 }
 
+.rr-trainer-role-pill--lokalansvarig {
+  border-color: rgba(82,225,180,0.55);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-trainer-role-pill--dataskyddsombud {
+  border-color: rgba(212,157,255,0.58);
+  color: #dfc2ff;
+  background: rgba(212,157,255,0.16);
+}
+
+.rr-trainer-role-pill--cafe-receptionsansvarig {
+  border-color: rgba(255,140,77,0.58);
+  color: #ffc0a0;
+  background: rgba(255,140,77,0.16);
+}
+
 .rr-trainer-role-pill--ungdom-kommitteansvarig,
 .rr-trainer-role-pill--ungdom-kommittegrupp {
   border-color: rgba(82,225,180,0.55);
@@ -5119,6 +5137,24 @@ header {
   border-color: #44a6d6;
   color: #07557d;
   background: #dff3ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--lokalansvarig {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--dataskyddsombud {
+  border-color: #9a64cf;
+  color: #59327d;
+  background: #f2e5ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--cafe-receptionsansvarig {
+  border-color: #d96d34;
+  color: #7b3615;
+  background: #ffe7d7;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--ungdom-kommitteansvarig,
