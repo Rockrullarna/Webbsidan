@@ -1,9 +1,9 @@
 {
   "UI": {
     "Huvudgrupper": {
-      "Danskommittégrupper": { "description": "" },
-      "Gemensamma danskommittéer": { "description": "" },
-      "Föreningsgemensamma stödfunktioner": { "description": "" }
+      "Danskommittégrupper": { "description": "Ansvariga personer för våra danssektioner." },
+      "Gemensamma danskommittéer": { "description": "Sammansättningar av personer från olika danskommittéerna med samma roll inom föreningens danssektioner." },
+      "Föreningsgemensamma stödfunktioner": { "description": "Personer som ansvarar för föreningens gemensamma stödfunktioner." }
     },
     "ExkluderadeRollOrd": ["tränare", "tränar", "assistent", "hjälpdansare"],
     "Föreningsgemensamma stödfunktioner": [
