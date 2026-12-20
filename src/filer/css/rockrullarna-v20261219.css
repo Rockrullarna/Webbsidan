@@ -2567,6 +2567,17 @@ header {
   background: #0b1118;
 }
 
+.rr-org-diagram-object {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  background: #0b1118;
+}
+
+[data-bs-theme=light] .rr-org-diagram-object {
+  background: #f7fafc;
+}
+
 .rr-org-diagram figcaption {
   padding: 0.75rem 0.9rem;
   color: var(--b-muted);

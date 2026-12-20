@@ -45,12 +45,15 @@
 
         <div class="rr-org-diagram-grid">
           <figure class="rr-org-diagram rr-org-diagram--wide">
-            <img
-            src="./bilder/organisationstradet.svg"
-            data-org-svg="./bilder/organisationstradet.svg"
-            alt="Översikt av Rockrullarnas organisationsstruktur"
-            loading="lazy"
-            />
+            <object
+              type="image/svg+xml"
+              data="./bilder/organisationstradet.svg"
+              data-org-svg="./bilder/organisationstradet.svg"
+              class="rr-org-diagram-object"
+              aria-label="Klickbar översikt av Rockrullarnas organisationsstruktur"
+            >
+              <p>Organisationsdiagrammet kan inte visas i den här webbläsaren.</p>
+            </object>
             <figcaption>Styrelse, danskommittéer och gemensamma kommittéer.</figcaption>
           </figure>
         </div>
@@ -109,14 +112,14 @@
       (() => {
         const updateOrganizationDiagrams = () => {
           const theme = document.documentElement.getAttribute('data-bs-theme') || 'dark';
-          document.querySelectorAll('img[data-org-svg]').forEach((image) => {
-            const baseSource = image.dataset.orgSvg;
+          document.querySelectorAll('object[data-org-svg]').forEach((diagram) => {
+            const baseSource = diagram.dataset.orgSvg;
             const dotIndex = baseSource.lastIndexOf('.');
             const themedSource = theme === 'light'
               ? `${baseSource.slice(0, dotIndex)}-light.svg`
               : baseSource;
-            if (image.getAttribute('src') !== themedSource) {
-              image.setAttribute('src', themedSource);
+            if (diagram.getAttribute('data') !== themedSource) {
+              diagram.setAttribute('data', themedSource);
             }
           });
         };

@@ -159,13 +159,18 @@
     unset($member);
     usort($members, 'compareCommitteePeople');
 
-    $sectionId = 'rr-dance-committee-' . md5($sectionName);
     $sectionClass = [
       'Barndans' => 'barndans',
       'Bugg' => 'bugg',
       'Fox' => 'fox',
       'West Coast Swing' => 'wcs',
     ][$sectionName] ?? 'committee';
+    $sectionId = [
+      'Barndans' => 'barndans-kommitte',
+      'Bugg' => 'bugg-kommitte',
+      'Fox' => 'fox-kommitte',
+      'West Coast Swing' => 'wcs-kommitte',
+    ][$sectionName] ?? 'danskommitte-' . md5($sectionName);
 
     echo '<div id="' . htmlspecialchars($sectionId, ENT_QUOTES, 'UTF-8') . '" class="rr-association-roster-block rr-trainer-section rr-trainer-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . ' rr-dance-committee-section rr-dance-committee-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '" aria-labelledby="' . htmlspecialchars($sectionId . '-heading', ENT_QUOTES, 'UTF-8') . '">';
     echo '<div class="rr-trainer-section-header">';
