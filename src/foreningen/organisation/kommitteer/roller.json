@@ -1,6 +1,17 @@
 {
   "UI": {
     "ExkluderadeRollOrd": ["tränare", "tränar", "assistent", "hjälpdansare"],
+    "DanskommittéRollOrdning": [
+      "Danskommittéansvarig",
+      "Tränar- och utbildningsansvarig",
+      "Kursadministratör",
+      "Marknadsföringsansvarig (sociala media)",
+      "Tävlingsansvarig",
+      "Socialdansgruppen",
+      "Socialdansansvarig",
+      "Musikansvarig",
+      "Musikgruppen"
+    ],
     "Sektioner": {
       "Barndans": { "id": "barndans-kommitte", "name": "Barndans", "class": "barndans" },
       "Bugg": { "id": "bugg-kommitte", "name": "Bugg", "class": "bugg" },

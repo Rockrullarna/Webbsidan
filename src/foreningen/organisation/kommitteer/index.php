@@ -174,17 +174,10 @@
     echo '</div>';
 
     echo '<div class="rr-dance-role-overview" aria-label="Sektionsroller för ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '">';
-    $overviewRoles = [
-      'Danskommittéansvarig',
-      'Tränar- och utbildningsansvarig',
-      'Kursadministratör',
-      'Marknadsföringsansvarig (sociala media)',
-      'Tävlingsansvarig',
-      'Socialdansgruppen',
-      'Socialdansansvarig',
-      'Musikansvarig',
-      'Musikgruppen',
-    ];
+    $overviewRoles = $GLOBALS['committeeUiConfig']['DanskommittéRollOrdning'] ?? [];
+    if (!is_array($overviewRoles)) {
+      $overviewRoles = [];
+    }
     foreach ($overviewRoles as $role) {
       if ($role === 'Socialdansgruppen') {
         $names = [];
