@@ -712,7 +712,7 @@
         <p class="rr-style-label" aria-hidden="true">Dansstilar</p>
         <h2 id="danskommittegrupper-heading">Danskommittégrupper</h2>
         <div class="rr-trainer-sections rr-dance-committee-sections">
-          <?php foreach (['Barndans', 'Bugg', 'Fox', 'West Coast Swing'] as $sectionName) { ?>
+          <?php foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) { ?>
             <?php showDanceCommitteeGroup($sectionName, $sections[$sectionName] ?? $danceRoles, $peopleCatalog); ?>
           <?php } ?>
         </div>
