@@ -289,10 +289,10 @@
           </div>
 
           <div class="rr-association-meta rr-trainer-contact-meta">
-            <div class="rr-association-meta-item">
+            <a class="rr-association-meta-item rr-association-meta-link" href="mailto:info@rockrullarna.se" title="Mejla till Rockrullarna om träningsfrågor">
               <strong>Kontakt för träningsfrågor</strong>
-              <p><a href="mailto:info@rockrullarna.se" title="Mejla till Rockrullarna">info@rockrullarna.se</a></p>
-            </div>
+              <p>info@rockrullarna.se</p>
+            </a>
             <?php if ($trainer_meta['senastUppdaterad'] !== '') { ?>
               <div class="rr-association-meta-item">
                 <strong>Senast uppdaterad</strong>

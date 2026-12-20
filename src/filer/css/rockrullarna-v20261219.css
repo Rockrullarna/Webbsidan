@@ -2765,13 +2765,6 @@ header {
   line-height: 1.1;
 }
 
-.rr-trainer-jump-link:hover,
-.rr-trainer-jump-link:focus-visible {
-  background: rgba(0,171,214,0.16);
-  color: var(--b-text);
-  border-color: rgba(0,171,214,0.52);
-}
-
 .rr-trainer-jump-link--barndans,
 .rr-trainer-jump-link--barndans:visited {
   border-color: rgba(124,92,255,0.55);
@@ -2798,6 +2791,13 @@ header {
   border-color: rgba(240,180,41,0.58);
   background: rgba(240,180,41,0.16);
   color: #ffd77a;
+}
+
+.rr-trainer-jump-link:hover,
+.rr-trainer-jump-link:focus-visible {
+  filter: brightness(1.18);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
 }
 
 .rr-trainer-highlight {
