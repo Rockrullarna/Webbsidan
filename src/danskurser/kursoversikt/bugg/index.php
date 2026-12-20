@@ -89,18 +89,18 @@
       <section class="rr-courses-links-section" aria-labelledby="bugg-trainers-heading">
         <div class="rr-courses-links-header">
           <div>
-            <p class="rr-style-label" aria-hidden="true">Tränarteamet</p>
-            <h2 id="bugg-trainers-heading">Möt våra <em>buggtränare</em></h2>
+            <p class="rr-style-label" aria-hidden="true">Teamet bakom</p>
+            <h2 id="bugg-trainers-heading">Möt våra ledare inom <em>Bugg</em></h2>
           </div>
         </div>
         <div class="rr-courses-links-grid">
           <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#bugg" title="Se tränare inom bugg">
             <strong>Tränare</strong>
-            <p>Möt buggens tränare, assistenter och hjälpdansare.</p>
+            <p>Möt buggens tränare och assistenter.</p>
           </a>
           <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#bugg-kommitte" title="Se ansvariga i buggkommittén">
             <strong>Ansvariga i danskommittén</strong>
-            <p>Möt buggkommitténs ansvariga personer och roller.</p>
+            <p>Möt bugg-kommitténs ansvariga personer och roller.</p>
           </a>
         </div>
       </section>

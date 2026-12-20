@@ -89,17 +89,17 @@
       <section class="rr-courses-links-section" aria-labelledby="wcs-trainers-heading">
         <div class="rr-courses-links-header">
           <div>
-            <p class="rr-style-label" aria-hidden="true">Tränarteamet</p>
-            <h2 id="wcs-trainers-heading">Möt våra ledare i <em>West Coast Swing</em></h2>
+            <p class="rr-style-label" aria-hidden="true">Teamet bakom</p>
+            <h2 id="wcs-trainers-heading">Möt våra ledare inom <em>West Coast Swing</em></h2>
           </div>
         </div>
         <div class="rr-courses-links-grid">
           <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#wcs" title="Se tränare inom West Coast Swing">
             <strong>Tränare</strong>
-            <p>Möt WCS-tränare, assistenter och ledare.</p>
+            <p>Möt WCS-tränare och assistenter.</p>
           </a>
           <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#wcs-kommitte" title="Se ansvariga i WCS-kommittén">
-            <strong>Ansvariga i danskommittén</strong>
+            <strong>Danskommitténs ansvariga</strong>
             <p>Möt WCS-kommitténs ansvariga personer och roller.</p>
           </a>
         </div>

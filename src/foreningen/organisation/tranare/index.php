@@ -377,7 +377,10 @@
                   <?php } ?>
                 </div>
               <?php } else { ?>
-                <p class="rr-social-feed-status">Inga publicerade tränare i denna danssektion ännu.</p>
+                  <div class="rr-trainer-recruitment-status">
+                    <p class="rr-social-feed-status">Vi söker ledare och engagerade personer som vill bidra som tränare eller assistent inom <?php echo htmlspecialchars($sectionName); ?>.</p>
+                    <p><a class="rr-trainer-section-link" href="mailto:info@rockrullarna.se?subject=<?php echo rawurlencode('Intresse för att vara tränare inom ' . $sectionName); ?>" title="Kontakta oss om tränaruppdrag inom <?php echo htmlspecialchars($sectionName); ?>">Kontakta oss om <?php echo htmlspecialchars($sectionName); ?>: info@rockrullarna.se</a></p>
+                  </div>
               <?php } ?>
             </div>
           <?php } ?>
