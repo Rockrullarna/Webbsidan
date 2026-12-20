@@ -5,20 +5,7 @@
   $page_url = "/foreningen/organisation/kommitteer";
   $page_contact_name = "Styrelsen";
   $page_contact_email = "styrelsen@rockrullarna.se";
-
-  function readCommitteeJson(string $file): array {
-    $data = json_decode((string) @file_get_contents($file), true);
-    return is_array($data) ? $data : [];
-  }
-
-  function clampCommitteeThumbnailOffset($value): int {
-    if (!is_numeric($value)) {
-      return 50;
-    }
-
-    $number = (int) round((float) $value);
-    return max(0, min(100, $number));
-  }
+  include_once __DIR__ . '/../../../includes/person-data.php';
 
   function isCommitteeTrainerRole(string $role): bool {
     $role = mb_strtolower(trim($role), 'UTF-8');
@@ -32,18 +19,6 @@
     return $peopleCatalog[$name] ?? ['image' => '', 'thumbnailOffsetY' => 50];
   }
 
-  function getCommitteeProductionImageUrl(string $image): string {
-    $image = trim($image);
-    if ($image === '') {
-      return '';
-    }
-    $marker = '/filer/bilder/webb/personer/';
-    $markerIndex = strpos($image, $marker);
-    if ($markerIndex !== false) {
-      $image = substr($image, $markerIndex);
-    }
-    return 'https://rockrullarna.se' . $image;
-  }
 
   function compareCommitteePeople(array $left, array $right): int {
     $leftPriority = in_array('Danskommittéansvarig', $left['roles'], true) ? 0 : 1;
@@ -255,12 +230,12 @@
         $name = (string) $member['name'];
         $person = getCommitteePersonImageCatalog($peopleCatalog, $name);
         $personImage = trim((string) ($person['image'] ?? ''));
-        $thumbFocusY = clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+        $thumbFocusY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
 
         echo '<article class="rr-trainer-card">';
         echo '<div class="rr-trainer-photo-shell">';
         if ($personImage !== '') {
-          echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
+          echo '<img src="' . htmlspecialchars(productionPersonImageUrl($personImage), ENT_QUOTES, 'UTF-8')
             . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
             . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
             . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -349,12 +324,12 @@
         $name = (string) $member['name'];
         $person = getCommitteePersonImageCatalog($peopleCatalog, $name);
         $personImage = trim((string) ($person['image'] ?? ''));
-        $thumbFocusY = clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+        $thumbFocusY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
 
         echo '<article class="rr-trainer-card">';
         echo '<div class="rr-trainer-photo-shell">';
         if ($personImage !== '') {
-          echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
+          echo '<img src="' . htmlspecialchars(productionPersonImageUrl($personImage), ENT_QUOTES, 'UTF-8')
             . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
             . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
             . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -424,11 +399,11 @@
       $name = (string) $member['name'];
       $person = getCommitteePersonImageCatalog($peopleCatalog, $name);
       $personImage = trim((string) ($person['image'] ?? ''));
-      $thumbFocusY = clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+      $thumbFocusY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
       echo '<article class="rr-trainer-card">';
       echo '<div class="rr-trainer-photo-shell">';
       if ($personImage !== '') {
-        echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
+        echo '<img src="' . htmlspecialchars(productionPersonImageUrl($personImage), ENT_QUOTES, 'UTF-8')
           . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
           . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
           . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -552,12 +527,12 @@
           $name = trim((string) $name);
           $person = getCommitteePersonImageCatalog($peopleCatalog, $name);
           $personImage = trim((string) ($person['image'] ?? ''));
-          $thumbFocusY = clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+          $thumbFocusY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
 
           echo '<article class="rr-trainer-card">';
           echo '<div class="rr-trainer-photo-shell">';
           if ($personImage !== '') {
-            echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
+            echo '<img src="' . htmlspecialchars(productionPersonImageUrl($personImage), ENT_QUOTES, 'UTF-8')
               . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
               . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
               . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -617,12 +592,12 @@
         foreach ($names as $name) {
           $person = $peopleCatalog[$name] ?? ['image' => '', 'thumbnailOffsetY' => 50];
           $personImage = trim((string) ($person['image'] ?? ''));
-          $thumbFocusY = clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+          $thumbFocusY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
 
           echo '<article class="rr-board-card">';
           echo '<div class="rr-board-photo-shell">';
           if ($personImage !== '') {
-            echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
+            echo '<img src="' . htmlspecialchars(productionPersonImageUrl($personImage), ENT_QUOTES, 'UTF-8')
               . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
               . '" class="rr-board-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
               . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -641,28 +616,28 @@
     }
   }
 
-  $groups = readCommitteeJson(__DIR__ . '/roller.json');
+  $groups = readPersonJson(__DIR__ . '/roller.json');
   $sections = $groups['Sektioner'] ?? [];
   $danceRoles = $groups['Danskommitté'] ?? [];
 
   $peopleCatalog = [];
-  $board = readCommitteeJson(__DIR__ . '/../styrelsen/medlemmar-styrelsen.json');
+  $board = readPersonJson(__DIR__ . '/../styrelsen/medlemmar-styrelsen.json');
   foreach ($board as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {
       $peopleCatalog[$name] = [
         'image' => trim((string) ($person['image'] ?? '')),
-        'thumbnailOffsetY' => clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+        'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
       ];
     }
   }
-  $trainers = readCommitteeJson(__DIR__ . '/../tranare/klubbens-tranare.json');
+  $trainers = readPersonJson(__DIR__ . '/../tranare/klubbens-tranare.json');
   foreach ($trainers['data'] ?? [] as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {
       $peopleCatalog[$name] = [
         'image' => trim((string) ($person['image'] ?? '')),
-        'thumbnailOffsetY' => clampCommitteeThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+        'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
       ];
     }
   }
@@ -697,8 +672,6 @@
       <div id="BreadCrumbsDiv">
         <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Kommittéer</span>
       </div>
-      <script src="/filer/js/personbilder.js"></script>
-
       <section class="rr-association-layout" aria-labelledby="kommitteer-heading">
         <div class="rr-association-card rr-association-card--hero">
           <p class="rr-style-label" aria-hidden="true">Roller och uppdrag</p>
@@ -773,6 +746,7 @@
         <?php } ?>
       <?php } ?>
     </div>
+    <script src="/filer/js/personbilder.js"></script>
 <?php
   include_once '../../../includes/footer.php';
 ?>

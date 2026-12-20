@@ -117,36 +117,7 @@
     return strcmp((string) ($left['name'] ?? ''), (string) ($right['name'] ?? ''));
   }
 
-  function clampThumbnailOffsetPercent($value): int {
-    if (!is_numeric($value)) {
-      return 50;
-    }
-
-    $number = (int) round((float) $value);
-
-    if ($number < 0) {
-      return 0;
-    }
-
-    if ($number > 100) {
-      return 100;
-    }
-
-    return $number;
-  }
-
-  function productionPersonImageUrl(string $image): string {
-    $image = trim($image);
-    if ($image === '') {
-      return '';
-    }
-    $marker = '/filer/bilder/webb/personer/';
-    $markerIndex = strpos($image, $marker);
-    if ($markerIndex !== false) {
-      $image = substr($image, $markerIndex);
-    }
-    return 'https://rockrullarna.se' . $image;
-  }
+  include_once __DIR__ . '/../../../includes/person-data.php';
 
   $trainer_people = [];
 
@@ -194,7 +165,7 @@
             }
 
             $image = trim((string) ($person['image'] ?? ''));
-            $thumbnailOffsetY = clampThumbnailOffsetPercent($person['thumbnailOffsetY'] ?? 50);
+            $thumbnailOffsetY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
             $personId = trim((string) ($person['id'] ?? ''));
 
             if ($personId === '') {
@@ -305,8 +276,6 @@
       <div id="BreadCrumbsDiv">
         <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Tränare</span>
       </div>
-      <script src="/filer/js/personbilder.js"></script>
-
       <section class="rr-association-layout" aria-labelledby="tranare-heading">
         <div class="rr-association-card rr-association-card--hero">
           <p class="rr-style-label rr-trainer-overline" aria-hidden="true">Klubbens</p>
@@ -391,7 +360,7 @@
                 <div class="rr-trainer-grid" aria-label="<?php echo htmlspecialchars($sectionName); ?> - tränare och assistenter">
                   <?php foreach ($sectionCards as $card) { ?>
                     <?php $memberImage = trim((string) ($card['image'] ?? '')); ?>
-                    <?php $thumbFocusY = clampThumbnailOffsetPercent($card['thumbnailOffsetY'] ?? 50); ?>
+                    <?php $thumbFocusY = clampPersonThumbnailOffset($card['thumbnailOffsetY'] ?? 50); ?>
                     <article class="rr-trainer-card">
                       <div class="rr-trainer-photo-shell">
                         <?php if ($memberImage !== '') { ?>
@@ -431,6 +400,7 @@
         </div>
       </section>
     </div>
+    <script src="/filer/js/personbilder.js"></script>
 <?php
   include_once '../../../includes/footer.php'
 ?>
