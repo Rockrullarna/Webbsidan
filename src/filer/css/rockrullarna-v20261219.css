@@ -2801,11 +2801,10 @@ header {
 .rr-trainer-jump-link:hover,
 .rr-trainer-jump-link:focus-visible {
   border-color: #00abd6 !important;
-  background: rgba(0,171,214,0.30) !important;
+  background: #00abd6 !important;
   color: #091117 !important;
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-  color: #091117;
 }
 
 .rr-trainer-highlight {
