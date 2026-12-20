@@ -32,3 +32,31 @@ function clampPersonThumbnailOffset($value): int {
   $number = (int) round((float) $value);
   return max(0, min(100, $number));
 }
+
+function getOrganisationSectionMetadata(string $sectionName): array {
+  static $sectionMetadata = null;
+
+  if ($sectionMetadata === null) {
+    $configFile = dirname(__DIR__) . '/foreningen/organisation/kommitteer/roller.json';
+    $config = readPersonJson($configFile);
+    $sections = $config['UI']['Sektioner'] ?? [];
+    $sectionMetadata = is_array($sections) ? $sections : [];
+  }
+
+  foreach ($sectionMetadata as $metadataName => $metadata) {
+    $normalizedName = preg_replace('/[^A-Za-z0-9]/', '', strtr($metadataName, [
+      'å' => 'a', 'ä' => 'a', 'ö' => 'o', 'é' => 'e',
+      'Å' => 'A', 'Ä' => 'A', 'Ö' => 'O', 'É' => 'E',
+    ]));
+    $normalizedSectionName = preg_replace('/[^A-Za-z0-9]/', '', strtr($sectionName, [
+      'å' => 'a', 'ä' => 'a', 'ö' => 'o', 'é' => 'e',
+      'Å' => 'A', 'Ä' => 'A', 'Ö' => 'O', 'É' => 'E',
+    ]));
+
+    if (strcasecmp((string) $normalizedName, (string) $normalizedSectionName) === 0) {
+      return is_array($metadata) ? $metadata : [];
+    }
+  }
+
+  return [];
+}

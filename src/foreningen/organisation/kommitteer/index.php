@@ -114,12 +114,14 @@
   }
 
   function getCommitteeSectionMetadata(string $sectionName): array {
-    $sections = getCommitteeJsonValue($GLOBALS['committeeUiConfig'], 'Sektioner', []);
-    $metadata = getCommitteeJsonValue(is_array($sections) ? $sections : [], $sectionName, []);
+    $metadata = getOrganisationSectionMetadata($sectionName);
     return [
       'id' => (string) ($metadata['id'] ?? ('danskommitte-' . md5($sectionName))),
       'name' => (string) ($metadata['name'] ?? $sectionName),
       'class' => (string) ($metadata['class'] ?? 'committee'),
+      'jumpClass' => (string) ($metadata['jumpClass'] ?? 'committee'),
+      'trainerClass' => (string) ($metadata['trainerClass'] ?? ''),
+      'courseLink' => (string) ($metadata['courseLink'] ?? ''),
     ];
   }
 

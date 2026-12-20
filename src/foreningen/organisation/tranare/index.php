@@ -13,24 +13,6 @@
     'senastUppdaterad' => '2026-09-24',
     'notes' => '',
   ];
-  $trainer_section_links = [
-    'Barndans' => '/danskurser/kursoversikt/dans-barn-och-ungdom',
-    'Bugg' => '/danskurser/kursoversikt/bugg',
-    'Fox' => '/danskurser/kursoversikt/fox',
-    'West Coast Swing' => '/danskurser/kursoversikt/west-coast-swing',
-  ];
-  $trainer_section_ids = [
-    'Barndans' => 'barndans',
-    'Bugg' => 'bugg',
-    'Fox' => 'fox',
-    'West Coast Swing' => 'wcs',
-  ];
-  $trainer_section_classes = [
-    'Barndans' => 'rr-trainer-section--barndans',
-    'Bugg' => 'rr-trainer-section--bugg',
-    'Fox' => 'rr-trainer-section--fox',
-    'West Coast Swing' => 'rr-trainer-section--wcs',
-  ];
 
   function normalizeTrainerRoleClass(string $role): string {
     $normalized = strtolower(trim($role));
@@ -284,16 +266,9 @@
           <p class="rr-association-lead">Flera av våra ledare bidrar i mer än en danssektion. Därför kan samma person visas med olika roller på flera ställen i sidan.</p>
           <nav class="rr-trainer-jump-nav" aria-label="Hoppa till danssektion">
             <?php foreach ($trainer_sections as $sectionName) { ?>
-              <?php if (!empty($trainer_section_ids[$sectionName])) { ?>
-                <?php
-                  $jumpClass = [
-                    'Barndans' => 'barndans',
-                    'Bugg' => 'bugg',
-                    'Fox' => 'fox',
-                    'West Coast Swing' => 'wcs',
-                  ][$sectionName] ?? 'committee';
-                ?>
-                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($jumpClass); ?>" href="#<?php echo htmlspecialchars($trainer_section_ids[$sectionName]); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
+              <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
+              <?php if (!empty($sectionMeta['id'])) { ?>
+                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['jumpClass'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars($sectionMeta['id']); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
               <?php } ?>
             <?php } ?>
           </nav>
@@ -353,14 +328,15 @@
         <div class="rr-trainer-sections">
           <?php foreach ($trainer_sections as $sectionName) { ?>
             <?php $sectionCards = $section_members[$sectionName] ?? []; ?>
-            <div id="<?php echo htmlspecialchars($trainer_section_ids[$sectionName] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section <?php echo htmlspecialchars($trainer_section_classes[$sectionName] ?? ''); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
+            <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
+            <div id="<?php echo htmlspecialchars($sectionMeta['id'] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section <?php echo htmlspecialchars($sectionMeta['trainerClass'] ?? ''); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
               <div class="rr-trainer-section-header">
                 <h3 id="tranare-sektion-<?php echo md5($sectionName); ?>" class="rr-association-roster-title"><?php echo htmlspecialchars($sectionName); ?></h3>
                 <p class="rr-association-roster-meta"><?php echo count($sectionCards); ?> personer</p>
               </div>
-              <?php if (!empty($trainer_section_links[$sectionName])) { ?>
+              <?php if (!empty($sectionMeta['courseLink'])) { ?>
                 <p class="rr-trainer-section-link-wrap">
-                  <a class="rr-trainer-section-link" href="<?php echo htmlspecialchars($trainer_section_links[$sectionName]); ?>" title="Läs mer om <?php echo htmlspecialchars($sectionName); ?>">Till kursöversikt för <?php echo htmlspecialchars($sectionName); ?></a>
+                  <a class="rr-trainer-section-link" href="<?php echo htmlspecialchars($sectionMeta['courseLink']); ?>" title="Läs mer om <?php echo htmlspecialchars($sectionName); ?>">Till kursöversikt för <?php echo htmlspecialchars($sectionName); ?></a>
                 </p>
               <?php } ?>
 

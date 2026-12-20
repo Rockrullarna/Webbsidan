@@ -60,24 +60,36 @@
         "id": "barndans-kommitte",
         "name": "Barndans",
         "class": "barndans",
+        "jumpClass": "barndans",
+        "trainerClass": "rr-trainer-section--barndans",
+        "courseLink": "/danskurser/kursoversikt/dans-barn-och-ungdom",
         "description": ""
       },
       "Bugg": {
         "id": "bugg-kommitte",
         "name": "Bugg",
         "class": "bugg",
+        "jumpClass": "bugg",
+        "trainerClass": "rr-trainer-section--bugg",
+        "courseLink": "/danskurser/kursoversikt/bugg",
         "description": ""
       },
       "Fox": {
         "id": "fox-kommitte",
         "name": "Fox",
         "class": "fox",
+        "jumpClass": "fox",
+        "trainerClass": "rr-trainer-section--fox",
+        "courseLink": "/danskurser/kursoversikt/fox",
         "description": ""
       },
       "WestCoastSwing": {
         "id": "wcs-kommitte",
         "name": "West Coast Swing",
         "class": "wcs",
+        "jumpClass": "wcs",
+        "trainerClass": "rr-trainer-section--wcs",
+        "courseLink": "/danskurser/kursoversikt/west-coast-swing",
         "description": ""
       }
     },
