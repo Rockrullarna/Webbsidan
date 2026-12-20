@@ -168,7 +168,9 @@
       if (!isset($membersByName[$name])) {
         $membersByName[$name] = ['name' => $name, 'roles' => []];
       }
-      $membersByName[$name]['roles'][] = 'Danskommitté';
+      if (!in_array('Danskommitté', $membersByName[$name]['roles'], true)) {
+        $membersByName[$name]['roles'][] = 'Danskommitté';
+      }
     }
 
     foreach ($roles as $role => $names) {
@@ -194,7 +196,29 @@
     $members = array_values($membersByName);
     foreach ($members as &$member) {
       $member['roles'] = array_values(array_unique($member['roles']));
-      usort($member['roles'], 'compareCommitteeMemberRoles');
+      usort($member['roles'], static function(string $left, string $right): int {
+        $priority = static function(string $role): int {
+          if ($role === 'Danskommittéansvarig') {
+            return 0;
+          }
+          if ($role === 'Danskommitté') {
+            return 1;
+          }
+          if (str_contains($role, 'ansvarig')) {
+            return 2;
+          }
+          if (str_contains($role, 'grupp')) {
+            return 3;
+          }
+          return 4;
+        };
+        $leftPriority = $priority($left);
+        $rightPriority = $priority($right);
+        if ($leftPriority !== $rightPriority) {
+          return $leftPriority <=> $rightPriority;
+        }
+        return strcasecmp($left, $right);
+      });
     }
     unset($member);
     usort($members, 'compareCommitteePeople');
@@ -570,8 +594,12 @@
 
   function showCommitteeCards(string $groupName, array $roles, array $peopleCatalog, array $sectionAffiliations, array $headPeople, array $danceSections): void {
     echo '<section class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="committee-' . md5($groupName) . '">';
-    echo '<p class="rr-style-label" aria-hidden="true">Kommitté</p>';
+    echo '<p class="rr-style-label" aria-hidden="true">Gemensamma uppdrag</p>';
     echo '<h2 id="committee-' . md5($groupName) . '">' . htmlspecialchars($groupName, ENT_QUOTES, 'UTF-8') . '</h2>';
+    $mainGroupDescription = getCommitteeMainGroupDescription($groupName);
+    if ($mainGroupDescription !== '') {
+  echo '<p class="rr-association-lead">' . htmlspecialchars($mainGroupDescription, ENT_QUOTES, 'UTF-8') . '</p>';
+    }
     echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
 
     foreach ($roles as $role => $names) {
@@ -862,10 +890,6 @@
         $commonCommitteeRoles = [];
         foreach (getCommitteeJsonValue(getCommitteeJsonValue($groups, 'UI', []), 'GemensammadanskommitteRollOrdning', []) as $committeeName) {
           $commonCommitteeRoles[(string) $committeeName] = [];
-        }
-        $mainGroupDescription = getCommitteeMainGroupDescription('Gemensamma danskommittéer');
-        if ($mainGroupDescription !== '') {
-          echo '<p class="rr-association-lead">' . htmlspecialchars($mainGroupDescription, ENT_QUOTES, 'UTF-8') . '</p>';
         }
         showCommitteeCards('Gemensamma danskommittéer', $commonCommitteeRoles, $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
       ?>
