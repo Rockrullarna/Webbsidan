@@ -857,6 +857,61 @@
     $commonCommitteeHeadPeople = [];
   }
 
+  $committeeUniquePeople = [];
+  $committeeRoleAssignments = 0;
+
+  foreach ($sections as $sectionRoles) {
+    if (!is_array($sectionRoles)) {
+      continue;
+    }
+    foreach ($sectionRoles as $roleNames) {
+      if (!is_array($roleNames)) {
+        continue;
+      }
+      foreach ($roleNames as $name) {
+        $name = trim((string) $name);
+        if ($name === '') {
+          continue;
+        }
+        $committeeUniquePeople[$name] = true;
+        $committeeRoleAssignments++;
+      }
+    }
+  }
+
+  foreach ($groups['Föreningsgemensamma roller'] ?? [] as $roleNames) {
+    if (!is_array($roleNames)) {
+      continue;
+    }
+    foreach ($roleNames as $name) {
+      $name = trim((string) $name);
+      if ($name === '') {
+        continue;
+      }
+      $committeeUniquePeople[$name] = true;
+      $committeeRoleAssignments++;
+    }
+  }
+
+  foreach (['Ungdomskommitté', 'Teknikkommitté', 'Festkommitté'] as $supportGroupName) {
+    foreach ($groups[$supportGroupName] ?? [] as $roleNames) {
+      if (!is_array($roleNames)) {
+        continue;
+      }
+      foreach ($roleNames as $name) {
+        $name = trim((string) $name);
+        if ($name === '') {
+          continue;
+        }
+        $committeeUniquePeople[$name] = true;
+        $committeeRoleAssignments++;
+      }
+    }
+  }
+
+  $committeeMeta = getCommitteeJsonValue(getCommitteeJsonValue($groups, 'UI', []), 'meta', []);
+  $committeeUpdated = is_array($committeeMeta) ? trim((string) ($committeeMeta['senastUppdaterad'] ?? '')) : '';
+
   include_once '../../../includes/header.php';
 ?>
     <div class="rr-page-shell rr-association-page">
@@ -870,6 +925,26 @@
           <p class="rr-association-lead">Här hittar du föreningens kommittéer och deras ansvariga personer, grupperade enligt <a href="/foreningen/styrande-dokument/dkrr-004-organisation-och-rollbeskrivning#kap4">DKRR-004 organisationens rollbeskrivning</a>.</p>
           <p class="rr-association-lead">Om du vill uppdatera något på sidan, kontakta oss via <a href="mailto:info@rockrullarna.se" title="Kontakta Rockrullarna om uppdateringar">info@rockrullarna.se</a>.</p>
           <p class="rr-association-lead">Ser du en vakant position är du varmt välkommen att höra av dig om du vill hjälpa till i den. Det kan finnas flera personer i samma roll, och ju fler vi är som engagerar oss ideellt desto enklare och roligare blir det att träffas och samarbeta.</p>
+          <div class="rr-trainer-highlights rr-committee-highlights" aria-label="Översikt av kommittéer">
+            <div class="rr-trainer-highlight">
+              <strong><?php echo count($committeeUniquePeople); ?></strong>
+              <span>unika personer</span>
+            </div>
+            <div class="rr-trainer-highlight">
+              <strong><?php echo $committeeRoleAssignments; ?></strong>
+              <span>rolltilldelningar</span>
+            </div>
+            <div class="rr-trainer-highlight">
+              <strong>3</strong>
+              <span>huvudgrupper</span>
+            </div>
+            <?php if ($committeeUpdated !== '') { ?>
+              <div class="rr-trainer-highlight">
+                <strong><?php echo htmlspecialchars($committeeUpdated); ?></strong>
+                <span>senast uppdaterad</span>
+              </div>
+            <?php } ?>
+          </div>
         </div>
 
         <aside class="rr-association-card rr-association-card--aside" aria-labelledby="kommitteer-lankar-heading">
