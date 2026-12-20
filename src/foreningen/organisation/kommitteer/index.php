@@ -271,10 +271,7 @@
       }
       $roleClass = getCommitteeRoleStyleClass($role);
       $vacantClass = empty($names) ? ' rr-trainer-role-pill--vacant' : '';
-      $vacantText = 'Vakant – saknas';
-      if ($role === 'Marknadsföringsansvarig (sociala media)' && $sectionName === 'West Coast Swing') {
-        $vacantText = 'Vakant – Försöka rekrytera bland våra kursdeltagare';
-      }
+      $vacantText = 'Vakant – saknas, rekrytering pågår';
 
       echo '<div class="rr-dance-role-item">';
       echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
@@ -379,7 +376,7 @@
       echo '<div class="rr-dance-role-item">';
       echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . (empty($names) ? ' rr-trainer-role-pill--vacant' : '') . '">'
-        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas', ENT_QUOTES, 'UTF-8') . '</span>';
+        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8') . '</span>';
       echo '</div>';
     }
     echo '</div>';
@@ -460,7 +457,7 @@
       echo '<div class="rr-dance-role-item">';
       echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . (empty($names) ? ' rr-trainer-role-pill--vacant' : '') . '">'
-        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas', ENT_QUOTES, 'UTF-8') . '</span>';
+        . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8') . '</span>';
       echo '</div>';
     }
     echo '</div>';
@@ -558,7 +555,7 @@
       echo '<div class="rr-dance-role-item">';
       echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">';
-      echo htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas', ENT_QUOTES, 'UTF-8');
+      echo htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8');
       echo '</span></div>';
     }
     echo '</div>';
@@ -685,7 +682,7 @@
         echo '<span class="rr-trainer-role-pill rr-committee-responsible-pill">Huvudansvarig: '
           . htmlspecialchars(implode(', ', $headPeopleForRole), ENT_QUOTES, 'UTF-8') . '</span>';
       } else {
-        echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Huvudansvarig: Vakant – saknas</span>';
+        echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Huvudansvarig: Vakant – saknas, rekrytering pågår</span>';
       }
       echo '</div>';
       echo '</div>';
@@ -699,14 +696,14 @@
             echo '<div class="rr-trainer-photo-placeholder" role="img" aria-label="Vakant inom ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '"><span>Vakant</span></div>';
             echo '<div class="rr-trainer-card-content"><h4 class="rr-trainer-name">Vakant – ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</h4>';
             echo '<div class="rr-trainer-role-list">';
-            echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas</span>';
+            echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas, rekrytering pågår</span>';
             echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--committee-section rr-committee-section-pill--' . htmlspecialchars(strtolower(strtr($sectionName, ['å'=>'a','ä'=>'a','ö'=>'o',' '=>'-'])), ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</span>';
             echo '</div></div></article>';
           }
           echo '</div>';
         } else {
           echo '<div class="rr-dance-role-item rr-dance-role-item--vacant">';
-          echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas</span>';
+          echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Vakant – saknas, rekrytering pågår</span>';
           echo '</div>';
         }
       } else {
