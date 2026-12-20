@@ -27,6 +27,19 @@
     return $number;
   }
 
+  function productionPersonImageUrl(string $image): string {
+    $image = trim($image);
+    if ($image === '') {
+      return '';
+    }
+    $marker = '/filer/bilder/webb/personer/';
+    $markerIndex = strpos($image, $marker);
+    if ($markerIndex !== false) {
+      $image = substr($image, $markerIndex);
+    }
+    return 'https://rockrullarna.se' . $image;
+  }
+
   if (is_file($committeeMembersFile)) {
     $membersContent = @file_get_contents($committeeMembersFile);
 
@@ -61,6 +74,7 @@
       <div id="BreadCrumbsDiv">
         <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Valberedningen</span>
       </div>
+      <script src="/filer/js/personbilder.js"></script>
 
       <section class="rr-association-layout" aria-labelledby="valberedningen-heading">
         <div class="rr-association-card rr-association-card--hero">
@@ -94,7 +108,7 @@
                 <div class="rr-board-photo-shell">
                   <?php if ($memberImage !== '') { ?>
                     <img
-                      src="<?php echo htmlspecialchars($memberImage); ?>"
+                      src="<?php echo htmlspecialchars(productionPersonImageUrl($memberImage)); ?>"
                       alt="Porträtt av <?php echo htmlspecialchars($member['name']); ?>"
                       class="rr-board-photo"
                       style="--rr-thumb-focus-y: center <?php echo $thumbFocusY; ?>%; object-position: center <?php echo $thumbFocusY; ?>%;"

@@ -32,6 +32,19 @@
     return $peopleCatalog[$name] ?? ['image' => '', 'thumbnailOffsetY' => 50];
   }
 
+  function getCommitteeProductionImageUrl(string $image): string {
+    $image = trim($image);
+    if ($image === '') {
+      return '';
+    }
+    $marker = '/filer/bilder/webb/personer/';
+    $markerIndex = strpos($image, $marker);
+    if ($markerIndex !== false) {
+      $image = substr($image, $markerIndex);
+    }
+    return 'https://rockrullarna.se' . $image;
+  }
+
   function compareCommitteePeople(array $left, array $right): int {
     $leftPriority = in_array('Danskommittéansvarig', $left['roles'], true) ? 0 : 1;
     $rightPriority = in_array('Danskommittéansvarig', $right['roles'], true) ? 0 : 1;
@@ -247,7 +260,7 @@
         echo '<article class="rr-trainer-card">';
         echo '<div class="rr-trainer-photo-shell">';
         if ($personImage !== '') {
-          echo '<img src="https://rockrullarna.se' . htmlspecialchars($personImage, ENT_QUOTES, 'UTF-8')
+          echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
             . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
             . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
             . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -341,7 +354,7 @@
         echo '<article class="rr-trainer-card">';
         echo '<div class="rr-trainer-photo-shell">';
         if ($personImage !== '') {
-          echo '<img src="https://rockrullarna.se' . htmlspecialchars($personImage, ENT_QUOTES, 'UTF-8')
+          echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
             . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
             . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
             . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -415,7 +428,7 @@
       echo '<article class="rr-trainer-card">';
       echo '<div class="rr-trainer-photo-shell">';
       if ($personImage !== '') {
-        echo '<img src="https://rockrullarna.se' . htmlspecialchars($personImage, ENT_QUOTES, 'UTF-8')
+        echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
           . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
           . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
           . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -544,7 +557,7 @@
           echo '<article class="rr-trainer-card">';
           echo '<div class="rr-trainer-photo-shell">';
           if ($personImage !== '') {
-            echo '<img src="https://rockrullarna.se' . htmlspecialchars($personImage, ENT_QUOTES, 'UTF-8')
+            echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
               . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
               . '" class="rr-trainer-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
               . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -609,7 +622,7 @@
           echo '<article class="rr-board-card">';
           echo '<div class="rr-board-photo-shell">';
           if ($personImage !== '') {
-            echo '<img src="https://rockrullarna.se' . htmlspecialchars($personImage, ENT_QUOTES, 'UTF-8')
+            echo '<img src="' . htmlspecialchars(getCommitteeProductionImageUrl($personImage), ENT_QUOTES, 'UTF-8')
               . '" alt="Porträtt av ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8')
               . '" class="rr-board-photo" style="--rr-thumb-focus-y: center ' . $thumbFocusY
               . '%; object-position: center ' . $thumbFocusY . '%;" loading="lazy" />';
@@ -684,6 +697,7 @@
       <div id="BreadCrumbsDiv">
         <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Kommittéer</span>
       </div>
+      <script src="/filer/js/personbilder.js"></script>
 
       <section class="rr-association-layout" aria-labelledby="kommitteer-heading">
         <div class="rr-association-card rr-association-card--hero">

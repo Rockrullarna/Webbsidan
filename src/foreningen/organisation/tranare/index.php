@@ -135,6 +135,19 @@
     return $number;
   }
 
+  function productionPersonImageUrl(string $image): string {
+    $image = trim($image);
+    if ($image === '') {
+      return '';
+    }
+    $marker = '/filer/bilder/webb/personer/';
+    $markerIndex = strpos($image, $marker);
+    if ($markerIndex !== false) {
+      $image = substr($image, $markerIndex);
+    }
+    return 'https://rockrullarna.se' . $image;
+  }
+
   $trainer_people = [];
 
   if (is_file($trainerCatalogFile)) {
@@ -292,6 +305,7 @@
       <div id="BreadCrumbsDiv">
         <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Tränare</span>
       </div>
+      <script src="/filer/js/personbilder.js"></script>
 
       <section class="rr-association-layout" aria-labelledby="tranare-heading">
         <div class="rr-association-card rr-association-card--hero">
@@ -382,7 +396,7 @@
                       <div class="rr-trainer-photo-shell">
                         <?php if ($memberImage !== '') { ?>
                           <img
-                            src="https://rockrullarna.se<?php echo htmlspecialchars($memberImage); ?>"
+                            src="<?php echo htmlspecialchars(productionPersonImageUrl($memberImage)); ?>"
                             alt="Porträtt av <?php echo htmlspecialchars($card['name']); ?>"
                             class="rr-trainer-photo"
                             style="--rr-thumb-focus-y: center <?php echo $thumbFocusY; ?>%; object-position: center <?php echo $thumbFocusY; ?>%;"
