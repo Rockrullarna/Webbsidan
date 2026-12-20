@@ -26,18 +26,13 @@ function getOrganisationPeopleWithAssignments(?string $category = null): array {
 
     $resolvedAssignments = [];
     foreach ($person['assignments'] ?? [] as $assignmentReference) {
-      if (!is_array($assignmentReference)) {
+      if (!is_string($assignmentReference)) {
         continue;
       }
-      $assignment = $assignments[(string) ($assignmentReference['assignmentId'] ?? '')] ?? null;
+      $assignmentId = trim($assignmentReference);
+      $assignment = $assignments[$assignmentId] ?? null;
       if (!is_array($assignment) || ($category !== null && ($assignment['category'] ?? '') !== $category)) {
         continue;
-      }
-
-      foreach ($assignmentReference as $key => $value) {
-        if ($key !== 'assignmentId') {
-          $assignment[$key] = $value;
-        }
       }
       $resolvedAssignments[] = $assignment;
     }

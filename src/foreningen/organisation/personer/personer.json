@@ -564,9 +564,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "valberedningen-valberedningen-medlem"
-        }
+        "valberedningen-valberedningen-medlem"
       ]
     },
     {
@@ -575,9 +573,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "valberedningen-valberedningen-medlem"
-        }
+        "valberedningen-valberedningen-medlem"
       ]
     },
     {
@@ -586,9 +582,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "valberedningen-valberedningen-medlem"
-        }
+        "valberedningen-valberedningen-medlem"
       ]
     },
     {
@@ -597,10 +591,7 @@
       "image": "/filer/bilder/webb/personer/petra-johansson.jpg",
       "thumbnailOffsetY": 40,
       "assignments": [
-        {
-          "term": "2 år",
-          "assignmentId": "styrelsen-styrelsen-ordforande"
-        }
+        "styrelsen-styrelsen-ordforande"
       ]
     },
     {
@@ -609,13 +600,8 @@
       "image": "/filer/bilder/webb/personer/daniel-hjalmarsson.jpg",
       "thumbnailOffsetY": 40,
       "assignments": [
-        {
-          "term": "2 år",
-          "assignmentId": "styrelsen-styrelsen-vice-ordforande"
-        },
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "styrelsen-styrelsen-vice-ordforande",
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -624,19 +610,10 @@
       "image": "/filer/bilder/webb/personer/annica-kindborg.jpg",
       "thumbnailOffsetY": 60,
       "assignments": [
-        {
-          "term": "2 år",
-          "assignmentId": "styrelsen-styrelsen-kassor"
-        },
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        },
-        {
-          "assignmentId": "kommitteer-ekonomikommitte-huvudansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-ekonomikommitte-ekonomikommittegrupp"
-        }
+        "styrelsen-styrelsen-kassor",
+        "tranare-bugg-assistent",
+        "kommitteer-ekonomikommitte-huvudansvarig",
+        "kommitteer-ekonomikommitte-ekonomikommittegrupp"
       ]
     },
     {
@@ -645,19 +622,10 @@
       "image": "/filer/bilder/webb/personer/linnea-sohlberg-modin.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "term": "2 år",
-          "assignmentId": "styrelsen-styrelsen-sekreterare"
-        },
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-danskommitteansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-danskommitte"
-        }
+        "styrelsen-styrelsen-sekreterare",
+        "tranare-bugg-tranare",
+        "kommitteer-bugg-danskommitteansvarig",
+        "kommitteer-bugg-danskommitte"
       ]
     },
     {
@@ -666,13 +634,8 @@
       "image": "/filer/bilder/webb/personer/mathias-grundblad.jpg",
       "thumbnailOffsetY": 20,
       "assignments": [
-        {
-          "term": "1 år",
-          "assignmentId": "styrelsen-styrelsen-ledamot"
-        },
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        }
+        "styrelsen-styrelsen-ledamot",
+        "tranare-bugg-assistent"
       ]
     },
     {
@@ -681,16 +644,9 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "term": "1 år",
-          "assignmentId": "styrelsen-styrelsen-ledamot"
-        },
-        {
-          "assignmentId": "kommitteer-eventkommitte-huvudansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-foreningsgemensamma-roller-eventkommitte"
-        }
+        "styrelsen-styrelsen-ledamot",
+        "kommitteer-eventkommitte-huvudansvarig",
+        "kommitteer-foreningsgemensamma-roller-eventkommitte"
       ]
     },
     {
@@ -699,10 +655,7 @@
       "image": "/filer/bilder/webb/personer/elin-sorman.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "term": "1 år",
-          "assignmentId": "styrelsen-styrelsen-ledamot"
-        }
+        "styrelsen-styrelsen-ledamot"
       ]
     },
     {
@@ -711,10 +664,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "term": "1 år",
-          "assignmentId": "styrelsen-styrelsen-suppleant"
-        }
+        "styrelsen-styrelsen-suppleant"
       ]
     },
     {
@@ -723,10 +673,7 @@
       "image": "/filer/bilder/webb/personer/emma-soderstrom-arnell.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "term": "1 år",
-          "assignmentId": "styrelsen-styrelsen-suppleant"
-        }
+        "styrelsen-styrelsen-suppleant"
       ]
     },
     {
@@ -735,10 +682,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "term": "1 år",
-          "assignmentId": "styrelsen-styrelsen-suppleant"
-        }
+        "styrelsen-styrelsen-suppleant"
       ]
     },
     {
@@ -747,10 +691,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "term": "1 år",
-          "assignmentId": "styrelsen-styrelsen-suppleant"
-        }
+        "styrelsen-styrelsen-suppleant"
       ]
     },
     {
@@ -759,33 +700,15 @@
       "image": "/filer/bilder/webb/personer/jonas-arvidson.jpg",
       "thumbnailOffsetY": 20,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-tranare"
-        },
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-teknikommitte-huvudansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-teknikkommitte-teknikkommitteansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-teknikkommitte-teknikkommittegrupp"
-        },
-        {
-          "assignmentId": "kommitteer-foreningsgemensamma-roller-lokalansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-foreningsgemensamma-roller-dataskyddsombud"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-kursadministrator"
-        },
-        {
-          "assignmentId": "kommitteer-ekonomikommitte-ekonomikommittegrupp"
-        }
+        "tranare-fox-tranare",
+        "tranare-west-coast-swing-tranare",
+        "kommitteer-teknikommitte-huvudansvarig",
+        "kommitteer-teknikkommitte-teknikkommitteansvarig",
+        "kommitteer-teknikkommitte-teknikkommittegrupp",
+        "kommitteer-foreningsgemensamma-roller-lokalansvarig",
+        "kommitteer-foreningsgemensamma-roller-dataskyddsombud",
+        "kommitteer-west-coast-swing-kursadministrator",
+        "kommitteer-ekonomikommitte-ekonomikommittegrupp"
       ]
     },
     {
@@ -794,15 +717,9 @@
       "image": "/filer/bilder/webb/personer/andreas-milton.jpg",
       "thumbnailOffsetY": 30,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        },
-        {
-          "assignmentId": "tranare-west-coast-swing-assistent"
-        },
-        {
-          "assignmentId": "kommitteer-foreningsgemensamma-roller-bidragsansvarig"
-        }
+        "tranare-bugg-tranare",
+        "tranare-west-coast-swing-assistent",
+        "kommitteer-foreningsgemensamma-roller-bidragsansvarig"
       ]
     },
     {
@@ -811,9 +728,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        }
+        "tranare-west-coast-swing-tranare"
       ]
     },
     {
@@ -822,33 +737,15 @@
       "image": "/filer/bilder/webb/personer/jens-wiklund.jpg",
       "thumbnailOffsetY": 5,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-huvudtranare"
-        },
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-fox-danskommitteansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-fox-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-fox-tranarochutbildningsansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-fox-kursadministrator"
-        },
-        {
-          "assignmentId": "kommitteer-fox-marknadsforingsansvarigsocialamedia"
-        },
-        {
-          "assignmentId": "kommitteer-fox-tavlingsansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-fox-musikansvarig"
-        }
+        "tranare-fox-huvudtranare",
+        "tranare-west-coast-swing-tranare",
+        "kommitteer-fox-danskommitteansvarig",
+        "kommitteer-fox-danskommitte",
+        "kommitteer-fox-tranarochutbildningsansvarig",
+        "kommitteer-fox-kursadministrator",
+        "kommitteer-fox-marknadsforingsansvarigsocialamedia",
+        "kommitteer-fox-tavlingsansvarig",
+        "kommitteer-fox-musikansvarig"
       ]
     },
     {
@@ -857,12 +754,8 @@
       "image": "/filer/bilder/webb/personer/elin-ostlund.jpg",
       "thumbnailOffsetY": 40,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-fox-danskommitte"
-        }
+        "tranare-fox-tranare",
+        "kommitteer-fox-danskommitte"
       ]
     },
     {
@@ -871,9 +764,7 @@
       "image": "/filer/bilder/webb/personer/anna-skanebo.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -882,9 +773,7 @@
       "image": "/filer/bilder/webb/personer/elin-yngve.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -893,9 +782,7 @@
       "image": "/filer/bilder/webb/personer/jennie-modin.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -904,9 +791,7 @@
       "image": "/filer/bilder/webb/personer/linn-carlsson.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -915,27 +800,13 @@
       "image": "/filer/bilder/webb/personer/nellie-modin.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-marknadsforingskommitte-huvudansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-ungdomskommitte-ungdomskommitteansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-ungdomskommitte-ungdomskommittegrupp"
-        },
-        {
-          "assignmentId": "kommitteer-foreningsgemensamma-roller-marknadsforingsansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-marknadsforingsansvarigsocialamedia"
-        }
+        "tranare-bugg-tranare",
+        "kommitteer-marknadsforingskommitte-huvudansvarig",
+        "kommitteer-ungdomskommitte-ungdomskommitteansvarig",
+        "kommitteer-ungdomskommitte-ungdomskommittegrupp",
+        "kommitteer-foreningsgemensamma-roller-marknadsforingsansvarig",
+        "kommitteer-bugg-danskommitte",
+        "kommitteer-bugg-marknadsforingsansvarigsocialamedia"
       ]
     },
     {
@@ -944,9 +815,7 @@
       "image": "/filer/bilder/webb/personer/nils-nuszkowski.jpg",
       "thumbnailOffsetY": 30,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -955,9 +824,7 @@
       "image": "/filer/bilder/webb/personer/stefan-ericsson.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -966,27 +833,13 @@
       "image": "/filer/bilder/webb/personer/thomas-modin.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-huvudtranare"
-        },
-        {
-          "assignmentId": "kommitteer-tranarkommitte-huvudansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-tranarochutbildningsansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-kursadministrator"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-tavlingsansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-bugg-socialdansansvarig"
-        }
+        "tranare-bugg-huvudtranare",
+        "kommitteer-tranarkommitte-huvudansvarig",
+        "kommitteer-bugg-danskommitte",
+        "kommitteer-bugg-tranarochutbildningsansvarig",
+        "kommitteer-bugg-kursadministrator",
+        "kommitteer-bugg-tavlingsansvarig",
+        "kommitteer-bugg-socialdansansvarig"
       ]
     },
     {
@@ -995,12 +848,8 @@
       "image": "/filer/bilder/webb/personer/emma-elfstrom.jpg",
       "thumbnailOffsetY": 15,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        },
-        {
-          "assignmentId": "kommitteer-ungdomskommitte-ungdomskommittegrupp"
-        }
+        "tranare-bugg-assistent",
+        "kommitteer-ungdomskommitte-ungdomskommittegrupp"
       ]
     },
     {
@@ -1009,9 +858,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        }
+        "tranare-bugg-assistent"
       ]
     },
     {
@@ -1020,9 +867,7 @@
       "image": "/filer/bilder/webb/personer/cecilia-palmkvist.jpg",
       "thumbnailOffsetY": 10,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        }
+        "tranare-bugg-assistent"
       ]
     },
     {
@@ -1031,12 +876,8 @@
       "image": "/filer/bilder/webb/personer/david-saflund.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        },
-        {
-          "assignmentId": "kommitteer-fox-kursadministrator"
-        }
+        "tranare-bugg-assistent",
+        "kommitteer-fox-kursadministrator"
       ]
     },
     {
@@ -1045,9 +886,7 @@
       "image": "/filer/bilder/webb/personer/sofia-ohlsen.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        }
+        "tranare-bugg-assistent"
       ]
     },
     {
@@ -1056,9 +895,7 @@
       "image": "/filer/bilder/webb/personer/magnus-pettersson.jpg",
       "thumbnailOffsetY": 22,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        }
+        "tranare-bugg-assistent"
       ]
     },
     {
@@ -1067,12 +904,8 @@
       "image": "/filer/bilder/webb/personer/emma-exinge.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-assistent"
-        },
-        {
-          "assignmentId": "tranare-west-coast-swing-assistent"
-        }
+        "tranare-bugg-assistent",
+        "tranare-west-coast-swing-assistent"
       ]
     },
     {
@@ -1081,9 +914,7 @@
       "image": "/filer/bilder/webb/personer/pernilla-soderqvist.jpg",
       "thumbnailOffsetY": 30,
       "assignments": [
-        {
-          "assignmentId": "tranare-bugg-tranare"
-        }
+        "tranare-bugg-tranare"
       ]
     },
     {
@@ -1092,12 +923,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-fox-danskommitte"
-        }
+        "tranare-fox-tranare",
+        "kommitteer-fox-danskommitte"
       ]
     },
     {
@@ -1106,9 +933,7 @@
       "image": "/filer/bilder/webb/personer/lars-norman.jpg",
       "thumbnailOffsetY": 20,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-tranare"
-        }
+        "tranare-fox-tranare"
       ]
     },
     {
@@ -1117,12 +942,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-fox-danskommitte"
-        }
+        "tranare-fox-tranare",
+        "kommitteer-fox-danskommitte"
       ]
     },
     {
@@ -1131,12 +952,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-fox-danskommitte"
-        }
+        "tranare-fox-tranare",
+        "kommitteer-fox-danskommitte"
       ]
     },
     {
@@ -1145,12 +962,8 @@
       "image": "/filer/bilder/webb/personer/asa-hakansson.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-socialdans"
-        }
+        "tranare-west-coast-swing-tranare",
+        "kommitteer-west-coast-swing-socialdans"
       ]
     },
     {
@@ -1159,9 +972,7 @@
       "image": "/filer/bilder/webb/personer/andreas-johansson.jpg",
       "thumbnailOffsetY": 20,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        }
+        "tranare-west-coast-swing-tranare"
       ]
     },
     {
@@ -1170,9 +981,7 @@
       "image": "/filer/bilder/webb/personer/sara-sjostrom.jpg",
       "thumbnailOffsetY": 30,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-huvudtranare"
-        }
+        "tranare-west-coast-swing-huvudtranare"
       ]
     },
     {
@@ -1181,18 +990,10 @@
       "image": "/filer/bilder/webb/personer/elin-reuterwall.jpg",
       "thumbnailOffsetY": 30,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-tranarochutbildningsansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-tavlingsansvarig"
-        }
+        "tranare-west-coast-swing-tranare",
+        "kommitteer-west-coast-swing-danskommitte",
+        "kommitteer-west-coast-swing-tranarochutbildningsansvarig",
+        "kommitteer-west-coast-swing-tavlingsansvarig"
       ]
     },
     {
@@ -1201,18 +1002,10 @@
       "image": "/filer/bilder/webb/personer/hakan-viklund.jpg",
       "thumbnailOffsetY": 25,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-tranarochutbildningsansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-tavlingsansvarig"
-        }
+        "tranare-west-coast-swing-tranare",
+        "kommitteer-west-coast-swing-danskommitte",
+        "kommitteer-west-coast-swing-tranarochutbildningsansvarig",
+        "kommitteer-west-coast-swing-tavlingsansvarig"
       ]
     },
     {
@@ -1221,9 +1014,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        }
+        "tranare-west-coast-swing-tranare"
       ]
     },
     {
@@ -1232,9 +1023,7 @@
       "image": "/filer/bilder/webb/personer/helena-jansson.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        }
+        "tranare-west-coast-swing-tranare"
       ]
     },
     {
@@ -1243,9 +1032,7 @@
       "image": "/filer/bilder/webb/personer/simon-sjodahl.jpg",
       "thumbnailOffsetY": 30,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        }
+        "tranare-west-coast-swing-tranare"
       ]
     },
     {
@@ -1254,9 +1041,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-west-coast-swing-tranare"
-        }
+        "tranare-west-coast-swing-tranare"
       ]
     },
     {
@@ -1265,9 +1050,7 @@
       "image": "/filer/bilder/webb/personer/johan-therus.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-tranare"
-        }
+        "tranare-fox-tranare"
       ]
     },
     {
@@ -1276,18 +1059,10 @@
       "image": "/filer/bilder/webb/personer/ulrika-aronsson.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-assistent"
-        },
-        {
-          "assignmentId": "tranare-fox-socialdans"
-        },
-        {
-          "assignmentId": "kommitteer-fox-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-fox-socialdansansvarig"
-        }
+        "tranare-fox-assistent",
+        "tranare-fox-socialdans",
+        "kommitteer-fox-danskommitte",
+        "kommitteer-fox-socialdansansvarig"
       ]
     },
     {
@@ -1296,9 +1071,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "tranare-fox-assistent"
-        }
+        "tranare-fox-assistent"
       ]
     },
     {
@@ -1307,12 +1080,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-festkommitte-festkommittegrupp"
-        },
-        {
-          "assignmentId": "kommitteer-foreningsgemensamma-roller-cafeochreceptionsansvarig"
-        }
+        "kommitteer-festkommitte-festkommittegrupp",
+        "kommitteer-foreningsgemensamma-roller-cafeochreceptionsansvarig"
       ]
     },
     {
@@ -1321,9 +1090,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-foreningsgemensamma-roller-marknadsforingsansvarig"
-        }
+        "kommitteer-foreningsgemensamma-roller-marknadsforingsansvarig"
       ]
     },
     {
@@ -1332,9 +1099,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-bugg-kursadministrator"
-        }
+        "kommitteer-bugg-kursadministrator"
       ]
     },
     {
@@ -1343,12 +1108,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitteansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
-        }
+        "kommitteer-west-coast-swing-danskommitteansvarig",
+        "kommitteer-west-coast-swing-danskommitte"
       ]
     },
     {
@@ -1357,12 +1118,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-kursadministrator"
-        }
+        "kommitteer-west-coast-swing-danskommitte",
+        "kommitteer-west-coast-swing-kursadministrator"
       ]
     },
     {
@@ -1371,12 +1128,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-kursadministrator"
-        }
+        "kommitteer-west-coast-swing-danskommitte",
+        "kommitteer-west-coast-swing-kursadministrator"
       ]
     },
     {
@@ -1385,12 +1138,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-socialdansansvarig"
-        }
+        "kommitteer-west-coast-swing-danskommitte",
+        "kommitteer-west-coast-swing-socialdansansvarig"
       ]
     },
     {
@@ -1399,15 +1148,9 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-musikansvarig"
-        },
-        {
-          "assignmentId": "kommitteer-west-coast-swing-socialdans"
-        }
+        "kommitteer-west-coast-swing-danskommitte",
+        "kommitteer-west-coast-swing-musikansvarig",
+        "kommitteer-west-coast-swing-socialdans"
       ]
     },
     {
@@ -1416,9 +1159,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        {
-          "assignmentId": "kommitteer-west-coast-swing-socialdans"
-        }
+        "kommitteer-west-coast-swing-socialdans"
       ]
     }
   ]

@@ -68,7 +68,7 @@
       }
 
       $publicAssignment = [
-        'assignmentId' => $assignment['id'],
+        'id' => $assignment['id'],
         'section' => $assignment['section'],
         'role' => $assignment['role'],
       ];
