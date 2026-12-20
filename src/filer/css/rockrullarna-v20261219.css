@@ -2436,6 +2436,26 @@ header {
   margin-bottom: 0.2rem;
 }
 
+.rr-association-meta-link {
+  display: block;
+  color: var(--b-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.rr-association-meta-link p {
+  color: var(--b-link);
+  margin-bottom: 0;
+}
+
+.rr-association-meta-link:hover,
+.rr-association-meta-link:focus-visible {
+  border-color: rgba(0,171,214,0.55);
+  background: linear-gradient(180deg, rgba(0,171,214,0.12), rgba(0,171,214,0.04));
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
 .rr-association-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2608,36 +2628,64 @@ header {
 }
 
 .rr-committee-toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--b-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
 }
 
-.rr-committee-toc a,
-.rr-committee-toc a:visited {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.38rem 0.72rem;
-  border: 1px solid rgba(0,171,214,0.28);
-  border-radius: 999px;
-  background: rgba(0,171,214,0.07);
+.rr-committee-toc-section {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.rr-committee-toc a {
+  display: block;
+  padding: 0.28rem 0.55rem;
+  border-left: 2px solid transparent;
   color: var(--b-link);
   text-decoration: none;
-  font-size: 0.9rem;
+  line-height: 1.35;
 }
 
 .rr-committee-toc a:hover,
-.rr-committee-toc a:focus-visible {
-  background: rgba(0,171,214,0.16);
+.rr-committee-toc a:focus-visible,
+.rr-committee-toc a:target {
+  background: rgba(0,171,214,0.12);
+  border-left-color: #00abd6;
   color: var(--b-text);
-  border-color: rgba(0,171,214,0.52);
+}
+
+.rr-committee-toc-kapitel {
+  font-weight: 700;
+  color: var(--b-text) !important;
+}
+
+.rr-committee-toc-avsnitt {
+  padding-left: 1.35rem !important;
+  font-size: 0.9rem;
+}
+
+.rr-committee-toc-card {
+  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 1.25rem);
 }
 
 #danskommittegrupper,
 #gemensammadanskommitteer,
 #foreningsgemensammastodfunktioner {
-  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 1.25rem);
+  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 2.5rem);
+}
+
+.rr-committee-toc-card,
+.rr-committee-role-section,
+.rr-support-function-block,
+.rr-association-roster-block[id] {
+  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 1.75rem);
 }
 
 .rr-trainer-jump-nav {
@@ -4405,6 +4453,7 @@ header {
 /* #region Responsiva regler */
 @media (max-width: 991px) {
   .rr-association-layout,
+  .rr-committee-toc,
   .rr-association-link-grid,
   .rr-association-roster-grid {
     grid-template-columns: 1fr;

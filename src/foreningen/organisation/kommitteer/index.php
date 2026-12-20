@@ -64,6 +64,11 @@
     return preg_replace('/[^A-Za-z0-9]/', '', $key) ?? $key;
   }
 
+  function committeeSlug(string $name): string {
+    $slug = normalizeCommitteeKey($name);
+    return strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $slug) ?? $slug);
+  }
+
   function getCommitteeJsonValue(array $source, string $key, $default = null) {
     $normalizedKey = normalizeCommitteeKey($key);
     foreach ($source as $sourceKey => $value) {
@@ -432,7 +437,7 @@
     unset($member);
     usort($members, static fn(array $left, array $right) => strcasecmp((string) $left['name'], (string) $right['name']));
 
-    $blockId = 'rr-support-function-' . md5($title);
+    $blockId = 'support-' . committeeSlug($title);
     echo '<div class="rr-association-roster-block rr-trainer-section rr-support-function-block" aria-labelledby="' . $blockId . '">';
     echo '<div class="rr-trainer-section-header">';
     echo '<h3 id="' . $blockId . '" class="rr-association-roster-title">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h3>';
@@ -663,7 +668,7 @@
         }
       }
       $roleClass = getCommitteeRoleStyleClass($role);
-      $sectionId = 'rr-committee-role-' . md5($role);
+      $sectionId = 'committee-' . committeeSlug($role);
 
       echo '<div class="rr-association-roster-block rr-trainer-section rr-committee-role-section" aria-labelledby="' . $sectionId . '">';
       echo '<div class="rr-trainer-section-header">';
@@ -859,28 +864,54 @@
         <div class="rr-association-card rr-association-card--hero">
           <p class="rr-style-label" aria-hidden="true">Roller och uppdrag</p>
           <h1 id="kommitteer-heading">Kommittéer</h1>
-          <p class="rr-association-lead">Här hittar du föreningens kommittéer och deras ansvariga personer, grupperade enligt <a href="/foreningen/styrande-dokument/dkrr-004-organisation-och-rollbeskrivning#kap4">organisationens rollbeskrivning</a>.</p>
-          <nav class="rr-committee-toc" aria-label="Innehållsförteckning">
-            <a href="#danskommittegrupper">Danskommittégrupper</a>
-            <a href="#gemensammadanskommitteer">Gemensamma danskommittéer</a>
-            <a href="#foreningsgemensammastodfunktioner">Föreningsgemensamma stödfunktioner</a>
-          </nav>
+          <p class="rr-association-lead">Här hittar du föreningens kommittéer och deras ansvariga personer, grupperade enligt <a href="/foreningen/styrande-dokument/dkrr-004-organisation-och-rollbeskrivning#kap4">DKRR-004 organisationens rollbeskrivning</a>.</p>
         </div>
 
         <aside class="rr-association-card rr-association-card--aside" aria-labelledby="kommitteer-lankar-heading">
           <p class="rr-style-label" aria-hidden="true">Fler organisationssidor</p>
           <h2 id="kommitteer-lankar-heading">Andra uppdrag</h2>
           <div class="rr-association-meta">
-            <div class="rr-association-meta-item">
+            <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/styrelsen" title="Se styrelsen och dess ledamöter">
               <strong>Styrelsen</strong>
-              <p><a href="/foreningen/organisation/styrelsen">Se styrelsen och dess ledamöter</a></p>
-            </div>
-            <div class="rr-association-meta-item">
+              <p>Se styrelsen och dess ledamöter</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare" title="Se tränare och assistenter med bilder">
               <strong>Tränarteamet</strong>
-              <p><a href="/foreningen/organisation/tranare">Se tränare och assistenter med bilder</a></p>
-            </div>
+              <p>Se tränare och assistenter med bilder</p>
+            </a>
           </div>
         </aside>
+      </section>
+
+      <section id="innehallsforteckning" class="rr-association-card rr-association-card--section rr-committee-toc-card" aria-labelledby="innehallsforteckning-heading">
+        <p class="rr-style-label" aria-hidden="true">Snabb navigering</p>
+        <h2 id="innehallsforteckning-heading">Innehållsförteckning</h2>
+        <nav class="rr-committee-toc" aria-label="Innehållsförteckning för kommittésidan">
+          <div class="rr-committee-toc-section">
+            <a class="rr-committee-toc-kapitel" href="#danskommittegrupper">Danskommittégrupper</a>
+            <a class="rr-committee-toc-avsnitt" href="#bugg-kommitte">Bugg</a>
+            <a class="rr-committee-toc-avsnitt" href="#fox-kommitte">Fox</a>
+            <a class="rr-committee-toc-avsnitt" href="#wcs-kommitte">West Coast Swing</a>
+          </div>
+          <div class="rr-committee-toc-section">
+            <a class="rr-committee-toc-kapitel" href="#gemensammadanskommitteer">Gemensamma danskommittéer</a>
+            <a class="rr-committee-toc-avsnitt" href="#committee-tranarkommitte">Tränarkommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#committee-kursadministrationskommitte">Kursadministrationskommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#committee-marknadsforingskommitte">Marknadsföringskommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#committee-tavlingskommitte">Tävlingskommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#committee-socialdanskommitte">Socialdanskommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#committee-musikkommitte">Musikkommitté</a>
+          </div>
+          <div class="rr-committee-toc-section">
+            <a class="rr-committee-toc-kapitel" href="#foreningsgemensammastodfunktioner">Föreningsgemensamma stödfunktioner</a>
+            <a class="rr-committee-toc-avsnitt" href="#support-ansvarigaroller">Ansvariga roller</a>
+            <a class="rr-committee-toc-avsnitt" href="#support-ekonomikommitte">Ekonomikommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#support-eventkommitte">Eventkommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#support-ungdomskommitte">Ungdomskommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#support-festkommitte">Festkommitté</a>
+            <a class="rr-committee-toc-avsnitt" href="#support-teknikkommitte">Teknikkommitté</a>
+          </div>
+        </nav>
       </section>
 
       <section id="danskommittegrupper" class="rr-association-card rr-association-card--section" aria-labelledby="danskommittegrupper-heading">
