@@ -240,6 +240,12 @@
     if (trim((string) ($sectionMeta['description'] ?? '')) !== '') {
       echo '<p class="rr-association-lead rr-dance-section-description">' . htmlspecialchars((string) $sectionMeta['description'], ENT_QUOTES, 'UTF-8') . '</p>';
     }
+    if (trim((string) ($sectionMeta['courseLink'] ?? '')) !== '') {
+      echo '<p class="rr-trainer-section-link-wrap">';
+      echo '<a class="rr-trainer-section-link" href="' . htmlspecialchars((string) $sectionMeta['courseLink'], ENT_QUOTES, 'UTF-8') . '" title="Läs mer om ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '">';
+      echo 'Till kursöversikt för ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8');
+      echo '</a></p>';
+    }
 
     echo '<div class="rr-dance-role-overview" aria-label="Sektionsroller för ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '">';
     $overviewRoles = getCommitteeJsonValue($GLOBALS['committeeUiConfig'], 'DanskommitteRollOrdning', []);
