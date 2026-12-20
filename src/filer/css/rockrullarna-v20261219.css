@@ -2795,9 +2795,14 @@ header {
 }
 
 .rr-trainer-role-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 0.35rem;
+  align-items: start;
+}
+
+.rr-trainer-role-list .rr-trainer-role-pill {
+  justify-self: start;
 }
 
 .rr-trainer-role-pill {
