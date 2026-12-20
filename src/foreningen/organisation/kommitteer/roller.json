@@ -35,11 +35,11 @@
   },
   "Sektioner": {
     "Bugg": {
-      "Danskommitté": ["Linnea Sohlberg Modin", "Stefan Ericsson", "Thomas Modin", "Pernilla Söderqvist", "Nellie Modin"],
-      "Danskommittéansvarig": ["Linnea Sohlberg Modin", "Stefan Ericsson"],
+      "Danskommitté": ["Linnea Sohlberg Modin", "Thomas Modin", "Pernilla Söderqvist", "Nellie Modin"],
+      "Danskommittéansvarig": ["Linnea Sohlberg Modin"],
       "Tränar- och utbildningsansvarig": ["Thomas Modin"],
-      "Kursadministratör": ["Thomas Modin"],
-      "Marknadsföringsansvarig (sociala media)": ["Nellie Modin", "Stefan Ericsson"],
+      "Kursadministratör": ["Thomas Modin", "Linda-Marie Wahlstedt"],
+      "Marknadsföringsansvarig (sociala media)": ["Nellie Modin"],
       "Tävlingsansvarig": ["Pernilla Söderqvist"],
       "Socialdansansvarig": ["Thomas Modin"],
       "Musikansvarig": [],
