@@ -20,6 +20,7 @@
     "Foreningsgemensammastodfunktioner": [
       "Ansvariga roller",
       "Ekonomikommitté",
+      "Eventkommitté",
       "Ungdomskommitté",
       "Festkommitté",
       "Teknikkommitté"
@@ -35,6 +36,24 @@
       "Musikansvarig",
       "Musikgruppen"
     ],
+    "GemensammadanskommitteRollOrdning": [
+      "Tränarkommitté",
+      "Kursadministrationskommitté",
+      "Marknadsföringskommitté",
+      "Tävlingskommitté",
+      "Socialdanskommitté",
+      "Musikkommitté"
+    ],
+    "Huvudansvariga": {
+      "Ekonomikommitté": ["Annica Kindborg"],
+      "Eventkommitté": ["Emil Schyman"],
+      "Tränarkommitté": ["Thomas Modin"],
+      "Marknadsföringskommitté": ["Nellie Modin"],
+      "Kursadministrationskommitté": [],
+      "Tävlingskommitté": [],
+      "Socialdanskommitté": [],
+      "Musikkommitté": []
+    },
     "Sektioner": {
       "Barndans": {
         "id": "barndans-kommitte",
@@ -156,6 +175,26 @@
         "name": "Ekonomikommittégrupp",
         "class": "committee-other",
         "description": ""
+      },
+      "Teknikkommitteansvarig": {
+        "name": "Teknikkommittéansvarig",
+        "class": "teknik-kommitteansvarig",
+        "description": ""
+      },
+      "Teknikkommittegrupp": {
+        "name": "Teknikkommittégrupp",
+        "class": "teknik-kommittegrupp",
+        "description": ""
+      },
+      "Eventkommitteansvarig": {
+        "name": "Eventkommittéansvarig",
+        "class": "committee-other",
+        "description": ""
+      },
+      "Eventkommittegrupp": {
+        "name": "Eventkommittégrupp",
+        "class": "committee-other",
+        "description": ""
       }
     }
   },
@@ -177,23 +216,8 @@
     "Marknadsforingsansvarig": ["Nellie Modin", "Ylva Carlsson"],
     "Lokalansvarig": ["Jonas Arvidson"],
     "Dataskyddsombud": ["Jonas Arvidson"],
-    "Cafeochreceptionsansvarig": ["Anna Gahm"]
-  },
-  "Ovrigakommitteer": {
-    "Ekonomikommitte": ["Annica Kindborg", "Jonas Arvidson"],
-    "Eventkommitte": ["Emil Schyman"],
-    "Tavlingskommitte": ["Thomas Modin", "Jens Wiklund", "Håkan Viklund", "Elin Reuterwall"],
-    "Marknadsforingskommitte": ["Nellie Modin", "Ylva Carlsson"],
-    "Kursadministrationskommitte": ["Thomas Modin", "Linda-Marie Wahlstedt", "David Säflund", "Jens Wiklund", "Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
-    "Tranarkommitte": [],
-    "Socialdanskommitte": [],
-    "Musikkommitte": [],
-    "Huvudansvariga": {
-      "Ekonomikommitte": ["Annica Kindborg"],
-      "Eventkommitte": ["Emil Schyman"],
-      "Tranarkommitte": ["Thomas Modin"],
-      "Marknadsforingskommitte": ["Nellie Modin"]
-    }
+    "Cafeochreceptionsansvarig": ["Anna Gahm"],
+    "Eventkommitte": ["Emil Schyman"]
   },
   "Sektioner": {
     "Bugg": {

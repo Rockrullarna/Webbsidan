@@ -74,6 +74,16 @@
     return $default;
   }
 
+  function normalizeCommitteeHeadPeople($value): array {
+    if (is_array($value)) {
+      return array_values(array_filter(array_map('strval', $value), static fn($name) => trim($name) !== ''));
+    }
+    if (is_string($value) && trim($value) !== '') {
+      return [trim($value)];
+    }
+    return [];
+  }
+
   $committeeUiConfig = [];
 
   function setCommitteeUiConfig(array $config): void {
@@ -471,13 +481,16 @@
     echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
 
     showSupportFunctionBlock('Ansvariga roller', getCommitteeJsonValue($groups, 'Foreningsgemensammaroller', []), $peopleCatalog);
-
-    $otherCommittees = getCommitteeJsonValue($groups, 'Ovrigakommitteer', []);
-    $economyRoles = getCommitteeJsonValue(is_array($otherCommittees) ? $otherCommittees : [], 'Ekonomikommitte', []);
-    $economyHead = getCommitteeJsonValue($commonCommitteeHeadPeople, 'Ekonomikommitte', '');
+    $economyHead = getCommitteeJsonValue($commonCommitteeHeadPeople, 'Ekonomikommitte', []);
+    $economyHeadNames = is_array($economyHead) ? $economyHead : ($economyHead !== '' ? [$economyHead] : []);
     showSupportFunctionBlock('Ekonomikommitté', [
-      'Ekonomikommittéansvarig' => $economyHead !== '' ? [$economyHead] : [],
-      'Ekonomikommittégrupp' => is_array($economyRoles) ? $economyRoles : [],
+      'Ekonomikommittéansvarig' => $economyHeadNames,
+      'Ekonomikommittégrupp' => ['Annica Kindborg', 'Jonas Arvidson'],
+    ], $peopleCatalog);
+
+    showSupportFunctionBlock('Eventkommitté', [
+      'Eventkommittéansvarig' => getCommitteeJsonValue($commonCommitteeHeadPeople, 'Eventkommitte', []),
+      'Eventkommittégrupp' => getCommitteeJsonValue(getCommitteeJsonValue($groups, 'Foreningsgemensammaroller', []), 'Eventkommitte', []),
     ], $peopleCatalog);
 
     showSupportFunctionBlock('Ungdomskommitté', getCommitteeJsonValue($groups, 'Ungdomskommitte', []), $peopleCatalog);
@@ -627,9 +640,10 @@
       echo '<div class="rr-trainer-section-header">';
       echo '<h3 id="' . $sectionId . '" class="rr-association-roster-title">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</h3>';
       echo '<div class="rr-committee-head-status">';
-      if (isset($headPeople[$role]) && trim((string) $headPeople[$role]) !== '') {
+      $headPeopleForRole = normalizeCommitteeHeadPeople(getCommitteeJsonValue($headPeople, $role, []));
+      if (!empty($headPeopleForRole)) {
         echo '<span class="rr-trainer-role-pill rr-committee-responsible-pill">Huvudansvarig: '
-          . htmlspecialchars((string) $headPeople[$role], ENT_QUOTES, 'UTF-8') . '</span>';
+          . htmlspecialchars(implode(', ', $headPeopleForRole), ENT_QUOTES, 'UTF-8') . '</span>';
       } else {
         echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--vacant">Huvudansvarig: Vakant – saknas</span>';
       }
@@ -677,7 +691,8 @@
           echo '</div><div class="rr-trainer-card-content">';
           echo '<h4 class="rr-trainer-name">' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</h4>';
           echo '<div class="rr-trainer-role-list">';
-          if (($headPeople[$role] ?? '') === $name) {
+          $headPeopleForRole = normalizeCommitteeHeadPeople(getCommitteeJsonValue($headPeople, $role, []));
+          if (in_array($name, $headPeopleForRole, true)) {
             echo '<span class="rr-trainer-role-pill rr-committee-responsible-pill">Huvudansvarig</span>';
           }
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
@@ -796,8 +811,11 @@
     }
   }
 
-  $otherCommittees = getCommitteeJsonValue($groups, 'Ovrigakommitteer', []);
-  $commonCommitteeHeadPeople = getCommitteeJsonValue(is_array($otherCommittees) ? $otherCommittees : [], 'Huvudansvariga', []);
+  $commonCommitteeHeadPeople = getCommitteeJsonValue(
+    getCommitteeJsonValue($groups, 'UI', []),
+    'Huvudansvariga',
+    []
+  );
   if (!is_array($commonCommitteeHeadPeople)) {
     $commonCommitteeHeadPeople = [];
   }
@@ -845,32 +863,17 @@
         </div>
       </section>
 
-      <?php foreach ([
-        'Gemensamma danskommittéer' => 'Övriga kommittéer',
-      ] as $displayName => $sourceName) { ?>
-        <?php $sourceGroup = getCommitteeJsonValue($groups, $sourceName, null); ?>
-        <?php if (!is_array($sourceGroup)) continue; ?>
-        <?php if ($displayName === 'Gemensamma danskommittéer') { ?>
-          <?php
-            $commonCommitteeRoles = $sourceGroup;
-            foreach (array_keys($commonCommitteeRoles) as $commonRoleKey) {
-              $normalizedCommonRoleKey = normalizeCommitteeKey((string) $commonRoleKey);
-              if (in_array($normalizedCommonRoleKey, ['Ekonomikommitte', 'Huvudansvariga'], true)) {
-                unset($commonCommitteeRoles[$commonRoleKey]);
-              }
-            }
-            $mainGroupDescription = getCommitteeMainGroupDescription('Gemensamma danskommittéer');
-            echo '<section class="rr-association-card rr-association-card--section">';
-            echo '<p class="rr-style-label" aria-hidden="true">Gemensamma uppdrag</p>';
-            echo '<h2>Gemensamma danskommittéer</h2>';
-            if ($mainGroupDescription !== '') {
-              echo '<p class="rr-association-lead">' . htmlspecialchars($mainGroupDescription, ENT_QUOTES, 'UTF-8') . '</p>';
-            }
-            echo '</section>';
-            showCommitteeCards($displayName, $commonCommitteeRoles, $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
-          ?>
-        <?php } ?>
-      <?php } ?>
+      <?php
+        $commonCommitteeRoles = [];
+        foreach (getCommitteeJsonValue(getCommitteeJsonValue($groups, 'UI', []), 'GemensammadanskommitteRollOrdning', []) as $committeeName) {
+          $commonCommitteeRoles[(string) $committeeName] = [];
+        }
+        $mainGroupDescription = getCommitteeMainGroupDescription('Gemensamma danskommittéer');
+        if ($mainGroupDescription !== '') {
+          echo '<p class="rr-association-lead">' . htmlspecialchars($mainGroupDescription, ENT_QUOTES, 'UTF-8') . '</p>';
+        }
+        showCommitteeCards('Gemensamma danskommittéer', $commonCommitteeRoles, $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
+      ?>
       <?php showSupportFunctionsGroup($groups, $peopleCatalog, $commonCommitteeHeadPeople); ?>
     </div>
     <script src="/filer/js/personbilder.js"></script>
