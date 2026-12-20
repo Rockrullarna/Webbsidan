@@ -514,7 +514,12 @@
 
     showSupportFunctionBlock('Ungdomskommitté', getCommitteeJsonValue($groups, 'Ungdomskommitte', []), $peopleCatalog);
     showSupportFunctionBlock('Festkommitté', getCommitteeJsonValue($groups, 'Festkommitte', []), $peopleCatalog);
-    showSupportFunctionBlock('Teknikkommitté', getCommitteeJsonValue($groups, 'Teknikommitte', []), $peopleCatalog);
+    $teknikHead = getCommitteeJsonValue($commonCommitteeHeadPeople, 'Teknikommitte', []);
+    $teknikRoles = getCommitteeJsonValue($groups, 'Teknikkommitte', []);
+    showSupportFunctionBlock('Teknikkommitté', [
+      'Teknikkommittéansvarig' => normalizeCommitteeHeadPeople($teknikHead),
+      'Teknikkommittégrupp' => getCommitteeJsonValue(is_array($teknikRoles) ? $teknikRoles : [], 'Teknikkommittegrupp', []),
+    ], $peopleCatalog);
 
     echo '</div>';
     echo '</section>';
