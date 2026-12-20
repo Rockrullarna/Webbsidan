@@ -274,7 +274,7 @@
       $vacantText = 'Vakant – saknas, rekrytering pågår';
 
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">'
         . htmlspecialchars($names ? implode(', ', $names) : $vacantText, ENT_QUOTES, 'UTF-8') . '</span>';
       $roleDescription = getCommitteeRoleMetadata($role)['description'];
@@ -312,7 +312,7 @@
         foreach ($member['roles'] as $role) {
           $roleClass = getCommitteeRoleStyleClass((string) $role);
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+            . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
         }
         echo '</div></div></article>';
       }
@@ -374,7 +374,7 @@
       ));
       $roleClass = getCommitteeRoleStyleClass($role);
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . (empty($names) ? ' rr-trainer-role-pill--vacant' : '') . '">'
         . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8') . '</span>';
       echo '</div>';
@@ -406,7 +406,7 @@
         foreach ($member['roles'] as $role) {
           $roleClass = getCommitteeRoleStyleClass((string) $role);
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+            . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
         }
         echo '</div></div></article>';
       }
@@ -455,7 +455,7 @@
       ));
       $roleClass = getCommitteeRoleStyleClass($role);
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . (empty($names) ? ' rr-trainer-role-pill--vacant' : '') . '">'
         . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8') . '</span>';
       echo '</div>';
@@ -487,7 +487,7 @@
         foreach ($member['roles'] as $role) {
           $roleClass = getCommitteeRoleStyleClass((string) $role);
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+            . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
         }
         echo '</div></div></article>';
       }
@@ -557,7 +557,7 @@
       $roleClass = getCommitteeRoleStyleClass($role);
       $vacantClass = empty($names) ? ' rr-trainer-role-pill--vacant' : '';
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">';
       echo htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8');
       echo '</span></div>';
@@ -600,7 +600,7 @@
       foreach ($member['roles'] as $role) {
         $roleClass = getCommitteeRoleStyleClass((string) $role);
         echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-          . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+          . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       }
       echo '</div></div></article>';
     }

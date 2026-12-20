@@ -178,6 +178,11 @@
         "class": "committee-other",
         "description": ""
       },
+      "Eventkommitte": {
+        "name": "Eventkommitté",
+        "class": "committee-other",
+        "description": ""
+      },
       "Utbildningsansvarig": {
         "name": "Utbildningsansvarig",
         "class": "tranar-utbildningsansvarig",
