@@ -490,7 +490,7 @@
   }
 
   function showSupportFunctionsGroup(array $groups, array $peopleCatalog, array $commonCommitteeHeadPeople): void {
-    echo '<section class="rr-association-card rr-association-card--section" aria-labelledby="support-functions-heading">';
+    echo '<section id="foreningsgemensammastodfunktioner" class="rr-association-card rr-association-card--section" aria-labelledby="support-functions-heading">';
     echo '<p class="rr-style-label" aria-hidden="true">Föreningen</p>';
     echo '<h2 id="support-functions-heading">Föreningsgemensamma stödfunktioner</h2>';
     $mainGroupDescription = getCommitteeMainGroupDescription('Föreningsgemensamma stödfunktioner');
@@ -598,7 +598,8 @@
   }
 
   function showCommitteeCards(string $groupName, array $roles, array $peopleCatalog, array $sectionAffiliations, array $headPeople, array $danceSections): void {
-    echo '<section class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="committee-' . md5($groupName) . '">';
+    $sectionId = $groupName === 'Gemensamma danskommittéer' ? 'gemensammadanskommitteer' : 'committee-' . md5($groupName);
+    echo '<section id="' . $sectionId . '" class="rr-association-card rr-association-card--section rr-committee-card-section" aria-labelledby="committee-' . md5($groupName) . '">';
     echo '<p class="rr-style-label" aria-hidden="true">Gemensamma uppdrag</p>';
     echo '<h2 id="committee-' . md5($groupName) . '">' . htmlspecialchars($groupName, ENT_QUOTES, 'UTF-8') . '</h2>';
     $mainGroupDescription = getCommitteeMainGroupDescription($groupName);
@@ -859,6 +860,11 @@
           <p class="rr-style-label" aria-hidden="true">Roller och uppdrag</p>
           <h1 id="kommitteer-heading">Kommittéer</h1>
           <p class="rr-association-lead">Här hittar du föreningens kommittéer och deras ansvariga personer, grupperade enligt <a href="/foreningen/styrande-dokument/dkrr-004-organisation-och-rollbeskrivning#kap4">organisationens rollbeskrivning</a>.</p>
+          <nav class="rr-committee-toc" aria-label="Innehållsförteckning">
+            <a href="#danskommittegrupper">Danskommittégrupper</a>
+            <a href="#gemensammadanskommitteer">Gemensamma danskommittéer</a>
+            <a href="#foreningsgemensammastodfunktioner">Föreningsgemensamma stödfunktioner</a>
+          </nav>
         </div>
 
         <aside class="rr-association-card rr-association-card--aside" aria-labelledby="kommitteer-lankar-heading">
@@ -877,7 +883,7 @@
         </aside>
       </section>
 
-      <section class="rr-association-card rr-association-card--section" aria-labelledby="danskommittegrupper-heading">
+      <section id="danskommittegrupper" class="rr-association-card rr-association-card--section" aria-labelledby="danskommittegrupper-heading">
         <p class="rr-style-label" aria-hidden="true">Dansstilar</p>
         <h2 id="danskommittegrupper-heading">Danskommittégrupper</h2>
         <?php $mainGroupDescription = getCommitteeMainGroupDescription('Danskommittégrupper'); ?>
