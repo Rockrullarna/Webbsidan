@@ -937,6 +937,22 @@
       ?>
       <?php showSupportFunctionsGroup($groups, $peopleCatalog, $commonCommitteeHeadPeople); ?>
     </div>
+    <script>
+      (() => {
+        const tocLinks = document.querySelectorAll('.rr-committee-toc a[href^="#"]');
+        tocLinks.forEach((link) => {
+          link.addEventListener('click', (event) => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            event.preventDefault();
+            const headerOffset = 120;
+            const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            history.replaceState(null, '', link.getAttribute('href'));
+          });
+        });
+      })();
+    </script>
     <script src="/filer/js/personbilder.js"></script>
 <?php
   include_once '../../../includes/footer.php';

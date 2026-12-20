@@ -2678,14 +2678,14 @@ header {
 #danskommittegrupper,
 #gemensammadanskommitteer,
 #foreningsgemensammastodfunktioner {
-  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 2.5rem);
+  scroll-margin-top: 7.5rem;
 }
 
 .rr-committee-toc-card,
 .rr-committee-role-section,
 .rr-support-function-block,
 .rr-association-roster-block[id] {
-  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 1.75rem);
+  scroll-margin-top: 7.5rem;
 }
 
 .rr-trainer-jump-nav {
