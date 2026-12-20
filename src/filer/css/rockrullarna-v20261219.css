@@ -2627,6 +2627,55 @@ header {
   margin-top: 1.25rem;
 }
 
+.rr-back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3rem;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid rgba(0,171,214,0.65);
+  border-radius: 999px;
+  background: rgba(11,17,24,0.94);
+  color: #79d4eb;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.2s ease;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.rr-back-to-top > span:first-child {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #00abd6;
+  color: #091117;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.rr-back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.rr-back-to-top:hover,
+.rr-back-to-top:focus-visible {
+  background: #101a21;
+  border-color: #79d4eb;
+  color: #a7e7f7;
+}
+
 .rr-committee-toc {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -401,6 +401,7 @@
       </section>
     </div>
     <script src="/filer/js/personbilder.js"></script>
+    <script src="/filer/js/till-topp.js"></script>
 <?php
   include_once '../../../includes/footer.php'
 ?>
