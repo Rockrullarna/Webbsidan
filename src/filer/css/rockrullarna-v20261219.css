@@ -2832,39 +2832,39 @@ header {
 }
 
 .rr-trainer-role-pill--danskommitteansvarig {
-  border-color: rgba(255,149,40,0.55);
-  color: #ffd7a6;
-  background: rgba(255,149,40,0.20);
+  border-color: rgba(255,164,72,0.65);
+  color: #ffc789;
+  background: rgba(255,164,72,0.16);
 }
 
 .rr-trainer-role-pill--socialdansansvarig {
-  border-color: rgba(195,130,255,0.45);
-  color: #e2c2ff;
-  background: rgba(195,130,255,0.14);
+  border-color: rgba(153,163,255,0.65);
+  color: #c7ceff;
+  background: rgba(153,163,255,0.16);
 }
 
 .rr-trainer-role-pill--tranar-utbildningsansvarig {
-  border-color: rgba(55,197,255,0.55);
+  border-color: rgba(255,218,87,0.65);
+  color: #ffe89b;
+  background: rgba(255,218,87,0.16);
+}
+
+.rr-trainer-role-pill--kursadministrator {
+  border-color: rgba(82,225,180,0.65);
+  color: #96edcf;
+  background: rgba(82,225,180,0.16);
+}
+
+.rr-trainer-role-pill--marknadsforingsansvarig {
+  border-color: rgba(55,197,255,0.65);
   color: #84dcff;
   background: rgba(55,197,255,0.16);
 }
 
-.rr-trainer-role-pill--kursadministrator {
-  border-color: rgba(82,225,180,0.55);
-  color: #96edcf;
-  background: rgba(82,225,180,0.15);
-}
-
-.rr-trainer-role-pill--marknadsforingsansvarig {
-  border-color: rgba(255,140,77,0.58);
-  color: #ffc0a0;
-  background: rgba(255,140,77,0.16);
-}
-
 .rr-trainer-role-pill--tavlingsansvarig {
-  border-color: rgba(212,157,255,0.58);
-  color: #dfc2ff;
-  background: rgba(212,157,255,0.16);
+  border-color: rgba(91,112,255,0.65);
+  color: #bbc1ff;
+  background: rgba(91,112,255,0.16);
 }
 
 .rr-trainer-role-pill--tavlingsverksamhet {
@@ -2874,27 +2874,27 @@ header {
 }
 
 .rr-trainer-role-pill--socialdans {
-  border-color: rgba(255,111,169,0.58);
-  color: #ffadd0;
-  background: rgba(255,111,169,0.15);
+  border-color: rgba(212,157,255,0.58);
+  color: #dfc2ff;
+  background: rgba(212,157,255,0.16);
 }
 
 .rr-trainer-role-pill--musikansvarig {
-  border-color: rgba(255,210,94,0.60);
-  color: #ffe39a;
-  background: rgba(255,210,94,0.16);
-}
-
-.rr-trainer-role-pill--musikgrupp {
-  border-color: rgba(255,230,150,0.58);
-  color: #fff0b8;
-  background: rgba(255,230,150,0.12);
-}
-
-.rr-trainer-role-pill--socialdansgrupp {
   border-color: rgba(255,111,169,0.58);
   color: #ffadd0;
   background: rgba(255,111,169,0.15);
+}
+
+.rr-trainer-role-pill--musikgrupp {
+  border-color: rgba(225,96,214,0.58);
+  color: #f3b0e9;
+  background: rgba(225,96,214,0.15);
+}
+
+.rr-trainer-role-pill--socialdansgrupp {
+  border-color: rgba(212,157,255,0.58);
+  color: #dfc2ff;
+  background: rgba(212,157,255,0.16);
 }
 
 .rr-trainer-role-pill--committee-other {
@@ -5003,33 +5003,33 @@ header {
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--danskommitteansvarig {
-  border-color: #d87a2e;
+  border-color: #d98936;
   color: #7f3500;
-  background: #ffe8d4;
+  background: #ffe9cd;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--tranar-utbildningsansvarig {
+  border-color: #d6ad32;
+  color: #725800;
+  background: #fff3b8;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--kursadministrator {
+  border-color: #42ad76;
+  color: #175b49;
+  background: #daf7e8;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--marknadsforingsansvarig {
   border-color: #31a8d3;
   color: #07557d;
   background: #daf4ff;
 }
 
-[data-bs-theme=light] .rr-trainer-role-pill--kursadministrator {
-  border-color: #42ad8d;
-  color: #175b49;
-  background: #daf7ed;
-}
-
-[data-bs-theme=light] .rr-trainer-role-pill--marknadsforingsansvarig {
-  border-color: #d96d34;
-  color: #7b3615;
-  background: #ffe7d7;
-}
-
 [data-bs-theme=light] .rr-trainer-role-pill--tavlingsansvarig {
-  border-color: #9a64cf;
-  color: #59327d;
-  background: #f2e5ff;
+  border-color: #6971c7;
+  color: #3e4582;
+  background: #e8eaff;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--tavlingsverksamhet {
@@ -5039,33 +5039,33 @@ header {
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--socialdansansvarig {
+  border-color: #6971c7;
+  color: #3e4582;
+  background: #e8eaff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--socialdans {
+  border-color: #9a64cf;
+  color: #59327d;
+  background: #f2e5ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--musikansvarig {
   border-color: #c95b8a;
   color: #7a294c;
   background: #ffe4ef;
 }
 
-[data-bs-theme=light] .rr-trainer-role-pill--socialdans {
-  border-color: #b94b76;
-  color: #74213f;
-  background: #fff0f5;
-}
-
-[data-bs-theme=light] .rr-trainer-role-pill--musikansvarig {
-  border-color: #c89a24;
-  color: #6f5510;
-  background: #fff2c7;
-}
-
 [data-bs-theme=light] .rr-trainer-role-pill--musikgrupp {
-  border-color: #d4b84f;
-  color: #73611a;
-  background: #fff8d9;
+  border-color: #b84da8;
+  color: #702061;
+  background: #fbe2f5;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--socialdansgrupp {
-  border-color: #b94b76;
-  color: #74213f;
-  background: #fff0f5;
+  border-color: #9a64cf;
+  color: #59327d;
+  background: #f2e5ff;
 }
 
 [data-bs-theme=light] .rr-trainer-role-pill--committee-other {
