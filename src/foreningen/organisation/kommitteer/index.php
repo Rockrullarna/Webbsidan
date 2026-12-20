@@ -228,11 +228,6 @@
             }
           }
         }
-      } elseif ($role === 'Musikgruppen') {
-        $names = array_values(array_filter(
-          getCommitteeJsonValue($roles, 'Musikgruppen', []),
-          static fn($name) => is_string($name) && trim($name) !== ''
-        ));
       } else {
         $names = array_values(array_filter(
           getCommitteeJsonValue($roles, $role, []),

@@ -33,8 +33,7 @@
       "Tävlingsansvarig",
       "Socialdansansvarig",
       "Socialdansgruppen",
-      "Musikansvarig",
-      "Musikgruppen"
+      "Musikansvarig"
     ],
     "GemensammadanskommitteRollOrdning": [
       "Tränarkommitté",
@@ -131,11 +130,6 @@
         "class": "musikansvarig",
         "description": ""
       },
-      "Musikgruppen": {
-        "name": "Musikgruppen",
-        "class": "musikgrupp",
-        "description": ""
-      },
       "Ungdomskommitteansvarig": {
         "name": "Ungdomskommittéansvarig",
         "class": "ungdom-kommitteansvarig",
@@ -144,16 +138,6 @@
       "Ungdomskommittegrupp": {
         "name": "Ungdomskommittégrupp",
         "class": "ungdom-kommittegrupp",
-        "description": ""
-      },
-      "Teknikkommitteansvarig": {
-        "name": "Teknikkommittéansvarig",
-        "class": "teknik-kommitteansvarig",
-        "description": ""
-      },
-      "Teknikkommittegrupp": {
-        "name": "Teknikkommittégrupp",
-        "class": "teknik-kommittegrupp",
         "description": ""
       },
       "Festkommitteansvarig": {
@@ -221,37 +205,34 @@
   },
   "Sektioner": {
     "Bugg": {
-      "Danskommitte": ["Linnea Sohlberg Modin", "Thomas Modin", "Nellie Modin"],
       "Danskommitteansvarig": ["Linnea Sohlberg Modin"],
+      "Danskommitte": ["Linnea Sohlberg Modin", "Thomas Modin", "Nellie Modin"],
       "Tranarochutbildningsansvarig": ["Thomas Modin"],
       "Kursadministrator": ["Thomas Modin", "Linda-Marie Wahlstedt"],
       "Marknadsforingsansvarigsocialamedia": ["Nellie Modin"],
       "Tavlingsansvarig": ["Thomas Modin"],
       "Socialdansansvarig": ["Thomas Modin"],
-      "Musikansvarig": [],
-      "Musikgruppen": []
+      "Musikansvarig": []
     },
     "Fox": {
-      "Danskommitte": ["Jens Wiklund", "Camilla Wellsén", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Åsa Nyström"],
       "Danskommitteansvarig": ["Jens Wiklund"],
+      "Danskommitte": ["Jens Wiklund", "Camilla Wellsén", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Åsa Nyström"],
       "Tranarochutbildningsansvarig": ["Jens Wiklund"],
       "Kursadministrator": ["David Säflund", "Jens Wiklund"],
       "Marknadsforingsansvarigsocialamedia": ["Jens Wiklund"],
       "Tavlingsansvarig": ["Jens Wiklund"],
       "Socialdansansvarig": ["Ulrika Aronsson"],
-      "Musikansvarig": ["Jens Wiklund"],
-      "Musikgruppen": []
+      "Musikansvarig": ["Jens Wiklund"]
     },
     "WestCoastSwing": {
-      "Danskommitte": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson", "Daniel Stephansen", "Åsa Håkansson"],
       "Danskommitteansvarig": ["Kalle Burbeck"],
+      "Danskommitte": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin"],
       "Tranarochutbildningsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
       "Kursadministrator": ["Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
       "Marknadsforingsansvarigsocialamedia": [],
       "Tavlingsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
       "Socialdansansvarig": ["Regina Holmberg"],
       "Musikansvarig": ["Alf Hulldin"],
-      "Musikgruppen": ["Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson"],
       "Socialdans": ["Daniel Stephansen", "Alf Hulldin", "Åsa Håkansson"]
     }
   }
