@@ -66,7 +66,9 @@
 
   function committeeSlug(string $name): string {
     $slug = normalizeCommitteeKey($name);
-    return strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $slug) ?? $slug);
+    $slug = strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $slug) ?? $slug);
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', $slug) ?? $slug, '-');
+    return $slug;
   }
 
   function getCommitteeJsonValue(array $source, string $key, $default = null) {
