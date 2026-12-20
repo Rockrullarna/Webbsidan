@@ -386,6 +386,15 @@
       "groupRole": "Socialdansansvarig"
     },
     {
+      "id": "kommitteer-bugg-socialdans",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Socialdans",
+      "roleKey": "Socialdans",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Socialdans"
+    },
+    {
       "id": "kommitteer-bugg-musikansvarig",
       "category": "kommitteer",
       "section": "Bugg",
@@ -840,7 +849,8 @@
         "kommitteer-bugg-tranarochutbildningsansvarig",
         "kommitteer-bugg-kursadministrator",
         "kommitteer-bugg-tavlingsansvarig",
-        "kommitteer-bugg-socialdansansvarig"
+        "kommitteer-bugg-socialdansansvarig",
+        "kommitteer-bugg-socialdans"
       ]
     },
     {
