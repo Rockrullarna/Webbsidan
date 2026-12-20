@@ -832,6 +832,16 @@
       ];
     }
   }
+  $committeeMembers = getOrganisationPeopleWithAssignments('kommitteer');
+  foreach ($committeeMembers as $person) {
+    $name = trim((string) ($person['name'] ?? ''));
+    if ($name !== '') {
+      $peopleCatalog[$name] = [
+        'image' => trim((string) ($person['image'] ?? '')),
+        'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+      ];
+    }
+  }
 
   foreach ($sections as $section => $assignments) {
     $sections[$section] = array_replace($danceRoles, $assignments);

@@ -112,10 +112,6 @@ function productionPersonImageUrl(string $image): string {
     $image = substr($image, $markerIndex);
   }
 
-  if (str_starts_with($image, 'https://rockrullarna.se')) {
-    return $image;
-  }
-
   return 'https://rockrullarna.se' . ($image !== '' && $image[0] === '/' ? $image : '/' . $image);
 }
 
