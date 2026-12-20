@@ -268,7 +268,7 @@
             <?php foreach ($trainer_sections as $sectionName) { ?>
               <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
               <?php if (!empty($sectionMeta['id'])) { ?>
-                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['jumpClass'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars($sectionMeta['id']); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
+                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars($sectionMeta['id']); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
               <?php } ?>
             <?php } ?>
           </nav>
@@ -329,7 +329,7 @@
           <?php foreach ($trainer_sections as $sectionName) { ?>
             <?php $sectionCards = $section_members[$sectionName] ?? []; ?>
             <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
-            <div id="<?php echo htmlspecialchars($sectionMeta['id'] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section <?php echo htmlspecialchars($sectionMeta['trainerClass'] ?? ''); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
+            <div id="<?php echo htmlspecialchars($sectionMeta['id'] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section rr-trainer-section--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
               <div class="rr-trainer-section-header">
                 <h3 id="tranare-sektion-<?php echo md5($sectionName); ?>" class="rr-association-roster-title"><?php echo htmlspecialchars($sectionName); ?></h3>
                 <p class="rr-association-roster-meta"><?php echo count($sectionCards); ?> personer</p>
