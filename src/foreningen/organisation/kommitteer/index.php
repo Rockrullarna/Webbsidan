@@ -68,6 +68,7 @@
     return [
       'name' => (string) ($metadata['name'] ?? $role),
       'class' => (string) ($metadata['class'] ?? 'committee-other'),
+      'description' => trim((string) ($metadata['description'] ?? '')),
     ];
   }
 
@@ -87,6 +88,12 @@
       'name' => (string) ($metadata['name'] ?? $sectionName),
       'class' => (string) ($metadata['class'] ?? 'committee'),
     ];
+  }
+
+  function getCommitteeMainGroupDescription(string $groupName): string {
+    $groups = $GLOBALS['committeeUiConfig']['Huvudgrupper'] ?? [];
+    $metadata = is_array($groups[$groupName] ?? null) ? $groups[$groupName] : [];
+    return trim((string) ($metadata['description'] ?? ''));
   }
 
   function showDanceCommitteeGroup(string $sectionName, array $roles, array $peopleCatalog): void {
@@ -172,6 +179,9 @@
     echo '<h3 id="' . htmlspecialchars($sectionId . '-heading', ENT_QUOTES, 'UTF-8') . '" class="rr-association-roster-title">' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '</h3>';
     echo '<p class="rr-association-roster-meta">' . count($members) . ' personer</p>';
     echo '</div>';
+    if (trim((string) ($sectionMeta['description'] ?? '')) !== '') {
+      echo '<p class="rr-association-lead rr-dance-section-description">' . htmlspecialchars((string) $sectionMeta['description'], ENT_QUOTES, 'UTF-8') . '</p>';
+    }
 
     echo '<div class="rr-dance-role-overview" aria-label="Sektionsroller för ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '">';
     $overviewRoles = $GLOBALS['committeeUiConfig']['DanskommittéRollOrdning'] ?? [];
@@ -211,6 +221,10 @@
       echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">'
         . htmlspecialchars($names ? implode(', ', $names) : $vacantText, ENT_QUOTES, 'UTF-8') . '</span>';
+      $roleDescription = getCommitteeRoleMetadata($role)['description'];
+      if ($roleDescription !== '') {
+        echo '<p class="rr-dance-role-description">' . htmlspecialchars($roleDescription, ENT_QUOTES, 'UTF-8') . '</p>';
+      }
       echo '</div>';
     }
     echo '</div>';
@@ -431,6 +445,10 @@
     echo '<section class="rr-association-card rr-association-card--section" aria-labelledby="support-functions-heading">';
     echo '<p class="rr-style-label" aria-hidden="true">Föreningen</p>';
     echo '<h2 id="support-functions-heading">Föreningsgemensamma stödfunktioner</h2>';
+    $mainGroupDescription = getCommitteeMainGroupDescription('Föreningsgemensamma stödfunktioner');
+    if ($mainGroupDescription !== '') {
+      echo '<p class="rr-association-lead">' . htmlspecialchars($mainGroupDescription, ENT_QUOTES, 'UTF-8') . '</p>';
+    }
     echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
 
     showSupportFunctionBlock('Ansvariga roller', $groups['Föreningsgemensamma roller'] ?? [], $peopleCatalog);
@@ -795,6 +813,10 @@
       <section class="rr-association-card rr-association-card--section" aria-labelledby="danskommittegrupper-heading">
         <p class="rr-style-label" aria-hidden="true">Dansstilar</p>
         <h2 id="danskommittegrupper-heading">Danskommittégrupper</h2>
+        <?php $mainGroupDescription = getCommitteeMainGroupDescription('Danskommittégrupper'); ?>
+        <?php if ($mainGroupDescription !== '') { ?>
+          <p class="rr-association-lead"><?php echo htmlspecialchars($mainGroupDescription, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php } ?>
         <div class="rr-trainer-sections rr-dance-committee-sections">
           <?php foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) { ?>
             <?php showDanceCommitteeGroup($sectionName, $sections[$sectionName] ?? $danceRoles, $peopleCatalog); ?>
@@ -811,6 +833,14 @@
             $commonCommitteeRoles = $groups[$sourceName];
             unset($commonCommitteeRoles['Ekonomikommitté']);
             unset($commonCommitteeRoles['Huvudansvariga']);
+            $mainGroupDescription = getCommitteeMainGroupDescription('Gemensamma danskommittéer');
+            echo '<section class="rr-association-card rr-association-card--section">';
+            echo '<p class="rr-style-label" aria-hidden="true">Gemensamma uppdrag</p>';
+            echo '<h2>Gemensamma danskommittéer</h2>';
+            if ($mainGroupDescription !== '') {
+              echo '<p class="rr-association-lead">' . htmlspecialchars($mainGroupDescription, ENT_QUOTES, 'UTF-8') . '</p>';
+            }
+            echo '</section>';
             showCommitteeCards($displayName, $commonCommitteeRoles, $peopleCatalog, $sectionAffiliations, $commonCommitteeHeadPeople, $sections);
           ?>
         <?php } ?>

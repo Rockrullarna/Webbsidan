@@ -1,5 +1,10 @@
 {
   "UI": {
+    "Huvudgrupper": {
+      "Danskommittégrupper": { "description": "" },
+      "Gemensamma danskommittéer": { "description": "" },
+      "Föreningsgemensamma stödfunktioner": { "description": "" }
+    },
     "ExkluderadeRollOrd": ["tränare", "tränar", "assistent", "hjälpdansare"],
     "Föreningsgemensamma stödfunktioner": [
       "Ansvariga roller",
@@ -20,13 +25,13 @@
       "Musikgruppen"
     ],
     "Sektioner": {
-      "Barndans": { "id": "barndans-kommitte", "name": "Barndans", "class": "barndans" },
-      "Bugg": { "id": "bugg-kommitte", "name": "Bugg", "class": "bugg" },
-      "Fox": { "id": "fox-kommitte", "name": "Fox", "class": "fox" },
-      "West Coast Swing": { "id": "wcs-kommitte", "name": "West Coast Swing", "class": "wcs" }
+      "Barndans": { "id": "barndans-kommitte", "name": "Barndans", "class": "barndans", "description": "" },
+      "Bugg": { "id": "bugg-kommitte", "name": "Bugg", "class": "bugg", "description": "" },
+      "Fox": { "id": "fox-kommitte", "name": "Fox", "class": "fox", "description": "" },
+      "West Coast Swing": { "id": "wcs-kommitte", "name": "West Coast Swing", "class": "wcs", "description": "" }
     },
     "Roller": {
-      "Danskommittéansvarig": { "name": "Danskommittéansvarig", "class": "danskommitteansvarig" },
+      "Danskommittéansvarig": { "name": "Danskommittéansvarig", "class": "danskommitteansvarig", "description": "" },
       "Danskommitté": { "name": "Danskommitté", "class": "danskommitte" },
       "Tränar- och utbildningsansvarig": { "name": "Tränar- och utbildningsansvarig", "class": "tranar-utbildningsansvarig" },
       "Kursadministratör": { "name": "Kursadministratör", "class": "kursadministrator" },

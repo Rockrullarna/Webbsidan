@@ -3039,6 +3039,14 @@ header {
   line-height: 1.25;
 }
 
+.rr-dance-role-description,
+.rr-dance-section-description {
+  margin: 0.35rem 0 0;
+  color: var(--b-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
 .rr-trainer-role-pill--coach {
   border-color: rgba(195,130,255,0.45);
   color: #e2c2ff;
