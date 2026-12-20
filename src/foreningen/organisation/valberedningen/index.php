@@ -9,20 +9,11 @@
   $committee_members = [];
   include_once __DIR__ . '/../../../includes/person-data.php';
 
-  foreach (getOrganisationPeople()['valberedningen'] ?? [] as $member) {
-    if (!is_array($member)) {
-      continue;
-    }
-
-    $name = trim((string) ($member['name'] ?? ''));
-    if ($name === '') {
-      continue;
-    }
-
+  foreach (getOrganisationPeopleWithAssignments('valberedningen') as $person) {
     $committee_members[] = [
-      'name' => $name,
-      'image' => trim((string) ($member['image'] ?? '')),
-      'thumbnailOffsetY' => clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50),
+      'name' => (string) $person['name'],
+      'image' => trim((string) ($person['image'] ?? '')),
+      'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
     ];
   }
 
@@ -83,7 +74,7 @@
             <?php } ?>
           </div>
         <?php } else { ?>
-          <p class="rr-social-feed-status">Valberedningens medlemmar kunde inte läsas in just nu. Kontrollera <a href="/foreningen/organisation/personer/personer.json">den gemensamma personfilen</a> och försök igen.</p>
+          <p class="rr-social-feed-status">Valberedningens medlemmar kunde inte läsas in just nu. Kontrollera <a href="/foreningen/organisation/personer/data.php">den gemensamma persondatan</a> och försök igen.</p>
         <?php } ?>
         <div class="rr-association-note">
           <p>Har du förslag på personer som vill vara verksamma i styrelsen? Skicka ditt förslag till valberedningen.</p>

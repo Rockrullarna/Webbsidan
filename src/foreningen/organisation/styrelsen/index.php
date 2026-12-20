@@ -9,26 +9,21 @@
   $board_members = [];
   include_once __DIR__ . '/../../../includes/person-data.php';
 
-  foreach (getOrganisationPeople()['styrelsen'] ?? [] as $member) {
-    if (!is_array($member)) {
-      continue;
+  foreach (getOrganisationPeopleWithAssignments('styrelsen') as $person) {
+    foreach ($person['assignments'] as $assignment) {
+      $term = trim((string) ($assignment['term'] ?? ''));
+      if ($term === '') {
+        continue;
+      }
+
+      $board_members[] = [
+        'role' => (string) $assignment['role'],
+        'term' => $term,
+        'name' => (string) $person['name'],
+        'image' => trim((string) ($person['image'] ?? '')),
+        'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+      ];
     }
-
-    $name = trim((string) ($member['name'] ?? ''));
-    $role = trim((string) ($member['role'] ?? ''));
-    $term = trim((string) ($member['term'] ?? ''));
-
-    if ($name === '' || $role === '' || $term === '') {
-      continue;
-    }
-
-    $board_members[] = [
-      'role' => $role,
-      'term' => $term,
-      'name' => $name,
-      'image' => trim((string) ($member['image'] ?? '')),
-      'thumbnailOffsetY' => clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50),
-    ];
   }
   $board_regular_members = array_values(array_filter(
     $board_members,

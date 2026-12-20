@@ -9,452 +9,597 @@
       "West Coast Swing"
     ]
   },
-  "valberedningen": [
+  "availableAssignments": [
     {
+      "id": "valberedningen-valberedningen-medlem",
+      "category": "valberedningen",
+      "section": "Valberedningen",
+      "role": "Medlem"
+    },
+    {
+      "id": "styrelsen-styrelsen-ordforande",
+      "category": "styrelsen",
+      "section": "Styrelsen",
+      "role": "Ordförande"
+    },
+    {
+      "id": "styrelsen-styrelsen-vice-ordforande",
+      "category": "styrelsen",
+      "section": "Styrelsen",
+      "role": "Vice ordförande"
+    },
+    {
+      "id": "styrelsen-styrelsen-kassor",
+      "category": "styrelsen",
+      "section": "Styrelsen",
+      "role": "Kassör"
+    },
+    {
+      "id": "styrelsen-styrelsen-sekreterare",
+      "category": "styrelsen",
+      "section": "Styrelsen",
+      "role": "Sekreterare"
+    },
+    {
+      "id": "styrelsen-styrelsen-ledamot",
+      "category": "styrelsen",
+      "section": "Styrelsen",
+      "role": "Ledamot"
+    },
+    {
+      "id": "styrelsen-styrelsen-suppleant",
+      "category": "styrelsen",
+      "section": "Styrelsen",
+      "role": "Suppleant"
+    },
+    {
+      "id": "tranare-fox-tranare",
+      "category": "tranare",
+      "section": "Fox",
+      "role": "Tränare"
+    },
+    {
+      "id": "tranare-west-coast-swing-tranare",
+      "category": "tranare",
+      "section": "West Coast Swing",
+      "role": "Tränare"
+    },
+    {
+      "id": "tranare-bugg-tranare",
+      "category": "tranare",
+      "section": "Bugg",
+      "role": "Tränare"
+    },
+    {
+      "id": "tranare-west-coast-swing-assistent",
+      "category": "tranare",
+      "section": "West Coast Swing",
+      "role": "Assistent"
+    },
+    {
+      "id": "tranare-fox-huvudtranare",
+      "category": "tranare",
+      "section": "Fox",
+      "role": "Huvudtränare"
+    },
+    {
+      "id": "tranare-bugg-huvudtranare",
+      "category": "tranare",
+      "section": "Bugg",
+      "role": "Huvudtränare"
+    },
+    {
+      "id": "tranare-bugg-assistent",
+      "category": "tranare",
+      "section": "Bugg",
+      "role": "Assistent"
+    },
+    {
+      "id": "tranare-west-coast-swing-huvudtranare",
+      "category": "tranare",
+      "section": "West Coast Swing",
+      "role": "Huvudtränare"
+    },
+    {
+      "id": "tranare-fox-assistent",
+      "category": "tranare",
+      "section": "Fox",
+      "role": "Assistent"
+    },
+    {
+      "id": "tranare-fox-socialdans",
+      "category": "tranare",
+      "section": "Fox",
+      "role": "Socialdans"
+    },
+    {
+      "id": "revisorer-revisorer-revisor",
+      "category": "revisorer",
+      "section": "Revisorer",
+      "role": "Revisor"
+    },
+    {
+      "id": "revisorer-revisorer-revisorersattare",
+      "category": "revisorer",
+      "section": "Revisorer",
+      "role": "Revisorersättare"
+    },
+    {
+      "id": "kommitteer-ekonomikommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Ekonomikommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Ekonomikommitté"
+    },
+    {
+      "id": "kommitteer-eventkommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Eventkommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Eventkommitté"
+    },
+    {
+      "id": "kommitteer-tranarkommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Tränarkommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Tränarkommitté"
+    },
+    {
+      "id": "kommitteer-teknikommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Teknikommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Teknikommitté"
+    },
+    {
+      "id": "kommitteer-marknadsforingskommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Marknadsföringskommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Marknadsföringskommitté"
+    },
+    {
+      "id": "kommitteer-kursadministrationskommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Kursadministrationskommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Kursadministrationskommitté"
+    },
+    {
+      "id": "kommitteer-tavlingskommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Tävlingskommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Tävlingskommitté"
+    },
+    {
+      "id": "kommitteer-socialdanskommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Socialdanskommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Socialdanskommitté"
+    },
+    {
+      "id": "kommitteer-musikkommitte-huvudansvarig",
+      "category": "kommitteer",
+      "section": "Musikkommitté",
+      "role": "Huvudansvarig",
+      "roleKey": "Huvudansvarig",
+      "group": "UI.Huvudansvariga",
+      "groupRole": "Musikkommitté"
+    },
+    {
+      "id": "kommitteer-ungdomskommitte-ungdomskommitteansvarig",
+      "category": "kommitteer",
+      "section": "Ungdomskommitté",
+      "role": "Ungdomskommittéansvarig",
+      "roleKey": "Ungdomskommitteansvarig",
+      "group": "Ungdomskommitte",
+      "groupRole": "Ungdomskommitteansvarig"
+    },
+    {
+      "id": "kommitteer-ungdomskommitte-ungdomskommittegrupp",
+      "category": "kommitteer",
+      "section": "Ungdomskommitté",
+      "role": "Ungdomskommittégrupp",
+      "roleKey": "Ungdomskommittegrupp",
+      "group": "Ungdomskommitte",
+      "groupRole": "Ungdomskommittegrupp"
+    },
+    {
+      "id": "kommitteer-teknikkommitte-teknikkommitteansvarig",
+      "category": "kommitteer",
+      "section": "Teknikkommitté",
+      "role": "Teknikkommittéansvarig",
+      "roleKey": "Teknikkommitteansvarig",
+      "group": "Teknikkommitte",
+      "groupRole": "Teknikkommitteansvarig"
+    },
+    {
+      "id": "kommitteer-teknikkommitte-teknikkommittegrupp",
+      "category": "kommitteer",
+      "section": "Teknikkommitté",
+      "role": "Teknikkommittégrupp",
+      "roleKey": "Teknikkommittegrupp",
+      "group": "Teknikkommitte",
+      "groupRole": "Teknikkommittegrupp"
+    },
+    {
+      "id": "kommitteer-festkommitte-festkommitteansvarig",
+      "category": "kommitteer",
+      "section": "Festkommitté",
+      "role": "Festkommittéansvarig",
+      "roleKey": "Festkommitteansvarig",
+      "group": "Festkommitte",
+      "groupRole": "Festkommitteansvarig"
+    },
+    {
+      "id": "kommitteer-festkommitte-festkommittegrupp",
+      "category": "kommitteer",
+      "section": "Festkommitté",
+      "role": "Festkommittégrupp",
+      "roleKey": "Festkommittegrupp",
+      "group": "Festkommitte",
+      "groupRole": "Festkommittegrupp"
+    },
+    {
+      "id": "kommitteer-foreningsgemensamma-roller-utbildningsansvarig",
+      "category": "kommitteer",
+      "section": "Föreningsgemensamma roller",
+      "role": "Utbildningsansvarig",
+      "roleKey": "Utbildningsansvarig",
+      "group": "Foreningsgemensammaroller",
+      "groupRole": "Utbildningsansvarig"
+    },
+    {
+      "id": "kommitteer-foreningsgemensamma-roller-bidragsansvarig",
+      "category": "kommitteer",
+      "section": "Föreningsgemensamma roller",
+      "role": "Bidragsansvarig",
+      "roleKey": "Bidragsansvarig",
+      "group": "Foreningsgemensammaroller",
+      "groupRole": "Bidragsansvarig"
+    },
+    {
+      "id": "kommitteer-foreningsgemensamma-roller-marknadsforingsansvarig",
+      "category": "kommitteer",
+      "section": "Föreningsgemensamma roller",
+      "role": "Marknadsföringsansvarig",
+      "roleKey": "Marknadsforingsansvarig",
+      "group": "Foreningsgemensammaroller",
+      "groupRole": "Marknadsforingsansvarig"
+    },
+    {
+      "id": "kommitteer-foreningsgemensamma-roller-lokalansvarig",
+      "category": "kommitteer",
+      "section": "Föreningsgemensamma roller",
+      "role": "Lokalansvarig",
+      "roleKey": "Lokalansvarig",
+      "group": "Foreningsgemensammaroller",
+      "groupRole": "Lokalansvarig"
+    },
+    {
+      "id": "kommitteer-foreningsgemensamma-roller-dataskyddsombud",
+      "category": "kommitteer",
+      "section": "Föreningsgemensamma roller",
+      "role": "Dataskyddsombud",
+      "roleKey": "Dataskyddsombud",
+      "group": "Foreningsgemensammaroller",
+      "groupRole": "Dataskyddsombud"
+    },
+    {
+      "id": "kommitteer-foreningsgemensamma-roller-cafeochreceptionsansvarig",
+      "category": "kommitteer",
+      "section": "Föreningsgemensamma roller",
+      "role": "Café och receptionsansvarig",
+      "roleKey": "Cafeochreceptionsansvarig",
+      "group": "Foreningsgemensammaroller",
+      "groupRole": "Cafeochreceptionsansvarig"
+    },
+    {
+      "id": "kommitteer-foreningsgemensamma-roller-eventkommitte",
+      "category": "kommitteer",
+      "section": "Föreningsgemensamma roller",
+      "role": "Eventkommitté",
+      "roleKey": "Eventkommitte",
+      "group": "Foreningsgemensammaroller",
+      "groupRole": "Eventkommitte"
+    },
+    {
+      "id": "kommitteer-bugg-danskommitteansvarig",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Danskommittéansvarig",
+      "roleKey": "Danskommitteansvarig",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Danskommitteansvarig"
+    },
+    {
+      "id": "kommitteer-bugg-danskommitte",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Danskommitté",
+      "roleKey": "Danskommitte",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Danskommitte"
+    },
+    {
+      "id": "kommitteer-bugg-tranarochutbildningsansvarig",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Tränar- och utbildningsansvarig",
+      "roleKey": "Tranarochutbildningsansvarig",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Tranarochutbildningsansvarig"
+    },
+    {
+      "id": "kommitteer-bugg-kursadministrator",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Kursadministratör",
+      "roleKey": "Kursadministrator",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Kursadministrator"
+    },
+    {
+      "id": "kommitteer-bugg-marknadsforingsansvarigsocialamedia",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Marknadsföringsansvarig (sociala media)",
+      "roleKey": "Marknadsforingsansvarigsocialamedia",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Marknadsforingsansvarigsocialamedia"
+    },
+    {
+      "id": "kommitteer-bugg-tavlingsansvarig",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Tävlingsansvarig",
+      "roleKey": "Tavlingsansvarig",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Tavlingsansvarig"
+    },
+    {
+      "id": "kommitteer-bugg-socialdansansvarig",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Socialdansansvarig",
+      "roleKey": "Socialdansansvarig",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Socialdansansvarig"
+    },
+    {
+      "id": "kommitteer-bugg-musikansvarig",
+      "category": "kommitteer",
+      "section": "Bugg",
+      "role": "Musikansvarig",
+      "roleKey": "Musikansvarig",
+      "group": "Sektioner.Bugg",
+      "groupRole": "Musikansvarig"
+    },
+    {
+      "id": "kommitteer-fox-danskommitteansvarig",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Danskommittéansvarig",
+      "roleKey": "Danskommitteansvarig",
+      "group": "Sektioner.Fox",
+      "groupRole": "Danskommitteansvarig"
+    },
+    {
+      "id": "kommitteer-fox-danskommitte",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Danskommitté",
+      "roleKey": "Danskommitte",
+      "group": "Sektioner.Fox",
+      "groupRole": "Danskommitte"
+    },
+    {
+      "id": "kommitteer-fox-tranarochutbildningsansvarig",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Tränar- och utbildningsansvarig",
+      "roleKey": "Tranarochutbildningsansvarig",
+      "group": "Sektioner.Fox",
+      "groupRole": "Tranarochutbildningsansvarig"
+    },
+    {
+      "id": "kommitteer-fox-kursadministrator",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Kursadministratör",
+      "roleKey": "Kursadministrator",
+      "group": "Sektioner.Fox",
+      "groupRole": "Kursadministrator"
+    },
+    {
+      "id": "kommitteer-fox-marknadsforingsansvarigsocialamedia",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Marknadsföringsansvarig (sociala media)",
+      "roleKey": "Marknadsforingsansvarigsocialamedia",
+      "group": "Sektioner.Fox",
+      "groupRole": "Marknadsforingsansvarigsocialamedia"
+    },
+    {
+      "id": "kommitteer-fox-tavlingsansvarig",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Tävlingsansvarig",
+      "roleKey": "Tavlingsansvarig",
+      "group": "Sektioner.Fox",
+      "groupRole": "Tavlingsansvarig"
+    },
+    {
+      "id": "kommitteer-fox-socialdansansvarig",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Socialdansansvarig",
+      "roleKey": "Socialdansansvarig",
+      "group": "Sektioner.Fox",
+      "groupRole": "Socialdansansvarig"
+    },
+    {
+      "id": "kommitteer-fox-musikansvarig",
+      "category": "kommitteer",
+      "section": "Fox",
+      "role": "Musikansvarig",
+      "roleKey": "Musikansvarig",
+      "group": "Sektioner.Fox",
+      "groupRole": "Musikansvarig"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-danskommitteansvarig",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Danskommittéansvarig",
+      "roleKey": "Danskommitteansvarig",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Danskommitteansvarig"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-danskommitte",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Danskommitté",
+      "roleKey": "Danskommitte",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Danskommitte"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-tranarochutbildningsansvarig",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Tränar- och utbildningsansvarig",
+      "roleKey": "Tranarochutbildningsansvarig",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Tranarochutbildningsansvarig"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-kursadministrator",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Kursadministratör",
+      "roleKey": "Kursadministrator",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Kursadministrator"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-marknadsforingsansvarigsocialamedia",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Marknadsföringsansvarig (sociala media)",
+      "roleKey": "Marknadsforingsansvarigsocialamedia",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Marknadsforingsansvarigsocialamedia"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-tavlingsansvarig",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Tävlingsansvarig",
+      "roleKey": "Tavlingsansvarig",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Tavlingsansvarig"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-socialdansansvarig",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Socialdansansvarig",
+      "roleKey": "Socialdansansvarig",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Socialdansansvarig"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-musikansvarig",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Musikansvarig",
+      "roleKey": "Musikansvarig",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Musikansvarig"
+    },
+    {
+      "id": "kommitteer-west-coast-swing-socialdans",
+      "category": "kommitteer",
+      "section": "West Coast Swing",
+      "role": "Socialdans",
+      "roleKey": "Socialdans",
+      "group": "Sektioner.WestCoastSwing",
+      "groupRole": "Socialdans"
+    },
+    {
+      "id": "kommitteer-ekonomikommitte-ekonomikommittegrupp",
+      "category": "kommitteer",
+      "section": "Ekonomikommitté",
+      "role": "Ekonomikommittégrupp",
+      "roleKey": "Ekonomikommittegrupp",
+      "group": "Ekonomikommitte",
+      "groupRole": "Ekonomikommittegrupp"
+    }
+  ],
+  "people": [
+    {
+      "id": "martin-braf",
       "name": "Martin Braf",
-      "image": "",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "name": "Anna Gahm ???",
-      "image": "",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "name": "Johan Haglert ???",
-      "image": "",
-      "thumbnailOffsetY": 50
-    }
-  ],
-  "styrelsen": [
-    {
-      "role": "Ordförande",
-      "term": "2 år",
-      "name": "Petra Johansson",
-      "image": "/filer/bilder/webb/personer/petra-johansson.jpg",
-      "thumbnailOffsetY": 40
-    },
-    {
-      "role": "Vice ordförande",
-      "term": "2 år",
-      "name": "Daniel Hjalmarsson",
-      "image": "/filer/bilder/webb/personer/daniel-hjalmarsson.jpg",
-      "thumbnailOffsetY": 40
-    },
-    {
-      "role": "Kassör",
-      "term": "2 år",
-      "name": "Annica Kindborg",
-      "image": "/filer/bilder/webb/personer/annica-kindborg.jpg",
-      "thumbnailOffsetY": 60
-    },
-    {
-      "role": "Sekreterare",
-      "term": "2 år",
-      "name": "Linnea Sohlberg Modin",
-      "image": "/filer/bilder/webb/personer/linnea-sohlberg-modin.jpg",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "role": "Ledamot",
-      "term": "1 år",
-      "name": "Mathias Grundblad",
-      "image": "/filer/bilder/webb/personer/mathias-grundblad.jpg",
-      "thumbnailOffsetY": 20
-    },
-    {
-      "role": "Ledamot",
-      "term": "1 år",
-      "name": "Emil Schyman",
-      "image": "",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "role": "Ledamot",
-      "term": "1 år",
-      "name": "Elin Sörman",
-      "image": "/filer/bilder/webb/personer/elin-sorman.jpg",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "role": "Suppleant",
-      "term": "1 år",
-      "name": "Anette Asplund",
-      "image": "",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "role": "Suppleant",
-      "term": "1 år",
-      "name": "Emma Söderström Arnell",
-      "image": "/filer/bilder/webb/personer/emma-soderstrom-arnell.jpg",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "role": "Suppleant",
-      "term": "1 år",
-      "name": "Henrik Larsson",
-      "image": "",
-      "thumbnailOffsetY": 50
-    },
-    {
-      "role": "Suppleant",
-      "term": "1 år",
-      "name": "Johan Gullberg",
-      "image": "",
-      "thumbnailOffsetY": 50
-    }
-  ],
-  "revisorer": {
-    "Revisor": [],
-    "Revisorersättare": []
-  },
-  "kommitteer": {
-    "huvudansvariga": {
-      "Ekonomikommitté": [
-        "Annica Kindborg"
-      ],
-      "Eventkommitté": [
-        "Emil Schyman"
-      ],
-      "Tränarkommitté": [
-        "Thomas Modin"
-      ],
-      "Teknikommitté": [
-        "Jonas Arvidson"
-      ],
-      "Marknadsföringskommitté": [
-        "Nellie Modin"
-      ],
-      "Kursadministrationskommitté": [],
-      "Tävlingskommitté": [],
-      "Socialdanskommitté": [],
-      "Musikkommitté": []
-    },
-    "Ungdomskommitte": {
-      "Ungdomskommitteansvarig": [
-        "Nellie Modin"
-      ],
-      "Ungdomskommittegrupp": [
-        "Nellie Modin",
-        "Emma Elfström"
-      ]
-    },
-    "Teknikkommitte": {
-      "Teknikkommitteansvarig": [
-        "Jonas Arvidson"
-      ],
-      "Teknikkommittegrupp": [
-        "Jonas Arvidson"
-      ]
-    },
-    "Festkommitte": {
-      "Festkommitteansvarig": [],
-      "Festkommittegrupp": [
-        "Anna Gahm"
-      ]
-    },
-    "Foreningsgemensammaroller": {
-      "Utbildningsansvarig": [],
-      "Bidragsansvarig": [
-        "Andreas Milton"
-      ],
-      "Marknadsforingsansvarig": [
-        "Nellie Modin",
-        "Ylva Carlsson"
-      ],
-      "Lokalansvarig": [
-        "Jonas Arvidson"
-      ],
-      "Dataskyddsombud": [
-        "Jonas Arvidson"
-      ],
-      "Cafeochreceptionsansvarig": [
-        "Anna Gahm"
-      ],
-      "Eventkommitte": [
-        "Emil Schyman"
-      ]
-    },
-    "Sektioner": {
-      "Bugg": {
-        "Danskommitteansvarig": [
-          "Linnea Sohlberg Modin"
-        ],
-        "Danskommitte": [
-          "Linnea Sohlberg Modin",
-          "Thomas Modin",
-          "Nellie Modin"
-        ],
-        "Tranarochutbildningsansvarig": [
-          "Thomas Modin"
-        ],
-        "Kursadministrator": [
-          "Thomas Modin",
-          "Linda-Marie Wahlstedt"
-        ],
-        "Marknadsforingsansvarigsocialamedia": [
-          "Nellie Modin"
-        ],
-        "Tavlingsansvarig": [
-          "Thomas Modin"
-        ],
-        "Socialdansansvarig": [
-          "Thomas Modin"
-        ],
-        "Musikansvarig": []
-      },
-      "Fox": {
-        "Danskommitteansvarig": [
-          "Jens Wiklund"
-        ],
-        "Danskommitte": [
-          "Jens Wiklund",
-          "Camilla Wellsén",
-          "Milla Olsson",
-          "Ulrika Aronsson",
-          "Elin Östlund",
-          "Åsa Nyström"
-        ],
-        "Tranarochutbildningsansvarig": [
-          "Jens Wiklund"
-        ],
-        "Kursadministrator": [
-          "David Säflund",
-          "Jens Wiklund"
-        ],
-        "Marknadsforingsansvarigsocialamedia": [
-          "Jens Wiklund"
-        ],
-        "Tavlingsansvarig": [
-          "Jens Wiklund"
-        ],
-        "Socialdansansvarig": [
-          "Ulrika Aronsson"
-        ],
-        "Musikansvarig": [
-          "Jens Wiklund"
-        ]
-      },
-      "WestCoastSwing": {
-        "Danskommitteansvarig": [
-          "Kalle Burbeck"
-        ],
-        "Danskommitte": [
-          "Kalle Burbeck",
-          "Håkan Viklund",
-          "Elin Reuterwall",
-          "Annette Asplund",
-          "Gunnar Håkansson",
-          "Regina Holmberg",
-          "Alf Hulldin"
-        ],
-        "Tranarochutbildningsansvarig": [
-          "Håkan Viklund",
-          "Elin Reuterwall"
-        ],
-        "Kursadministrator": [
-          "Annette Asplund",
-          "Gunnar Håkansson",
-          "Jonas Arvidson"
-        ],
-        "Marknadsforingsansvarigsocialamedia": [],
-        "Tavlingsansvarig": [
-          "Håkan Viklund",
-          "Elin Reuterwall"
-        ],
-        "Socialdansansvarig": [
-          "Regina Holmberg"
-        ],
-        "Musikansvarig": [
-          "Alf Hulldin"
-        ],
-        "Socialdans": [
-          "Daniel Stephansen",
-          "Alf Hulldin",
-          "Åsa Håkansson"
-        ]
-      }
-    }
-  },
-  "data": [
-    {
-      "id": "jonas-arvidson",
-      "name": "Jonas Arvidson",
-      "image": "/filer/bilder/webb/personer/jonas-arvidson.jpg",
-      "thumbnailOffsetY": 20,
-      "assignments": [
-        {
-          "section": "Fox",
-          "role": "Tränare"
-        },
-        {
-          "section": "West Coast Swing",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "andreas-milton",
-      "name": "Andreas Milton",
-      "image": "/filer/bilder/webb/personer/andreas-milton.jpg",
-      "thumbnailOffsetY": 30,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        },
-        {
-          "section": "West Coast Swing",
-          "role": "Assistent"
-        }
-      ]
-    },
-    {
-      "id": "camila-estrada-nilsson",
-      "name": "Camila Estrada Nilsson",
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "valberedningen-valberedningen-medlem"
         }
       ]
     },
     {
-      "id": "jens-wiklund",
-      "name": "Jens Wiklund",
-      "image": "/filer/bilder/webb/personer/jens-wiklund.jpg",
-      "thumbnailOffsetY": 5,
+      "id": "anna-gahm-valberedningen",
+      "name": "Anna Gahm ???",
+      "image": "",
+      "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Huvudtränare"
-        },
-        {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "valberedningen-valberedningen-medlem"
         }
       ]
     },
     {
-      "id": "elin-ostlund",
-      "name": "Elin Östlund",
-      "image": "/filer/bilder/webb/personer/elin-ostlund.jpg",
+      "id": "johan-haglert",
+      "name": "Johan Haglert ???",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "valberedningen-valberedningen-medlem"
+        }
+      ]
+    },
+    {
+      "id": "petra-johansson",
+      "name": "Petra Johansson",
+      "image": "/filer/bilder/webb/personer/petra-johansson.jpg",
       "thumbnailOffsetY": 40,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "linnea-sohlberg-modin",
-      "name": "Linnea Sohlberg Modin",
-      "image": "/filer/bilder/webb/personer/linnea-sohlberg-modin.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "anna-skanebo",
-      "name": "Anna Skanebo",
-      "image": "/filer/bilder/webb/personer/anna-skanebo.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "elin-yngve",
-      "name": "Elin Yngve",
-      "image": "/filer/bilder/webb/personer/elin-yngve.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "jennie-modin",
-      "name": "Jennie Modin",
-      "image": "/filer/bilder/webb/personer/jennie-modin.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "linn-carlsson",
-      "name": "Linn Carlsson",
-      "image": "/filer/bilder/webb/personer/linn-carlsson.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "nellie-modin",
-      "name": "Nellie Modin",
-      "image": "/filer/bilder/webb/personer/nellie-modin.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "nils-nuszkowski",
-      "name": "Nils Nuszkowski",
-      "image": "/filer/bilder/webb/personer/nils-nuszkowski.jpg",
-      "thumbnailOffsetY": 30,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "stefan-ericsson",
-      "name": "Stefan Ericsson",
-      "image": "/filer/bilder/webb/personer/stefan-ericsson.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Tränare"
-        }
-      ]
-    },
-    {
-      "id": "thomas-modin",
-      "name": "Thomas Modin",
-      "image": "/filer/bilder/webb/personer/thomas-modin.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Huvudtränare"
+          "term": "2 år",
+          "assignmentId": "styrelsen-styrelsen-ordforande"
         }
       ]
     },
@@ -465,20 +610,53 @@
       "thumbnailOffsetY": 40,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Tränare"
+          "term": "2 år",
+          "assignmentId": "styrelsen-styrelsen-vice-ordforande"
+        },
+        {
+          "assignmentId": "tranare-bugg-tranare"
         }
       ]
     },
     {
-      "id": "emma-elfstrom",
-      "name": "Emma Elfström",
-      "image": "/filer/bilder/webb/personer/emma-elfstrom.jpg",
-      "thumbnailOffsetY": 15,
+      "id": "annica-kindborg",
+      "name": "Annica Kindborg",
+      "image": "/filer/bilder/webb/personer/annica-kindborg.jpg",
+      "thumbnailOffsetY": 60,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
+          "term": "2 år",
+          "assignmentId": "styrelsen-styrelsen-kassor"
+        },
+        {
+          "assignmentId": "tranare-bugg-assistent"
+        },
+        {
+          "assignmentId": "kommitteer-ekonomikommitte-huvudansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-ekonomikommitte-ekonomikommittegrupp"
+        }
+      ]
+    },
+    {
+      "id": "linnea-sohlberg-modin",
+      "name": "Linnea Sohlberg Modin",
+      "image": "/filer/bilder/webb/personer/linnea-sohlberg-modin.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "term": "2 år",
+          "assignmentId": "styrelsen-styrelsen-sekreterare"
+        },
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-danskommitteansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-danskommitte"
         }
       ]
     },
@@ -489,8 +667,339 @@
       "thumbnailOffsetY": 20,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
+          "term": "1 år",
+          "assignmentId": "styrelsen-styrelsen-ledamot"
+        },
+        {
+          "assignmentId": "tranare-bugg-assistent"
+        }
+      ]
+    },
+    {
+      "id": "emil-schyman",
+      "name": "Emil Schyman",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "term": "1 år",
+          "assignmentId": "styrelsen-styrelsen-ledamot"
+        },
+        {
+          "assignmentId": "kommitteer-eventkommitte-huvudansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-foreningsgemensamma-roller-eventkommitte"
+        }
+      ]
+    },
+    {
+      "id": "elin-sorman",
+      "name": "Elin Sörman",
+      "image": "/filer/bilder/webb/personer/elin-sorman.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "term": "1 år",
+          "assignmentId": "styrelsen-styrelsen-ledamot"
+        }
+      ]
+    },
+    {
+      "id": "anette-asplund",
+      "name": "Anette Asplund",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "term": "1 år",
+          "assignmentId": "styrelsen-styrelsen-suppleant"
+        }
+      ]
+    },
+    {
+      "id": "emma-soderstrom-arnell",
+      "name": "Emma Söderström Arnell",
+      "image": "/filer/bilder/webb/personer/emma-soderstrom-arnell.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "term": "1 år",
+          "assignmentId": "styrelsen-styrelsen-suppleant"
+        }
+      ]
+    },
+    {
+      "id": "henrik-larsson",
+      "name": "Henrik Larsson",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "term": "1 år",
+          "assignmentId": "styrelsen-styrelsen-suppleant"
+        }
+      ]
+    },
+    {
+      "id": "johan-gullberg",
+      "name": "Johan Gullberg",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "term": "1 år",
+          "assignmentId": "styrelsen-styrelsen-suppleant"
+        }
+      ]
+    },
+    {
+      "id": "jonas-arvidson",
+      "name": "Jonas Arvidson",
+      "image": "/filer/bilder/webb/personer/jonas-arvidson.jpg",
+      "thumbnailOffsetY": 20,
+      "assignments": [
+        {
+          "assignmentId": "tranare-fox-tranare"
+        },
+        {
+          "assignmentId": "tranare-west-coast-swing-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-teknikommitte-huvudansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-teknikkommitte-teknikkommitteansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-teknikkommitte-teknikkommittegrupp"
+        },
+        {
+          "assignmentId": "kommitteer-foreningsgemensamma-roller-lokalansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-foreningsgemensamma-roller-dataskyddsombud"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-kursadministrator"
+        },
+        {
+          "assignmentId": "kommitteer-ekonomikommitte-ekonomikommittegrupp"
+        }
+      ]
+    },
+    {
+      "id": "andreas-milton",
+      "name": "Andreas Milton",
+      "image": "/filer/bilder/webb/personer/andreas-milton.jpg",
+      "thumbnailOffsetY": 30,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        },
+        {
+          "assignmentId": "tranare-west-coast-swing-assistent"
+        },
+        {
+          "assignmentId": "kommitteer-foreningsgemensamma-roller-bidragsansvarig"
+        }
+      ]
+    },
+    {
+      "id": "camila-estrada-nilsson",
+      "name": "Camila Estrada Nilsson",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-west-coast-swing-tranare"
+        }
+      ]
+    },
+    {
+      "id": "jens-wiklund",
+      "name": "Jens Wiklund",
+      "image": "/filer/bilder/webb/personer/jens-wiklund.jpg",
+      "thumbnailOffsetY": 5,
+      "assignments": [
+        {
+          "assignmentId": "tranare-fox-huvudtranare"
+        },
+        {
+          "assignmentId": "tranare-west-coast-swing-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-fox-danskommitteansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-fox-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-fox-tranarochutbildningsansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-fox-kursadministrator"
+        },
+        {
+          "assignmentId": "kommitteer-fox-marknadsforingsansvarigsocialamedia"
+        },
+        {
+          "assignmentId": "kommitteer-fox-tavlingsansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-fox-musikansvarig"
+        }
+      ]
+    },
+    {
+      "id": "elin-ostlund",
+      "name": "Elin Östlund",
+      "image": "/filer/bilder/webb/personer/elin-ostlund.jpg",
+      "thumbnailOffsetY": 40,
+      "assignments": [
+        {
+          "assignmentId": "tranare-fox-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-fox-danskommitte"
+        }
+      ]
+    },
+    {
+      "id": "anna-skanebo",
+      "name": "Anna Skanebo",
+      "image": "/filer/bilder/webb/personer/anna-skanebo.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        }
+      ]
+    },
+    {
+      "id": "elin-yngve",
+      "name": "Elin Yngve",
+      "image": "/filer/bilder/webb/personer/elin-yngve.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        }
+      ]
+    },
+    {
+      "id": "jennie-modin",
+      "name": "Jennie Modin",
+      "image": "/filer/bilder/webb/personer/jennie-modin.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        }
+      ]
+    },
+    {
+      "id": "linn-carlsson",
+      "name": "Linn Carlsson",
+      "image": "/filer/bilder/webb/personer/linn-carlsson.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        }
+      ]
+    },
+    {
+      "id": "nellie-modin",
+      "name": "Nellie Modin",
+      "image": "/filer/bilder/webb/personer/nellie-modin.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-marknadsforingskommitte-huvudansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-ungdomskommitte-ungdomskommitteansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-ungdomskommitte-ungdomskommittegrupp"
+        },
+        {
+          "assignmentId": "kommitteer-foreningsgemensamma-roller-marknadsforingsansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-marknadsforingsansvarigsocialamedia"
+        }
+      ]
+    },
+    {
+      "id": "nils-nuszkowski",
+      "name": "Nils Nuszkowski",
+      "image": "/filer/bilder/webb/personer/nils-nuszkowski.jpg",
+      "thumbnailOffsetY": 30,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        }
+      ]
+    },
+    {
+      "id": "stefan-ericsson",
+      "name": "Stefan Ericsson",
+      "image": "/filer/bilder/webb/personer/stefan-ericsson.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-tranare"
+        }
+      ]
+    },
+    {
+      "id": "thomas-modin",
+      "name": "Thomas Modin",
+      "image": "/filer/bilder/webb/personer/thomas-modin.jpg",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-huvudtranare"
+        },
+        {
+          "assignmentId": "kommitteer-tranarkommitte-huvudansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-tranarochutbildningsansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-kursadministrator"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-tavlingsansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-bugg-socialdansansvarig"
+        }
+      ]
+    },
+    {
+      "id": "emma-elfstrom",
+      "name": "Emma Elfström",
+      "image": "/filer/bilder/webb/personer/emma-elfstrom.jpg",
+      "thumbnailOffsetY": 15,
+      "assignments": [
+        {
+          "assignmentId": "tranare-bugg-assistent"
+        },
+        {
+          "assignmentId": "kommitteer-ungdomskommitte-ungdomskommittegrupp"
         }
       ]
     },
@@ -501,20 +1010,7 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
-        }
-      ]
-    },
-    {
-      "id": "annica-kindborg",
-      "name": "Annica Kindborg",
-      "image": "/filer/bilder/webb/personer/annica-kindborg.jpg",
-      "thumbnailOffsetY": 50,
-      "assignments": [
-        {
-          "section": "Bugg",
-          "role": "Assistent"
+          "assignmentId": "tranare-bugg-assistent"
         }
       ]
     },
@@ -525,8 +1021,7 @@
       "thumbnailOffsetY": 10,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
+          "assignmentId": "tranare-bugg-assistent"
         }
       ]
     },
@@ -537,8 +1032,10 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
+          "assignmentId": "tranare-bugg-assistent"
+        },
+        {
+          "assignmentId": "kommitteer-fox-kursadministrator"
         }
       ]
     },
@@ -549,8 +1046,7 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
+          "assignmentId": "tranare-bugg-assistent"
         }
       ]
     },
@@ -561,8 +1057,7 @@
       "thumbnailOffsetY": 22,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
+          "assignmentId": "tranare-bugg-assistent"
         }
       ]
     },
@@ -573,12 +1068,10 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Assistent"
+          "assignmentId": "tranare-bugg-assistent"
         },
         {
-          "section": "West Coast Swing",
-          "role": "Assistent"
+          "assignmentId": "tranare-west-coast-swing-assistent"
         }
       ]
     },
@@ -589,8 +1082,7 @@
       "thumbnailOffsetY": 30,
       "assignments": [
         {
-          "section": "Bugg",
-          "role": "Tränare"
+          "assignmentId": "tranare-bugg-tranare"
         }
       ]
     },
@@ -601,8 +1093,10 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Tränare"
+          "assignmentId": "tranare-fox-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-fox-danskommitte"
         }
       ]
     },
@@ -613,8 +1107,7 @@
       "thumbnailOffsetY": 20,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Tränare"
+          "assignmentId": "tranare-fox-tranare"
         }
       ]
     },
@@ -625,8 +1118,10 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Tränare"
+          "assignmentId": "tranare-fox-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-fox-danskommitte"
         }
       ]
     },
@@ -637,8 +1132,10 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Tränare"
+          "assignmentId": "tranare-fox-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-fox-danskommitte"
         }
       ]
     },
@@ -649,8 +1146,10 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-socialdans"
         }
       ]
     },
@@ -661,8 +1160,7 @@
       "thumbnailOffsetY": 20,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
         }
       ]
     },
@@ -673,8 +1171,7 @@
       "thumbnailOffsetY": 30,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Huvudtränare"
+          "assignmentId": "tranare-west-coast-swing-huvudtranare"
         }
       ]
     },
@@ -685,8 +1182,16 @@
       "thumbnailOffsetY": 30,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-tranarochutbildningsansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-tavlingsansvarig"
         }
       ]
     },
@@ -697,8 +1202,16 @@
       "thumbnailOffsetY": 25,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-tranarochutbildningsansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-tavlingsansvarig"
         }
       ]
     },
@@ -709,8 +1222,7 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
         }
       ]
     },
@@ -721,8 +1233,7 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
         }
       ]
     },
@@ -733,8 +1244,7 @@
       "thumbnailOffsetY": 30,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
         }
       ]
     },
@@ -745,8 +1255,7 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "West Coast Swing",
-          "role": "Tränare"
+          "assignmentId": "tranare-west-coast-swing-tranare"
         }
       ]
     },
@@ -757,8 +1266,7 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Tränare"
+          "assignmentId": "tranare-fox-tranare"
         }
       ]
     },
@@ -769,12 +1277,16 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Assistent"
+          "assignmentId": "tranare-fox-assistent"
         },
         {
-          "section": "Fox",
-          "role": "Socialdans"
+          "assignmentId": "tranare-fox-socialdans"
+        },
+        {
+          "assignmentId": "kommitteer-fox-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-fox-socialdansansvarig"
         }
       ]
     },
@@ -785,8 +1297,127 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         {
-          "section": "Fox",
-          "role": "Assistent"
+          "assignmentId": "tranare-fox-assistent"
+        }
+      ]
+    },
+    {
+      "id": "anna-gahm",
+      "name": "Anna Gahm",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-festkommitte-festkommittegrupp"
+        },
+        {
+          "assignmentId": "kommitteer-foreningsgemensamma-roller-cafeochreceptionsansvarig"
+        }
+      ]
+    },
+    {
+      "id": "ylva-carlsson",
+      "name": "Ylva Carlsson",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-foreningsgemensamma-roller-marknadsforingsansvarig"
+        }
+      ]
+    },
+    {
+      "id": "linda-marie-wahlstedt",
+      "name": "Linda-Marie Wahlstedt",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-bugg-kursadministrator"
+        }
+      ]
+    },
+    {
+      "id": "kalle-burbeck",
+      "name": "Kalle Burbeck",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitteansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
+        }
+      ]
+    },
+    {
+      "id": "annette-asplund",
+      "name": "Annette Asplund",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-kursadministrator"
+        }
+      ]
+    },
+    {
+      "id": "gunnar-hakansson",
+      "name": "Gunnar Håkansson",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-kursadministrator"
+        }
+      ]
+    },
+    {
+      "id": "regina-holmberg",
+      "name": "Regina Holmberg",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-socialdansansvarig"
+        }
+      ]
+    },
+    {
+      "id": "alf-hulldin",
+      "name": "Alf Hulldin",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-west-coast-swing-danskommitte"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-musikansvarig"
+        },
+        {
+          "assignmentId": "kommitteer-west-coast-swing-socialdans"
+        }
+      ]
+    },
+    {
+      "id": "daniel-stephansen",
+      "name": "Daniel Stephansen",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        {
+          "assignmentId": "kommitteer-west-coast-swing-socialdans"
         }
       ]
     }

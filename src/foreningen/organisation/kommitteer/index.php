@@ -512,7 +512,11 @@
     $economyHeadNames = is_array($economyHead) ? $economyHead : ($economyHead !== '' ? [$economyHead] : []);
     showSupportFunctionBlock('Ekonomikommitté', [
       'Ekonomikommittéansvarig' => $economyHeadNames,
-      'Ekonomikommittégrupp' => ['Annica Kindborg', 'Jonas Arvidson'],
+      'Ekonomikommittégrupp' => getCommitteeJsonValue(
+        getCommitteeJsonValue($groups, 'Ekonomikommitte', []),
+        'Ekonomikommittegrupp',
+        []
+      ),
     ], $peopleCatalog);
 
     showSupportFunctionBlock('Eventkommitté', [
@@ -802,16 +806,13 @@
     }
   }
 
-  $sharedPeople = getOrganisationPeople();
-  $groups = readPersonJson(__DIR__ . '/roller.json');
-  $groups['UI']['Huvudansvariga'] = $sharedPeople['kommitteer']['huvudansvariga'] ?? [];
-  $groups = array_merge($groups, $sharedPeople['kommitteer'] ?? []);
+  $groups = getOrganisationCommitteeGroups();
   setCommitteeUiConfig(is_array($groups['UI'] ?? null) ? $groups['UI'] : []);
   $sections = getCommitteeJsonValue($groups, 'Sektioner', []);
   $danceRoles = getCommitteeJsonValue($groups, 'Danskommitte', []);
 
   $peopleCatalog = [];
-  $board = $sharedPeople['styrelsen'] ?? [];
+  $board = getOrganisationPeopleWithAssignments('styrelsen');
   foreach ($board as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {
@@ -821,8 +822,8 @@
       ];
     }
   }
-  $trainers = $sharedPeople;
-  foreach ($trainers['data'] ?? [] as $person) {
+  $trainers = getOrganisationPeopleWithAssignments('tranare');
+  foreach ($trainers as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {
       $peopleCatalog[$name] = [

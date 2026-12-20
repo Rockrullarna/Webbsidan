@@ -9,6 +9,102 @@ function getOrganisationPeople(): array {
   return readPersonJson(dirname(__DIR__) . '/foreningen/organisation/personer/personer.json');
 }
 
+function getOrganisationPeopleWithAssignments(?string $category = null): array {
+  $data = getOrganisationPeople();
+  $assignments = [];
+  foreach ($data['availableAssignments'] ?? [] as $assignment) {
+    if (is_array($assignment) && isset($assignment['id'])) {
+      $assignments[(string) $assignment['id']] = $assignment;
+    }
+  }
+
+  $people = [];
+  foreach ($data['people'] ?? [] as $person) {
+    if (!is_array($person)) {
+      continue;
+    }
+
+    $resolvedAssignments = [];
+    foreach ($person['assignments'] ?? [] as $assignmentReference) {
+      if (!is_array($assignmentReference)) {
+        continue;
+      }
+      $assignment = $assignments[(string) ($assignmentReference['assignmentId'] ?? '')] ?? null;
+      if (!is_array($assignment) || ($category !== null && ($assignment['category'] ?? '') !== $category)) {
+        continue;
+      }
+
+      foreach ($assignmentReference as $key => $value) {
+        if ($key !== 'assignmentId') {
+          $assignment[$key] = $value;
+        }
+      }
+      $resolvedAssignments[] = $assignment;
+    }
+
+    if ($resolvedAssignments !== []) {
+      $person['assignments'] = $resolvedAssignments;
+      $people[] = $person;
+    }
+  }
+
+  return $people;
+}
+
+function getOrganisationCommitteeGroups(): array {
+  $peopleData = getOrganisationPeople();
+  $roleConfig = readPersonJson(dirname(__DIR__) . '/foreningen/organisation/kommitteer/roller.json');
+  $groups = ['UI' => $roleConfig['UI'] ?? []];
+
+  foreach ($peopleData['availableAssignments'] ?? [] as $assignment) {
+    if (!is_array($assignment) || ($assignment['category'] ?? '') !== 'kommitteer') {
+      continue;
+    }
+
+    $group = (string) ($assignment['group'] ?? '');
+    $roleKey = (string) ($assignment['groupRole'] ?? $assignment['roleKey'] ?? '');
+    if ($group === '' || $roleKey === '') {
+      continue;
+    }
+
+    $path = explode('.', $group);
+    $target = &$groups;
+    foreach ($path as $part) {
+      if (!isset($target[$part]) || !is_array($target[$part])) {
+        $target[$part] = [];
+      }
+      $target = &$target[$part];
+    }
+    $target[$roleKey] = $target[$roleKey] ?? [];
+    unset($target);
+  }
+
+  foreach (getOrganisationPeopleWithAssignments('kommitteer') as $person) {
+    foreach ($person['assignments'] as $assignment) {
+      $group = (string) ($assignment['group'] ?? '');
+      $roleKey = (string) ($assignment['groupRole'] ?? $assignment['roleKey'] ?? '');
+      if ($group === '' || $roleKey === '') {
+        continue;
+      }
+
+      $path = explode('.', $group);
+      $target = &$groups;
+      foreach ($path as $part) {
+        if (!isset($target[$part]) || !is_array($target[$part])) {
+          $target[$part] = [];
+        }
+        $target = &$target[$part];
+      }
+      if (!in_array($person['name'], $target[$roleKey], true)) {
+        $target[$roleKey][] = $person['name'];
+      }
+      unset($target);
+    }
+  }
+
+  return $groups;
+}
+
 function productionPersonImageUrl(string $image): string {
   $image = trim($image);
   if ($image === '') {

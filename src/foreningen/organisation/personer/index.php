@@ -1,212 +1,72 @@
 <?php
   include_once __DIR__ . '/../../../includes/person-data.php';
 
-  header('Content-Type: application/json; charset=utf-8');
-  header('Cache-Control: no-store');
+  $header_title = "Personer och uppdrag - Organisation - Föreningen";
+  $header_description = "Personer med uppdrag i Dansklubben Rockrullarna";
+  $page_updated = "2026-12-20";
+  $page_url = "/foreningen/organisation/personer";
+  $people = getOrganisationPeopleWithAssignments();
+  usort($people, static fn($left, $right) => strcasecmp($left['name'], $right['name']));
 
-  if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
-    http_response_code(405);
-    header('Allow: GET');
-    echo json_encode(['error' => 'Method not allowed']);
-    exit;
-  }
+  include_once '../../../includes/header.php';
+?>
+    <div class="rr-page-shell rr-association-page">
+      <div id="BreadCrumbsDiv">
+        <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Personer</span>
+      </div>
 
-  function normalizePersonApiValue(string $value): string {
-    $value = trim($value);
-    return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
-  }
+      <section class="rr-association-layout" aria-labelledby="people-heading">
+        <div class="rr-association-card rr-association-card--hero">
+          <p class="rr-style-label" aria-hidden="true">Föreningens uppdrag</p>
+          <h1 id="people-heading">Personer och uppdrag</h1>
+          <p class="rr-association-lead">Här visas personerna och deras uppdrag i föreningen. Personuppgifterna delas av organisationens sidor.</p>
+          <p><a href="/foreningen/organisation/personer/data.php">Hämta persondata som JSON</a></p>
+        </div>
+      </section>
 
-  function getPersonApiFilters(array $keys): array {
-    $filters = [];
-    foreach ($keys as $key) {
-      $values = $_GET[$key] ?? [];
-      foreach (is_array($values) ? $values : [$values] as $value) {
-        if (!is_string($value)) {
-          continue;
-        }
-        foreach (explode(',', $value) as $part) {
-          $part = normalizePersonApiValue($part);
-          if ($part !== '') {
-            $filters[] = $part;
-          }
-        }
-      }
-    }
-    return array_values(array_unique($filters));
-  }
-
-  function personApiValueMatches(array $filters, array $values): bool {
-    if ($filters === []) {
-      return true;
-    }
-    foreach ($values as $value) {
-      if (in_array(normalizePersonApiValue((string) $value), $filters, true)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  $personFilters = getPersonApiFilters(['person', 'persons', 'name']);
-  $sectionFilters = getPersonApiFilters(['section', 'sections']);
-  $roleFilters = getPersonApiFilters(['role', 'roles']);
-  $peopleData = getOrganisationPeople();
-  $roleMetadata = readPersonJson(__DIR__ . '/../kommitteer/roller.json')['UI']['Roller'] ?? [];
-  $sectionMetadata = readPersonJson(__DIR__ . '/../kommitteer/roller.json')['UI']['Sektioner'] ?? [];
-  $peopleByName = [];
-
-  $addPersonAssignment = static function (
-    string $name,
-    string $section,
-    string $role,
-    array $details = [],
-    string $personId = ''
-  ) use (&$peopleByName): void {
-    $name = trim($name);
-    if ($name === '') {
-      return;
-    }
-
-    if (!isset($peopleByName[$name])) {
-      $peopleByName[$name] = [
-        'name' => $name,
-        'id' => $personId,
-        'image' => trim((string) ($details['image'] ?? '')),
-        'thumbnailOffsetY' => clampPersonThumbnailOffset($details['thumbnailOffsetY'] ?? 50),
-        'assignments' => [],
-        'aliases' => [],
-      ];
-    } elseif ($peopleByName[$name]['image'] === '' && trim((string) ($details['image'] ?? '')) !== '') {
-      $peopleByName[$name]['image'] = trim((string) $details['image']);
-      $peopleByName[$name]['thumbnailOffsetY'] = clampPersonThumbnailOffset($details['thumbnailOffsetY'] ?? 50);
-    }
-
-    if ($peopleByName[$name]['id'] === '' && $personId !== '') {
-      $peopleByName[$name]['id'] = $personId;
-    }
-
-    if ($personId !== '' && !in_array($personId, $peopleByName[$name]['aliases'], true)) {
-      $peopleByName[$name]['aliases'][] = $personId;
-    }
-
-    $assignment = [
-      'section' => $section,
-      'role' => $role,
-    ];
-    foreach (['term', 'roleKey'] as $field) {
-      if (isset($details[$field]) && $details[$field] !== '') {
-        $assignment[$field] = $details[$field];
-      }
-    }
-
-    foreach ($peopleByName[$name]['assignments'] as $existingAssignment) {
-      if ($existingAssignment === $assignment) {
-        return;
-      }
-    }
-    $peopleByName[$name]['assignments'][] = $assignment;
-  };
-
-  foreach ($peopleData['valberedningen'] ?? [] as $person) {
-    if (is_array($person)) {
-      $addPersonAssignment(
-        (string) ($person['name'] ?? ''),
-        'Valberedningen',
-        'Medlem',
-        $person
-      );
-    }
-  }
-
-  foreach ($peopleData['styrelsen'] ?? [] as $person) {
-    if (is_array($person)) {
-      $addPersonAssignment(
-        (string) ($person['name'] ?? ''),
-        'Styrelsen',
-        (string) ($person['role'] ?? ''),
-        ['image' => $person['image'] ?? '', 'thumbnailOffsetY' => $person['thumbnailOffsetY'] ?? 50, 'term' => $person['term'] ?? '']
-      );
-    }
-  }
-
-  foreach ($peopleData['data'] ?? [] as $person) {
-    if (!is_array($person)) {
-      continue;
-    }
-    foreach ($person['assignments'] ?? [] as $assignment) {
-      if (is_array($assignment)) {
-        $addPersonAssignment(
-          (string) ($person['name'] ?? ''),
-          (string) ($assignment['section'] ?? ''),
-          (string) ($assignment['role'] ?? ''),
-          $person,
-          (string) ($person['id'] ?? '')
-        );
-      }
-    }
-  }
-
-  foreach ($peopleData['revisorer'] ?? [] as $role => $names) {
-    foreach (is_array($names) ? $names : [] as $name) {
-      $addPersonAssignment((string) $name, 'Revisorer', (string) $role);
-    }
-  }
-
-  $committeeData = $peopleData['kommitteer'] ?? [];
-  foreach ($committeeData['huvudansvariga'] ?? [] as $committee => $names) {
-    foreach (is_array($names) ? $names : [] as $name) {
-      $addPersonAssignment((string) $name, (string) $committee, 'Huvudansvarig');
-    }
-  }
-
-  $addCommitteeAssignments = static function (string $section, $assignments) use (
-    $addPersonAssignment,
-    $roleMetadata
-  ): void {
-    if (!is_array($assignments)) {
-      return;
-    }
-    foreach ($assignments as $roleKey => $names) {
-      $role = (string) ($roleMetadata[$roleKey]['name'] ?? $roleKey);
-      foreach (is_array($names) ? $names : [] as $name) {
-        $addPersonAssignment((string) $name, $section, $role, ['roleKey' => (string) $roleKey]);
-      }
-    }
-  };
-
-  foreach (['Ungdomskommitte' => 'Ungdomskommitté', 'Teknikkommitte' => 'Teknikkommitté', 'Festkommitte' => 'Festkommitté'] as $key => $section) {
-    $addCommitteeAssignments($section, $committeeData[$key] ?? []);
-  }
-  $addCommitteeAssignments('Föreningsgemensamma roller', $committeeData['Foreningsgemensammaroller'] ?? []);
-
-  foreach ($committeeData['Sektioner'] ?? [] as $sectionKey => $assignments) {
-    $section = (string) ($sectionMetadata[$sectionKey]['name'] ?? $sectionKey);
-    $addCommitteeAssignments($section, $assignments);
-  }
-
-  $result = [];
-  foreach ($peopleByName as $person) {
-    if (!personApiValueMatches($personFilters, array_merge([$person['name'], $person['id']], $person['aliases']))) {
-      continue;
-    }
-
-    $assignments = array_values(array_filter(
-      $person['assignments'],
-      static fn($assignment) =>
-        personApiValueMatches($sectionFilters, [$assignment['section']]) &&
-        personApiValueMatches($roleFilters, [$assignment['role'], $assignment['roleKey'] ?? ''])
-    ));
-    if ($assignments === []) {
-      continue;
-    }
-
-    unset($person['aliases']);
-    $person['assignments'] = $assignments;
-    $result[] = $person;
-  }
-
-  echo json_encode(
-    ['count' => count($result), 'data' => $result],
-    JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
-  );
+      <section class="rr-association-card rr-association-card--section" aria-label="Personer och deras uppdrag">
+        <div class="rr-trainer-grid rr-dance-committee-grid">
+          <?php foreach ($people as $person) { ?>
+            <?php
+              $name = (string) $person['name'];
+              $image = trim((string) ($person['image'] ?? ''));
+              $thumbnailOffsetY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
+            ?>
+            <article class="rr-trainer-card">
+              <div class="rr-trainer-photo-shell">
+                <?php if ($image !== '') { ?>
+                  <img
+                    src="<?php echo htmlspecialchars(productionPersonImageUrl($image), ENT_QUOTES, 'UTF-8'); ?>"
+                    alt="Porträtt av <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>"
+                    class="rr-trainer-photo"
+                    style="object-position: center <?php echo $thumbnailOffsetY; ?>%;"
+                    loading="lazy"
+                  />
+                <?php } else { ?>
+                  <div class="rr-board-photo-placeholder" role="img" aria-label="Bild saknas för <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>">
+                    <span>Bild saknas</span>
+                  </div>
+                <?php } ?>
+              </div>
+              <div class="rr-trainer-card-content">
+                <h2 class="rr-board-name"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></h2>
+                <ul class="rr-people-role-list">
+                  <?php foreach ($person['assignments'] as $assignment) { ?>
+                    <li>
+                      <strong><?php echo htmlspecialchars((string) $assignment['role'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                      — <?php echo htmlspecialchars((string) $assignment['section'], ENT_QUOTES, 'UTF-8'); ?>
+                      <?php if (!empty($assignment['term'])) { ?>
+                        (<?php echo htmlspecialchars((string) $assignment['term'], ENT_QUOTES, 'UTF-8'); ?>)
+                      <?php } ?>
+                    </li>
+                  <?php } ?>
+                </ul>
+              </div>
+            </article>
+          <?php } ?>
+        </div>
+      </section>
+    </div>
+<?php
+  include_once '../../../includes/footer.php';
 ?>

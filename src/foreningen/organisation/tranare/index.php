@@ -7,7 +7,6 @@
   $page_contact_name = "Tränare";
   $page_contact_email = "info@rockrullarna.se";
 
-  $trainerCatalogFile = __DIR__ . '/../personer/personer.json';
   $trainer_sections = ['Barndans', 'Bugg', 'Fox', 'West Coast Swing'];
   $trainer_meta = [
     'senastUppdaterad' => '2026-09-24',
@@ -103,106 +102,50 @@
 
   $trainer_people = [];
 
-  if (is_file($trainerCatalogFile)) {
-    $catalogContent = @file_get_contents($trainerCatalogFile);
+  $catalogMeta = getOrganisationPeople()['meta'] ?? [];
+  $trainer_meta['senastUppdaterad'] = trim((string) ($catalogMeta['senastUppdaterad'] ?? ''));
+  $trainer_meta['notes'] = trim((string) ($catalogMeta['notes'] ?? ''));
+  if (is_array($catalogMeta['sektioner'] ?? null)) {
+    $customSections = [];
 
-    if ($catalogContent !== false && $catalogContent !== '') {
-      $catalogPayload = json_decode($catalogContent, true);
-
-      if (is_array($catalogPayload)) {
-        if (is_array($catalogPayload['meta'] ?? null)) {
-          $catalogMeta = $catalogPayload['meta'];
-
-          $trainer_meta['senastUppdaterad'] = trim((string) ($catalogMeta['senastUppdaterad'] ?? ''));
-          $trainer_meta['notes'] = trim((string) ($catalogMeta['notes'] ?? ''));
-          if (is_array($catalogMeta['sektioner'] ?? null)) {
-            $customSections = [];
-
-            foreach ($catalogMeta['sektioner'] as $sectionName) {
-              $sectionName = trim((string) $sectionName);
-
-              if ($sectionName === '') {
-                continue;
-              }
-
-              $customSections[$sectionName] = true;
-            }
-
-            if (!empty($customSections)) {
-              $trainer_sections = array_keys($customSections);
-            }
-          }
-        }
-
-        if (is_array($catalogPayload['data'] ?? null)) {
-          foreach ($catalogPayload['data'] as $index => $person) {
-            if (!is_array($person)) {
-              continue;
-            }
-
-            $name = trim((string) ($person['name'] ?? ''));
-
-            if ($name === '') {
-              continue;
-            }
-
-            $image = trim((string) ($person['image'] ?? ''));
-            $thumbnailOffsetY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
-            $personId = trim((string) ($person['id'] ?? ''));
-
-            if ($personId === '') {
-              $personId = 'trainer-' . (string) $index . '-' . md5($name);
-            }
-
-            $assignments = [];
-            $personSections = [];
-
-            if (is_array($person['assignments'] ?? null)) {
-              foreach ($person['assignments'] as $assignment) {
-                if (!is_array($assignment)) {
-                  continue;
-                }
-
-                $section = trim((string) ($assignment['section'] ?? ''));
-
-                if ($section === '') {
-                  continue;
-                }
-
-                $role = trim((string) ($assignment['role'] ?? ''));
-
-                if ($role === '') {
-                  $role = 'Tränare';
-                }
-                if (!in_array($role, ['Huvudtränare', 'Tränare', 'Assistent'], true)) {
-                  continue;
-                }
-
-                $assignments[] = [
-                  'section' => $section,
-                  'role' => $role,
-                ];
-
-                $personSections[$section] = true;
-              }
-            }
-
-            if (empty($assignments)) {
-              continue;
-            }
-
-            $trainer_people[] = [
-              'id' => $personId,
-              'name' => $name,
-              'image' => $image,
-              'thumbnailOffsetY' => $thumbnailOffsetY,
-              'assignments' => $assignments,
-              'sections' => array_keys($personSections),
-            ];
-          }
-        }
+    foreach ($catalogMeta['sektioner'] as $sectionName) {
+      $sectionName = trim((string) $sectionName);
+      if ($sectionName !== '') {
+        $customSections[$sectionName] = true;
       }
     }
+
+    if ($customSections !== []) {
+      $trainer_sections = array_keys($customSections);
+    }
+  }
+
+  foreach (getOrganisationPeopleWithAssignments('tranare') as $person) {
+    $assignments = [];
+    $personSections = [];
+    foreach ($person['assignments'] as $assignment) {
+      $section = trim((string) ($assignment['section'] ?? ''));
+      $role = trim((string) ($assignment['role'] ?? ''));
+      if ($section === '' || !in_array($role, ['Huvudtränare', 'Tränare', 'Assistent'], true)) {
+        continue;
+      }
+
+      $assignments[] = ['section' => $section, 'role' => $role];
+      $personSections[$section] = true;
+    }
+
+    if ($assignments === []) {
+      continue;
+    }
+
+    $trainer_people[] = [
+      'id' => (string) ($person['id'] ?? ''),
+      'name' => (string) ($person['name'] ?? ''),
+      'image' => trim((string) ($person['image'] ?? '')),
+      'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+      'assignments' => $assignments,
+      'sections' => array_keys($personSections),
+    ];
   }
 
   $section_members = [];
