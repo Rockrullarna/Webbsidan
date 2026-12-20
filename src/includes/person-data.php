@@ -5,6 +5,10 @@ function readPersonJson(string $file): array {
   return is_array($data) ? $data : [];
 }
 
+function getOrganisationPeople(): array {
+  return readPersonJson(dirname(__DIR__) . '/foreningen/organisation/personer/personer.json');
+}
+
 function productionPersonImageUrl(string $image): string {
   $image = trim($image);
   if ($image === '') {

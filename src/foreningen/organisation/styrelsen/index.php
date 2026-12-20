@@ -6,40 +6,29 @@
   $page_url = "/foreningen/organisation/styrelsen";
   $page_contact_name = "Styrelsen";
   $page_contact_email = "styrelsen@rockrullarna.se";
-  $boardMembersFile = __DIR__ . DIRECTORY_SEPARATOR . 'medlemmar-styrelsen.json';
   $board_members = [];
   include_once __DIR__ . '/../../../includes/person-data.php';
 
-  if (is_file($boardMembersFile)) {
-    $membersContent = @file_get_contents($boardMembersFile);
-
-    if ($membersContent !== false && $membersContent !== '') {
-      $membersPayload = json_decode($membersContent, true);
-
-      if (is_array($membersPayload)) {
-        foreach ($membersPayload as $member) {
-          if (!is_array($member)) {
-            continue;
-          }
-
-          $name = trim((string) ($member['name'] ?? ''));
-          $role = trim((string) ($member['role'] ?? ''));
-          $term = trim((string) ($member['term'] ?? ''));
-
-          if ($name === '' || $role === '' || $term === '') {
-            continue;
-          }
-
-          $board_members[] = [
-            'role' => $role,
-            'term' => $term,
-            'name' => $name,
-            'image' => trim((string) ($member['image'] ?? '')),
-            'thumbnailOffsetY' => clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50),
-          ];
-        }
-      }
+  foreach (getOrganisationPeople()['styrelsen'] ?? [] as $member) {
+    if (!is_array($member)) {
+      continue;
     }
+
+    $name = trim((string) ($member['name'] ?? ''));
+    $role = trim((string) ($member['role'] ?? ''));
+    $term = trim((string) ($member['term'] ?? ''));
+
+    if ($name === '' || $role === '' || $term === '') {
+      continue;
+    }
+
+    $board_members[] = [
+      'role' => $role,
+      'term' => $term,
+      'name' => $name,
+      'image' => trim((string) ($member['image'] ?? '')),
+      'thumbnailOffsetY' => clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50),
+    ];
   }
   $board_regular_members = array_values(array_filter(
     $board_members,

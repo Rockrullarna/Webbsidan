@@ -7,7 +7,7 @@
   $page_contact_name = "Tränare";
   $page_contact_email = "info@rockrullarna.se";
 
-  $trainerCatalogFile = __DIR__ . DIRECTORY_SEPARATOR . 'klubbens-tranare.json';
+  $trainerCatalogFile = __DIR__ . '/../personer/personer.json';
   $trainer_sections = ['Barndans', 'Bugg', 'Fox', 'West Coast Swing'];
   $trainer_meta = [
     'senastUppdaterad' => '2026-09-24',

@@ -6,36 +6,24 @@
   $page_url = "/foreningen/organisation/valberedningen";
   $page_contact_name = "Valberedningen";
   $page_contact_email = "valberedningen@rockrullarna.se";
-  $committeeMembersFile = __DIR__ . DIRECTORY_SEPARATOR . 'medlemmar-valberedningen.json';
   $committee_members = [];
   include_once __DIR__ . '/../../../includes/person-data.php';
 
-  if (is_file($committeeMembersFile)) {
-    $membersContent = @file_get_contents($committeeMembersFile);
-
-    if ($membersContent !== false && $membersContent !== '') {
-      $membersPayload = json_decode($membersContent, true);
-
-      if (is_array($membersPayload)) {
-        foreach ($membersPayload as $member) {
-          if (!is_array($member)) {
-            continue;
-          }
-
-          $name = trim((string) ($member['name'] ?? ''));
-
-          if ($name === '') {
-            continue;
-          }
-
-          $committee_members[] = [
-            'name' => $name,
-            'image' => trim((string) ($member['image'] ?? '')),
-            'thumbnailOffsetY' => clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50),
-          ];
-        }
-      }
+  foreach (getOrganisationPeople()['valberedningen'] ?? [] as $member) {
+    if (!is_array($member)) {
+      continue;
     }
+
+    $name = trim((string) ($member['name'] ?? ''));
+    if ($name === '') {
+      continue;
+    }
+
+    $committee_members[] = [
+      'name' => $name,
+      'image' => trim((string) ($member['image'] ?? '')),
+      'thumbnailOffsetY' => clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50),
+    ];
   }
 
   include_once '../../../includes/header.php'
@@ -95,7 +83,7 @@
             <?php } ?>
           </div>
         <?php } else { ?>
-          <p class="rr-social-feed-status">Valberedningens medlemmar kunde inte läsas in just nu. Uppdatera <a href="/foreningen/organisation/valberedningen/medlemmar-valberedningen.json">medlemmar-valberedningen.json</a> och försök igen.</p>
+          <p class="rr-social-feed-status">Valberedningens medlemmar kunde inte läsas in just nu. Kontrollera <a href="/foreningen/organisation/personer/personer.json">den gemensamma personfilen</a> och försök igen.</p>
         <?php } ?>
         <div class="rr-association-note">
           <p>Har du förslag på personer som vill vara verksamma i styrelsen? Skicka ditt förslag till valberedningen.</p>

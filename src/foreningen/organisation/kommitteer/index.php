@@ -802,13 +802,16 @@
     }
   }
 
+  $sharedPeople = getOrganisationPeople();
   $groups = readPersonJson(__DIR__ . '/roller.json');
+  $groups['UI']['Huvudansvariga'] = $sharedPeople['kommitteer']['huvudansvariga'] ?? [];
+  $groups = array_merge($groups, $sharedPeople['kommitteer'] ?? []);
   setCommitteeUiConfig(is_array($groups['UI'] ?? null) ? $groups['UI'] : []);
   $sections = getCommitteeJsonValue($groups, 'Sektioner', []);
   $danceRoles = getCommitteeJsonValue($groups, 'Danskommitte', []);
 
   $peopleCatalog = [];
-  $board = readPersonJson(__DIR__ . '/../styrelsen/medlemmar-styrelsen.json');
+  $board = $sharedPeople['styrelsen'] ?? [];
   foreach ($board as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {
@@ -818,7 +821,7 @@
       ];
     }
   }
-  $trainers = readPersonJson(__DIR__ . '/../tranare/klubbens-tranare.json');
+  $trainers = $sharedPeople;
   foreach ($trainers['data'] ?? [] as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {

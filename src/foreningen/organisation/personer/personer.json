@@ -9,6 +9,274 @@
       "West Coast Swing"
     ]
   },
+  "valberedningen": [
+    {
+      "name": "Martin Braf",
+      "image": "",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "name": "Anna Gahm ???",
+      "image": "",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "name": "Johan Haglert ???",
+      "image": "",
+      "thumbnailOffsetY": 50
+    }
+  ],
+  "styrelsen": [
+    {
+      "role": "Ordförande",
+      "term": "2 år",
+      "name": "Petra Johansson",
+      "image": "/filer/bilder/webb/personer/petra-johansson.jpg",
+      "thumbnailOffsetY": 40
+    },
+    {
+      "role": "Vice ordförande",
+      "term": "2 år",
+      "name": "Daniel Hjalmarsson",
+      "image": "/filer/bilder/webb/personer/daniel-hjalmarsson.jpg",
+      "thumbnailOffsetY": 40
+    },
+    {
+      "role": "Kassör",
+      "term": "2 år",
+      "name": "Annica Kindborg",
+      "image": "/filer/bilder/webb/personer/annica-kindborg.jpg",
+      "thumbnailOffsetY": 60
+    },
+    {
+      "role": "Sekreterare",
+      "term": "2 år",
+      "name": "Linnea Sohlberg Modin",
+      "image": "/filer/bilder/webb/personer/linnea-sohlberg-modin.jpg",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "role": "Ledamot",
+      "term": "1 år",
+      "name": "Mathias Grundblad",
+      "image": "/filer/bilder/webb/personer/mathias-grundblad.jpg",
+      "thumbnailOffsetY": 20
+    },
+    {
+      "role": "Ledamot",
+      "term": "1 år",
+      "name": "Emil Schyman",
+      "image": "",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "role": "Ledamot",
+      "term": "1 år",
+      "name": "Elin Sörman",
+      "image": "/filer/bilder/webb/personer/elin-sorman.jpg",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "role": "Suppleant",
+      "term": "1 år",
+      "name": "Anette Asplund",
+      "image": "",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "role": "Suppleant",
+      "term": "1 år",
+      "name": "Emma Söderström Arnell",
+      "image": "/filer/bilder/webb/personer/emma-soderstrom-arnell.jpg",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "role": "Suppleant",
+      "term": "1 år",
+      "name": "Henrik Larsson",
+      "image": "",
+      "thumbnailOffsetY": 50
+    },
+    {
+      "role": "Suppleant",
+      "term": "1 år",
+      "name": "Johan Gullberg",
+      "image": "",
+      "thumbnailOffsetY": 50
+    }
+  ],
+  "revisorer": {
+    "Revisor": [],
+    "Revisorersättare": []
+  },
+  "kommitteer": {
+    "huvudansvariga": {
+      "Ekonomikommitté": [
+        "Annica Kindborg"
+      ],
+      "Eventkommitté": [
+        "Emil Schyman"
+      ],
+      "Tränarkommitté": [
+        "Thomas Modin"
+      ],
+      "Teknikommitté": [
+        "Jonas Arvidson"
+      ],
+      "Marknadsföringskommitté": [
+        "Nellie Modin"
+      ],
+      "Kursadministrationskommitté": [],
+      "Tävlingskommitté": [],
+      "Socialdanskommitté": [],
+      "Musikkommitté": []
+    },
+    "Ungdomskommitte": {
+      "Ungdomskommitteansvarig": [
+        "Nellie Modin"
+      ],
+      "Ungdomskommittegrupp": [
+        "Nellie Modin",
+        "Emma Elfström"
+      ]
+    },
+    "Teknikkommitte": {
+      "Teknikkommitteansvarig": [
+        "Jonas Arvidson"
+      ],
+      "Teknikkommittegrupp": [
+        "Jonas Arvidson"
+      ]
+    },
+    "Festkommitte": {
+      "Festkommitteansvarig": [],
+      "Festkommittegrupp": [
+        "Anna Gahm"
+      ]
+    },
+    "Foreningsgemensammaroller": {
+      "Utbildningsansvarig": [],
+      "Bidragsansvarig": [
+        "Andreas Milton"
+      ],
+      "Marknadsforingsansvarig": [
+        "Nellie Modin",
+        "Ylva Carlsson"
+      ],
+      "Lokalansvarig": [
+        "Jonas Arvidson"
+      ],
+      "Dataskyddsombud": [
+        "Jonas Arvidson"
+      ],
+      "Cafeochreceptionsansvarig": [
+        "Anna Gahm"
+      ],
+      "Eventkommitte": [
+        "Emil Schyman"
+      ]
+    },
+    "Sektioner": {
+      "Bugg": {
+        "Danskommitteansvarig": [
+          "Linnea Sohlberg Modin"
+        ],
+        "Danskommitte": [
+          "Linnea Sohlberg Modin",
+          "Thomas Modin",
+          "Nellie Modin"
+        ],
+        "Tranarochutbildningsansvarig": [
+          "Thomas Modin"
+        ],
+        "Kursadministrator": [
+          "Thomas Modin",
+          "Linda-Marie Wahlstedt"
+        ],
+        "Marknadsforingsansvarigsocialamedia": [
+          "Nellie Modin"
+        ],
+        "Tavlingsansvarig": [
+          "Thomas Modin"
+        ],
+        "Socialdansansvarig": [
+          "Thomas Modin"
+        ],
+        "Musikansvarig": []
+      },
+      "Fox": {
+        "Danskommitteansvarig": [
+          "Jens Wiklund"
+        ],
+        "Danskommitte": [
+          "Jens Wiklund",
+          "Camilla Wellsén",
+          "Milla Olsson",
+          "Ulrika Aronsson",
+          "Elin Östlund",
+          "Åsa Nyström"
+        ],
+        "Tranarochutbildningsansvarig": [
+          "Jens Wiklund"
+        ],
+        "Kursadministrator": [
+          "David Säflund",
+          "Jens Wiklund"
+        ],
+        "Marknadsforingsansvarigsocialamedia": [
+          "Jens Wiklund"
+        ],
+        "Tavlingsansvarig": [
+          "Jens Wiklund"
+        ],
+        "Socialdansansvarig": [
+          "Ulrika Aronsson"
+        ],
+        "Musikansvarig": [
+          "Jens Wiklund"
+        ]
+      },
+      "WestCoastSwing": {
+        "Danskommitteansvarig": [
+          "Kalle Burbeck"
+        ],
+        "Danskommitte": [
+          "Kalle Burbeck",
+          "Håkan Viklund",
+          "Elin Reuterwall",
+          "Annette Asplund",
+          "Gunnar Håkansson",
+          "Regina Holmberg",
+          "Alf Hulldin"
+        ],
+        "Tranarochutbildningsansvarig": [
+          "Håkan Viklund",
+          "Elin Reuterwall"
+        ],
+        "Kursadministrator": [
+          "Annette Asplund",
+          "Gunnar Håkansson",
+          "Jonas Arvidson"
+        ],
+        "Marknadsforingsansvarigsocialamedia": [],
+        "Tavlingsansvarig": [
+          "Håkan Viklund",
+          "Elin Reuterwall"
+        ],
+        "Socialdansansvarig": [
+          "Regina Holmberg"
+        ],
+        "Musikansvarig": [
+          "Alf Hulldin"
+        ],
+        "Socialdans": [
+          "Daniel Stephansen",
+          "Alf Hulldin",
+          "Åsa Håkansson"
+        ]
+      }
+    }
+  },
   "data": [
     {
       "id": "jonas-arvidson",
@@ -70,7 +338,7 @@
         }
       ]
     },
-        {
+    {
       "id": "elin-ostlund",
       "name": "Elin Östlund",
       "image": "/filer/bilder/webb/personer/elin-ostlund.jpg",
@@ -117,7 +385,8 @@
           "role": "Tränare"
         }
       ]
-    },{
+    },
+    {
       "id": "jennie-modin",
       "name": "Jennie Modin",
       "image": "/filer/bilder/webb/personer/jennie-modin.jpg",
@@ -128,7 +397,8 @@
           "role": "Tränare"
         }
       ]
-    },{
+    },
+    {
       "id": "linn-carlsson",
       "name": "Linn Carlsson",
       "image": "/filer/bilder/webb/personer/linn-carlsson.jpg",
@@ -522,5 +792,3 @@
     }
   ]
 }
-
-
