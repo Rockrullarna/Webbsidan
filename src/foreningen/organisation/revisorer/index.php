@@ -2,10 +2,12 @@
   $header_title = "Revisorer - Organisation - Föreningen";
   $header_description = "Information om den ideella föreningens valberedning";
 
-  $page_updated = "2026-03-31 22:21";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/foreningen/organisation/revisorer";
   $page_contact_name = "Revisorerna";
   $page_contact_email = "ekonomi@rockrullarna.se";
+
+  $roles = json_decode((string) file_get_contents(__DIR__ . '/../kommitteer/roller.json'), true);
 
   include_once '../../../includes/header.php'
 ?>
@@ -24,10 +26,16 @@
         <aside class="rr-association-card rr-association-card--aside" aria-labelledby="revisorer-kontakt-heading">
           <p class="rr-style-label" aria-hidden="true">Kontakt</p>
           <h2 id="revisorer-kontakt-heading">Nå revisorerna</h2>
-          <ul class="rr-association-list">
-            <li><strong>Ekonomi</strong><br /><a href="mailto:ekonomi@rockrullarna.se" title="Mejla till ekonomi@rockrullarna.se">ekonomi@rockrullarna.se</a></li>
-            <li><strong>Styrelsen</strong><br /><a href="mailto:styrelsen@rockrullarna.se" title="Mejla till styrelsen@rockrullarna.se">styrelsen@rockrullarna.se</a></li>
-          </ul>
+          <div class="rr-association-meta">
+            <a class="rr-association-meta-item rr-association-meta-link" href="mailto:ekonomi@rockrullarna.se" title="Mejla till ekonomi@rockrullarna.se">
+              <strong>Ekonomi</strong>
+              <p>ekonomi@rockrullarna.se</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="mailto:styrelsen@rockrullarna.se" title="Mejla till styrelsen@rockrullarna.se">
+              <strong>Styrelsen</strong>
+              <p>styrelsen@rockrullarna.se</p>
+            </a>
+          </div>
         </aside>
       </section>
 
@@ -41,10 +49,11 @@
           <p>Revisorerna ska även granska att styrelsen följer föreningens stadgar och de beslut som årsmötet fattat.</p>
         </div>
         <ul class="rr-association-inline-list">
-          <li><strong>Revisor (1 år):</strong> Karl-Erik Wallin</li>
-          <li><strong>Revisor (1 år):</strong> Kjell Englund</li>
-          <li><strong>Revisorersättare (1 år):</strong> Jonas Stenström</li>
-          <li><strong>Revisorersättare (1 år):</strong> Maria Carneland</li>
+          <?php foreach (['Revisor', 'Revisorersättare'] as $role) { ?>
+            <?php foreach (($roles['Revisor'][$role] ?? []) as $name) { ?>
+              <li><strong><?php echo htmlspecialchars($role, ENT_QUOTES, 'UTF-8'); ?> (1 år):</strong> <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></li>
+            <?php } ?>
+          <?php } ?>
         </ul>
       </section>
     </div>

@@ -2,30 +2,13 @@
   $header_title = "Styrelsen - Organisation - Föreningen";
   $header_description = "Information om den ideella dansföreningen Rockrullarnas styrelse";
 
-  $page_updated = "2026-09-11 16:58";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/foreningen/organisation/styrelsen";
   $page_contact_name = "Styrelsen";
   $page_contact_email = "styrelsen@rockrullarna.se";
   $boardMembersFile = __DIR__ . DIRECTORY_SEPARATOR . 'medlemmar-styrelsen.json';
   $board_members = [];
-
-  function clampThumbnailOffsetPercent($value): int {
-    if (!is_numeric($value)) {
-      return 50;
-    }
-
-    $number = (int) round((float) $value);
-
-    if ($number < 0) {
-      return 0;
-    }
-
-    if ($number > 100) {
-      return 100;
-    }
-
-    return $number;
-  }
+  include_once __DIR__ . '/../../../includes/person-data.php';
 
   if (is_file($boardMembersFile)) {
     $membersContent = @file_get_contents($boardMembersFile);
@@ -52,7 +35,7 @@
             'term' => $term,
             'name' => $name,
             'image' => trim((string) ($member['image'] ?? '')),
-            'thumbnailOffsetY' => clampThumbnailOffsetPercent($member['thumbnailOffsetY'] ?? 50),
+            'thumbnailOffsetY' => clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50),
           ];
         }
       }
@@ -73,7 +56,6 @@
       <div id="BreadCrumbsDiv">
         <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Styrelsen</span>
       </div>
-
       <section class="rr-association-layout" aria-labelledby="styrelsen-heading">
         <div class="rr-association-card rr-association-card--hero">
           <p class="rr-style-label" aria-hidden="true">Nuvarande mandatperiod</p>
@@ -85,10 +67,10 @@
           <p class="rr-style-label" aria-hidden="true">Kontakt</p>
           <h2 id="styrelsen-kontakt-heading">Nå styrelsen</h2>
           <div class="rr-association-meta">
-            <div class="rr-association-meta-item">
+            <a class="rr-association-meta-item rr-association-meta-link" href="mailto:styrelsen@rockrullarna.se" title="Mejla till styrelsen@rockrullarna.se">
               <strong>Gemensam e-post</strong>
-              <p><a href="mailto:styrelsen@rockrullarna.se" title="Mejla till styrelsen@rockrullarna.se">styrelsen@rockrullarna.se</a></p>
-            </div>
+              <p>styrelsen@rockrullarna.se</p>
+            </a>
           </div>
         </aside>
       </section>
@@ -102,12 +84,12 @@
           <div class="rr-board-grid" aria-label="Ledamöter i kortformat">
             <?php foreach ($board_regular_members as $member) { ?>
               <?php $memberImage = trim((string) ($member['image'] ?? '')); ?>
-              <?php $thumbFocusY = clampThumbnailOffsetPercent($member['thumbnailOffsetY'] ?? 50); ?>
+              <?php $thumbFocusY = clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50); ?>
               <article class="rr-board-card">
                 <div class="rr-board-photo-shell">
                   <?php if ($memberImage !== '') { ?>
                     <img
-                      src="https://rockrullarna.se<?php echo htmlspecialchars($memberImage); ?>"
+                      src="<?php echo htmlspecialchars(productionPersonImageUrl($memberImage)); ?>"
                       alt="Porträtt av <?php echo htmlspecialchars($member['name']); ?>"
                       class="rr-board-photo"
                       style="--rr-thumb-focus-y: center <?php echo $thumbFocusY; ?>%; object-position: center <?php echo $thumbFocusY; ?>%;"
@@ -134,12 +116,12 @@
           <div class="rr-board-grid" aria-label="Suppleanter i kortformat">
             <?php foreach ($board_substitutes as $member) { ?>
               <?php $memberImage = trim((string) ($member['image'] ?? '')); ?>
-              <?php $thumbFocusY = clampThumbnailOffsetPercent($member['thumbnailOffsetY'] ?? 50); ?>
+              <?php $thumbFocusY = clampPersonThumbnailOffset($member['thumbnailOffsetY'] ?? 50); ?>
               <article class="rr-board-card">
                 <div class="rr-board-photo-shell">
                   <?php if ($memberImage !== '') { ?>
                     <img
-                      src="<?php echo htmlspecialchars($memberImage); ?>"
+                      src="<?php echo htmlspecialchars(productionPersonImageUrl($memberImage)); ?>"
                       alt="Porträtt av <?php echo htmlspecialchars($member['name']); ?>"
                       class="rr-board-photo"
                       style="--rr-thumb-focus-y: center <?php echo $thumbFocusY; ?>%; object-position: center <?php echo $thumbFocusY; ?>%;"
@@ -161,6 +143,7 @@
         </div>
       </section>
     </div>
+    <script src="/filer/js/personbilder.js"></script>
 <?php
   include_once '../../../includes/footer.php'
 ?>

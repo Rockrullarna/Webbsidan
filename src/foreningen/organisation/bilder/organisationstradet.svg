@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Rockrullarnas organisationsstruktur</title>
+  <desc id="desc">Styrelsen, valberedningen, danskommittéer och gemensamma stödfunktioner.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#091117"/>
+      <stop offset="1" stop-color="#0d1a22"/>
+    </linearGradient>
+    <linearGradient id="rr-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#23c6ef"/>
+      <stop offset="1" stop-color="#00abd6"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+  <circle cx="1050" cy="85" r="220" fill="#00abd6" opacity="0.035"/>
+  <circle cx="150" cy="650" r="260" fill="#00abd6" opacity="0.025"/>
+
+  <g font-family="Arial, sans-serif">
+    <style>
+      .rr-svg-link { cursor: pointer; }
+      .rr-svg-link rect, .rr-svg-link ellipse { transition: fill 0.15s ease, stroke 0.15s ease; }
+      .rr-svg-link:hover rect, .rr-svg-link:hover ellipse { fill: #123447; stroke: #70dfff; }
+    </style>
+    <a class="rr-svg-link" href="../styrelsen" target="_top" aria-label="Gå till Styrelsen">
+      <rect x="420" y="46" width="360" height="104" rx="52" fill="#101a21" stroke="#00abd6" stroke-width="3" filter="url(#glow)"/>
+      <text x="600" y="109" fill="#00abd6" font-size="34" font-weight="700" text-anchor="middle">Styrelsen</text>
+    </a>
+
+    <a class="rr-svg-link" href="../valberedningen" target="_top" aria-label="Gå till Valberedningen">
+      <rect x="780" y="173" width="300" height="104" rx="52" fill="#101a21" stroke="#00abd6" stroke-width="3" filter="url(#glow)"/>
+      <text x="930" y="236" fill="#00abd6" font-size="30" font-weight="700" text-anchor="middle">Valberedningen</text>
+    </a>
+
+    <a class="rr-svg-link" href="../kommitteer" target="_top" aria-label="Gå till Danskommittéer">
+      <rect x="50" y="405" width="500" height="260" rx="28" fill="#10171d" stroke="#00abd6" stroke-width="2" opacity="0.98"/>
+      <text x="300" y="469" fill="#00abd6" font-size="28" font-weight="700" text-anchor="middle">Danskommittéer</text>
+    </a>
+
+    <a class="rr-svg-link" href="../kommitteer" target="_top" aria-label="Gå till Gemensamma stödfunktioner">
+      <rect x="650" y="405" width="500" height="260" rx="28" fill="#10171d" stroke="#00abd6" stroke-width="2" opacity="0.98"/>
+      <text x="900" y="469" fill="#00abd6" font-size="28" font-weight="700" text-anchor="middle">Gemensamma stödfunktioner</text>
+    </a>
+
+    <g text-anchor="middle" font-weight="700">
+      <a class="rr-svg-link" href="../kommitteer#bugg-kommitte" target="_top">
+        <rect x="96" y="492" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="196" y="531" fill="#00abd6" font-size="23">Bugg</text>
+      </a>
+      <a class="rr-svg-link" href="../kommitteer#fox-kommitte" target="_top">
+        <rect x="304" y="492" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="404" y="531" fill="#00abd6" font-size="23">Fox</text>
+      </a>
+      <a class="rr-svg-link" href="../kommitteer#wcs-kommitte" target="_top">
+        <rect x="96" y="574" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="196" y="613" fill="#00abd6" font-size="23">WCS</text>
+      </a>
+      <a class="rr-svg-link" href="../kommitteer" target="_top">
+        <rect x="304" y="574" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="404" y="613" fill="#00abd6" font-size="23">Ungdom</text>
+      </a>
+
+      <a class="rr-svg-link" href="../kommitteer" target="_top">
+        <rect x="696" y="492" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="796" y="531" fill="#00abd6" font-size="21">Ekonomi</text>
+      </a>
+      <a class="rr-svg-link" href="../kommitteer" target="_top">
+        <rect x="904" y="492" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="1004" y="531" fill="#00abd6" font-size="21">Teknik</text>
+      </a>
+      <a class="rr-svg-link" href="../kommitteer" target="_top">
+        <rect x="696" y="574" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="796" y="613" fill="#00abd6" font-size="21">Fest</text>
+      </a>
+      <a class="rr-svg-link" href="../kommitteer" target="_top">
+        <rect x="904" y="574" width="200" height="62" rx="31" fill="#101a21" stroke="#00abd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="1004" y="613" fill="#00abd6" font-size="17">Dataskyddsombud</text>
+      </a>
+    </g>
+  </g>
+  <g fill="none" stroke="#00abd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M600 150 V225"/>
+    <path d="M600 225 H780"/>
+    <path d="M600 225 V340"/>
+    <path d="M600 340 H300 V405"/>
+    <path d="M600 340 H900 V405"/>
+  </g>
+</svg>

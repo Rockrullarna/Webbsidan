@@ -2,7 +2,7 @@
   $header_title = "Bugg - Kursöversikt - Danskurser";
   $header_description = "Bugg är en vanlig svensk pardans som dansas till musik i fyrafjärdedelstakt i vanligtvis snabbt tempo, 120-180 BPM. Dansen är helt improviserad där föraren har till uppgift att föra följaren i olika snurrar, turer och kombinationer";
 
-  $page_updated = "2026-07-25 20:10";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/danskurser/kursoversikt/bugg";
   $page_contact_name = "Kurser";
   $page_contact_email = "kurser@rockrullarna.se";
@@ -89,13 +89,19 @@
       <section class="rr-courses-links-section" aria-labelledby="bugg-trainers-heading">
         <div class="rr-courses-links-header">
           <div>
-            <p class="rr-style-label" aria-hidden="true">Tränarteamet</p>
-            <h2 id="bugg-trainers-heading">Möt våra <em>buggtränare</em></h2>
+            <p class="rr-style-label" aria-hidden="true">Teamet bakom</p>
+            <h2 id="bugg-trainers-heading">Möt våra ledare inom <em>Bugg</em></h2>
           </div>
         </div>
-        <div class="rr-association-note">
-          <p>Vill du se vilka som tränar, assisterar och hjälper till inom bugg? På tränarsidan hittar du alla personer med bilder och roller.</p>
-          <p><a class="rr-btn-inline" href="/foreningen/organisation/tranare#bugg" title="Se tränare inom bugg">Gå till buggens tränare</a></p>
+        <div class="rr-courses-links-grid">
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#bugg" title="Se tränare inom bugg">
+            <strong>Tränare</strong>
+            <p>Möt buggens tränare och assistenter.</p>
+          </a>
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#bugg-kommitte" title="Se ansvariga i buggkommittén">
+            <strong>Ansvariga i danskommittén</strong>
+            <p>Möt bugg-kommitténs ansvariga personer och roller.</p>
+          </a>
         </div>
       </section>
 

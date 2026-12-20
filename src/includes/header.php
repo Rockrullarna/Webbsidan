@@ -8,7 +8,7 @@
   <!-- Bootstrap Theme switcher --><script src="/filer/js/bootstrap-theme-switcher.js"></script>
   <!-- Bootstrap 5 CDN Links --><link href="/filer/bootstrap-v5.3.8-dist/bootstrap.min.css" rel="stylesheet">
   <!-- Bildfokuserad – Google Fonts --><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/filer/css/rockrullarna-v20261219.css" />
+  <link rel="stylesheet" href="/filer/css/rockrullarna-v20261220.css" />
   <title><?php if (empty($header_title)) {
     echo "Dansklubben Rockrullarna | Välkommen till vår ideella dansförening i Örebro!";
   } else {
@@ -236,14 +236,14 @@
                   <ul class="dropdown-menu shadow collapse rr-submenu-collapse" id="submenu-foreningen-organisation" data-bs-parent="#menu-foreningen">
                     <li><a class="dropdown-item" href="/foreningen/organisation">Vår organisation</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="/foreningen/organisation/strukturen">Strukturen</a></li>
                     <li><a class="dropdown-item" href="/foreningen/organisation/styrelsen">Styrelsen</a></li>
                     <li><a class="dropdown-item" href="/foreningen/organisation/tidigare-styrelser">Tidigare styrelser</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="/foreningen/organisation/valberedningen">Valberedningen</a></li>
                     <li><a class="dropdown-item" href="/foreningen/organisation/revisorer">Revisorer</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="/foreningen/organisation/tranare">Tränare i klubben</a></li>
+                    <li><a class="dropdown-item" href="/foreningen/organisation/kommitteer">Kommittéer</a></li>
+                    <li><a class="dropdown-item" href="/foreningen/organisation/tranare">Tränare och assistenter</a></li>
                   </ul>
                 </li>
                 <li><a class="dropdown-item" href="/foreningen/medlemsrabatter">Medlemsrabatter</a></li>

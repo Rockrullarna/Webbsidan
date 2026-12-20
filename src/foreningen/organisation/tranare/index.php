@@ -2,7 +2,7 @@
   $header_title = "Tränare - Organisation - Föreningen";
   $header_description = "Klubbens tränare, assistenter och hjälpdansare inom Barndans, Bugg, Fox och West Coast Swing";
 
-  $page_updated = "2026-09-24 21:47";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/foreningen/organisation/tranare";
   $page_contact_name = "Tränare";
   $page_contact_email = "info@rockrullarna.se";
@@ -12,24 +12,6 @@
   $trainer_meta = [
     'senastUppdaterad' => '2026-09-24',
     'notes' => '',
-  ];
-  $trainer_section_links = [
-    'Barndans' => '/danskurser/kursoversikt/dans-barn-och-ungdom',
-    'Bugg' => '/danskurser/kursoversikt/bugg',
-    'Fox' => '/danskurser/kursoversikt/fox',
-    'West Coast Swing' => '/danskurser/kursoversikt/west-coast-swing',
-  ];
-  $trainer_section_ids = [
-    'Barndans' => 'barndans',
-    'Bugg' => 'bugg',
-    'Fox' => 'fox',
-    'West Coast Swing' => 'wcs',
-  ];
-  $trainer_section_classes = [
-    'Barndans' => 'rr-trainer-section--barndans',
-    'Bugg' => 'rr-trainer-section--bugg',
-    'Fox' => 'rr-trainer-section--fox',
-    'West Coast Swing' => 'rr-trainer-section--wcs',
   ];
 
   function normalizeTrainerRoleClass(string $role): string {
@@ -117,23 +99,7 @@
     return strcmp((string) ($left['name'] ?? ''), (string) ($right['name'] ?? ''));
   }
 
-  function clampThumbnailOffsetPercent($value): int {
-    if (!is_numeric($value)) {
-      return 50;
-    }
-
-    $number = (int) round((float) $value);
-
-    if ($number < 0) {
-      return 0;
-    }
-
-    if ($number > 100) {
-      return 100;
-    }
-
-    return $number;
-  }
+  include_once __DIR__ . '/../../../includes/person-data.php';
 
   $trainer_people = [];
 
@@ -181,7 +147,7 @@
             }
 
             $image = trim((string) ($person['image'] ?? ''));
-            $thumbnailOffsetY = clampThumbnailOffsetPercent($person['thumbnailOffsetY'] ?? 50);
+            $thumbnailOffsetY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
             $personId = trim((string) ($person['id'] ?? ''));
 
             if ($personId === '') {
@@ -207,6 +173,9 @@
 
                 if ($role === '') {
                   $role = 'Tränare';
+                }
+                if (!in_array($role, ['Huvudtränare', 'Tränare', 'Assistent'], true)) {
+                  continue;
                 }
 
                 $assignments[] = [
@@ -289,18 +258,17 @@
       <div id="BreadCrumbsDiv">
         <a href="../../../">Rockrullarna.se</a> / <a href="../../">Föreningen</a> / <a href="../">Organisation</a> / <span>Tränare</span>
       </div>
-
       <section class="rr-association-layout" aria-labelledby="tranare-heading">
         <div class="rr-association-card rr-association-card--hero">
           <p class="rr-style-label rr-trainer-overline" aria-hidden="true">Klubbens</p>
           <h1 id="tranare-heading">Tränare</h1>
           <p class="rr-association-lead">Här hittar du våra tränare och assistenter inom Dansklubben Rockrullarna, uppdelat efter våra dansstilar Barndans, Bugg, Fox och West Coast Swing.</p>
           <p class="rr-association-lead">Flera av våra ledare bidrar i mer än en danssektion. Därför kan samma person visas med olika roller på flera ställen i sidan.</p>
-
           <nav class="rr-trainer-jump-nav" aria-label="Hoppa till danssektion">
             <?php foreach ($trainer_sections as $sectionName) { ?>
-              <?php if (!empty($trainer_section_ids[$sectionName])) { ?>
-                <a class="rr-trainer-jump-link" href="#<?php echo htmlspecialchars($trainer_section_ids[$sectionName]); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
+              <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
+              <?php if (!empty($sectionMeta['id'])) { ?>
+                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars($sectionMeta['id']); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
               <?php } ?>
             <?php } ?>
           </nav>
@@ -319,22 +287,33 @@
               <span>danssektioner</span>
             </div>
           </div>
-        </div>
 
-        <aside class="rr-association-card rr-association-card--aside" aria-labelledby="tranare-kontakt-heading">
-          <p class="rr-style-label" aria-hidden="true">Kontakt</p>
-          <h2 id="tranare-kontakt-heading">Tränarteamet</h2>
-          <div class="rr-association-meta">
-            <div class="rr-association-meta-item">
+          <div class="rr-association-meta rr-trainer-contact-meta">
+            <a class="rr-association-meta-item rr-association-meta-link" href="mailto:info@rockrullarna.se" title="Mejla till Rockrullarna om träningsfrågor">
               <strong>Kontakt för träningsfrågor</strong>
-              <p><a href="mailto:info@rockrullarna.se" title="Mejla till Rockrullarna">info@rockrullarna.se</a></p>
-            </div>
+              <p>info@rockrullarna.se</p>
+            </a>
             <?php if ($trainer_meta['senastUppdaterad'] !== '') { ?>
               <div class="rr-association-meta-item">
                 <strong>Senast uppdaterad</strong>
                 <p><?php echo htmlspecialchars($trainer_meta['senastUppdaterad']); ?></p>
               </div>
             <?php } ?>
+          </div>
+        </div>
+
+        <aside class="rr-association-card rr-association-card--aside" aria-labelledby="tranare-lankar-heading">
+          <p class="rr-style-label" aria-hidden="true">Fler organisationssidor</p>
+          <h2 id="tranare-lankar-heading">Andra uppdrag</h2>
+          <div class="rr-association-meta">
+            <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer" title="Se kommittéer och ansvarsroller">
+              <strong>Kommittéer</strong>
+              <p>Se kommittéer och ansvarsroller</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/styrelsen" title="Se styrelsen och dess ledamöter">
+              <strong>Styrelsen</strong>
+              <p>Se styrelsen och dess ledamöter</p>
+            </a>
           </div>
         </aside>
       </section>
@@ -349,14 +328,15 @@
         <div class="rr-trainer-sections">
           <?php foreach ($trainer_sections as $sectionName) { ?>
             <?php $sectionCards = $section_members[$sectionName] ?? []; ?>
-            <div id="<?php echo htmlspecialchars($trainer_section_ids[$sectionName] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section <?php echo htmlspecialchars($trainer_section_classes[$sectionName] ?? ''); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
+            <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
+            <div id="<?php echo htmlspecialchars($sectionMeta['id'] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section rr-trainer-section--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
               <div class="rr-trainer-section-header">
                 <h3 id="tranare-sektion-<?php echo md5($sectionName); ?>" class="rr-association-roster-title"><?php echo htmlspecialchars($sectionName); ?></h3>
                 <p class="rr-association-roster-meta"><?php echo count($sectionCards); ?> personer</p>
               </div>
-              <?php if (!empty($trainer_section_links[$sectionName])) { ?>
+              <?php if (!empty($sectionMeta['courseLink'])) { ?>
                 <p class="rr-trainer-section-link-wrap">
-                  <a class="rr-trainer-section-link" href="<?php echo htmlspecialchars($trainer_section_links[$sectionName]); ?>" title="Läs mer om <?php echo htmlspecialchars($sectionName); ?>">Till kursöversikt för <?php echo htmlspecialchars($sectionName); ?></a>
+                  <a class="rr-trainer-section-link" href="<?php echo htmlspecialchars($sectionMeta['courseLink']); ?>" title="Läs mer om <?php echo htmlspecialchars($sectionName); ?>">Till kursöversikt för <?php echo htmlspecialchars($sectionName); ?></a>
                 </p>
               <?php } ?>
 
@@ -364,12 +344,12 @@
                 <div class="rr-trainer-grid" aria-label="<?php echo htmlspecialchars($sectionName); ?> - tränare och assistenter">
                   <?php foreach ($sectionCards as $card) { ?>
                     <?php $memberImage = trim((string) ($card['image'] ?? '')); ?>
-                    <?php $thumbFocusY = clampThumbnailOffsetPercent($card['thumbnailOffsetY'] ?? 50); ?>
+                    <?php $thumbFocusY = clampPersonThumbnailOffset($card['thumbnailOffsetY'] ?? 50); ?>
                     <article class="rr-trainer-card">
                       <div class="rr-trainer-photo-shell">
                         <?php if ($memberImage !== '') { ?>
                           <img
-                            src="https://rockrullarna.se<?php echo htmlspecialchars($memberImage); ?>"
+                            src="<?php echo htmlspecialchars(productionPersonImageUrl($memberImage)); ?>"
                             alt="Porträtt av <?php echo htmlspecialchars($card['name']); ?>"
                             class="rr-trainer-photo"
                             style="--rr-thumb-focus-y: center <?php echo $thumbFocusY; ?>%; object-position: center <?php echo $thumbFocusY; ?>%;"
@@ -397,13 +377,18 @@
                   <?php } ?>
                 </div>
               <?php } else { ?>
-                <p class="rr-social-feed-status">Inga publicerade tränare i denna danssektion ännu.</p>
+                  <div class="rr-trainer-recruitment-status">
+                    <p class="rr-social-feed-status">Vi söker ledare och engagerade personer som vill bidra som tränare eller assistent inom <?php echo htmlspecialchars($sectionName); ?>.</p>
+                    <p><a class="rr-trainer-section-link" href="mailto:info@rockrullarna.se?subject=<?php echo rawurlencode('Intresse för att vara tränare inom ' . $sectionName); ?>" title="Kontakta oss om tränaruppdrag inom <?php echo htmlspecialchars($sectionName); ?>">Kontakta oss om <?php echo htmlspecialchars($sectionName); ?>: info@rockrullarna.se</a></p>
+                  </div>
               <?php } ?>
             </div>
           <?php } ?>
         </div>
       </section>
     </div>
+    <script src="/filer/js/personbilder.js"></script>
+    <script src="/filer/js/till-topp.js"></script>
 <?php
   include_once '../../../includes/footer.php'
 ?>

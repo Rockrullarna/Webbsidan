@@ -2436,6 +2436,26 @@ header {
   margin-bottom: 0.2rem;
 }
 
+.rr-association-meta-link {
+  display: block;
+  color: var(--b-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.rr-association-meta-link p {
+  color: var(--b-link);
+  margin-bottom: 0;
+}
+
+.rr-association-meta-link:hover,
+.rr-association-meta-link:focus-visible {
+  border-color: rgba(0,171,214,0.55);
+  background: linear-gradient(180deg, rgba(0,171,214,0.12), rgba(0,171,214,0.04));
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
 .rr-association-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2537,6 +2557,55 @@ header {
   margin-top: 1.5rem;
 }
 
+.rr-org-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.rr-org-diagram {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--b-border);
+  border-radius: 16px;
+  background: #0b1118;
+}
+
+[data-bs-theme=light] .rr-org-diagram {
+  background: #f7fafc;
+}
+
+.rr-org-diagram--wide {
+  grid-column: 1 / -1;
+}
+
+.rr-org-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b1118;
+}
+
+.rr-org-diagram-object {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  background: #0b1118;
+}
+
+[data-bs-theme=light] .rr-org-diagram-object {
+  background: #f7fafc;
+}
+
+.rr-org-diagram figcaption {
+  padding: 0.75rem 0.9rem;
+  color: var(--b-muted);
+  background: var(--b-surface);
+  border-top: 1px solid var(--b-border);
+  font-size: 0.88rem;
+}
+
 .rr-trainer-page {
   gap: 1.6rem;
 }
@@ -2550,6 +2619,134 @@ header {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin-top: 0.9rem;
+}
+
+.rr-committee-highlights {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.25rem;
+}
+
+.rr-trainer-contact-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.rr-back-to-top {
+  position: fixed;
+  right: 13.25rem;
+  bottom: 1.25rem;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3rem;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid rgba(0,171,214,0.65);
+  border-radius: 999px;
+  background: rgba(11,17,24,0.94);
+  color: #79d4eb;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.2s ease;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.rr-back-to-top > span:first-child {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #00abd6;
+  color: #091117;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.rr-back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.rr-back-to-top:hover,
+.rr-back-to-top:focus-visible {
+  background: #101a21;
+  border-color: #79d4eb;
+  color: #a7e7f7;
+}
+
+@media (max-width: 767px) {
+  .rr-back-to-top {
+    right: 4.75rem;
+    bottom: 0.75rem;
+  }
+}
+
+.rr-committee-toc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--b-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+}
+
+.rr-committee-toc-section {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.rr-committee-toc a {
+  display: block;
+  padding: 0.28rem 0.55rem;
+  border-left: 2px solid transparent;
+  color: var(--b-link);
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.rr-committee-toc a:hover,
+.rr-committee-toc a:focus-visible,
+.rr-committee-toc a:target {
+  background: rgba(0,171,214,0.12);
+  border-left-color: #00abd6;
+  color: var(--b-text);
+}
+
+.rr-committee-toc-kapitel {
+  font-weight: 700;
+  color: var(--b-text) !important;
+}
+
+.rr-committee-toc-avsnitt {
+  padding-left: 1.35rem !important;
+  font-size: 0.9rem;
+}
+
+.rr-committee-toc-card {
+  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 1.25rem);
+}
+
+#danskommittegrupper,
+#gemensammadanskommitteer,
+#foreningsgemensammastodfunktioner {
+  scroll-margin-top: 7.5rem;
+}
+
+.rr-committee-toc-card,
+.rr-committee-role-section,
+.rr-support-function-block,
+.rr-association-roster-block[id] {
+  scroll-margin-top: 7.5rem;
 }
 
 .rr-trainer-jump-nav {
@@ -2573,11 +2770,41 @@ header {
   line-height: 1.1;
 }
 
+.rr-trainer-jump-link--barndans,
+.rr-trainer-jump-link--barndans:visited {
+  border-color: rgba(124,92,255,0.55);
+  background: rgba(124,92,255,0.16);
+  color: #b8aaff;
+}
+
+.rr-trainer-jump-link--bugg,
+.rr-trainer-jump-link--bugg:visited {
+  border-color: rgba(0,171,214,0.58);
+  background: rgba(0,171,214,0.16);
+  color: #5fd8ff;
+}
+
+.rr-trainer-jump-link--fox,
+.rr-trainer-jump-link--fox:visited {
+  border-color: rgba(56,193,114,0.58);
+  background: rgba(56,193,114,0.16);
+  color: #8fe3ae;
+}
+
+.rr-trainer-jump-link--wcs,
+.rr-trainer-jump-link--wcs:visited {
+  border-color: rgba(240,180,41,0.58);
+  background: rgba(240,180,41,0.16);
+  color: #ffd77a;
+}
+
 .rr-trainer-jump-link:hover,
 .rr-trainer-jump-link:focus-visible {
-  background: rgba(0,171,214,0.16);
-  color: var(--b-text);
-  border-color: rgba(0,171,214,0.52);
+  border-color: #00abd6 !important;
+  background: #00abd6 !important;
+  color: #091117 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
 }
 
 .rr-trainer-highlight {
@@ -2679,6 +2906,19 @@ header {
   border-color: rgba(0,171,214,0.5);
 }
 
+.rr-trainer-recruitment-status {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(0,171,214,0.28);
+  border-radius: 14px;
+  background: rgba(0,171,214,0.055);
+}
+
+.rr-trainer-recruitment-status .rr-social-feed-status {
+  margin: 0;
+}
+
 .rr-trainer-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -2740,9 +2980,14 @@ header {
 }
 
 .rr-trainer-role-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 0.35rem;
+  align-items: start;
+}
+
+.rr-trainer-role-list .rr-trainer-role-pill {
+  justify-self: start;
 }
 
 .rr-trainer-role-pill {
@@ -2779,6 +3024,235 @@ header {
   border-color: rgba(255,174,46,0.45);
   color: #ffd28f;
   background: rgba(255,174,46,0.12);
+}
+
+.rr-trainer-role-pill--danskommitte {
+  border-color: rgba(0,171,214,0.48);
+  color: #5fd8ff;
+  background: rgba(0,171,214,0.14);
+}
+
+.rr-trainer-role-pill--danskommitteansvarig {
+  border-color: rgba(255,164,72,0.65);
+  color: #ffc789;
+  background: rgba(255,164,72,0.16);
+}
+
+.rr-trainer-role-pill--socialdansansvarig {
+  border-color: rgba(153,163,255,0.65);
+  color: #c7ceff;
+  background: rgba(153,163,255,0.16);
+}
+
+.rr-trainer-role-pill--tranar-utbildningsansvarig {
+  border-color: rgba(255,218,87,0.65);
+  color: #ffe89b;
+  background: rgba(255,218,87,0.16);
+}
+
+.rr-trainer-role-pill--kursadministrator {
+  border-color: rgba(82,225,180,0.65);
+  color: #96edcf;
+  background: rgba(82,225,180,0.16);
+}
+
+.rr-trainer-role-pill--marknadsforingsansvarig {
+  border-color: rgba(55,197,255,0.65);
+  color: #84dcff;
+  background: rgba(55,197,255,0.16);
+}
+
+.rr-trainer-role-pill--tavlingsansvarig {
+  border-color: rgba(91,112,255,0.65);
+  color: #bbc1ff;
+  background: rgba(91,112,255,0.16);
+}
+
+.rr-trainer-role-pill--tavlingsverksamhet {
+  border-color: rgba(153,163,255,0.58);
+  color: #c7ceff;
+  background: rgba(153,163,255,0.16);
+}
+
+.rr-trainer-role-pill--socialdans {
+  border-color: rgba(212,157,255,0.58);
+  color: #dfc2ff;
+  background: rgba(212,157,255,0.16);
+}
+
+.rr-trainer-role-pill--musikansvarig {
+  border-color: rgba(255,111,169,0.58);
+  color: #ffadd0;
+  background: rgba(255,111,169,0.15);
+}
+
+.rr-trainer-role-pill--musikgrupp {
+  border-color: rgba(225,96,214,0.58);
+  color: #f3b0e9;
+  background: rgba(225,96,214,0.15);
+}
+
+.rr-trainer-role-pill--socialdansgrupp {
+  border-color: rgba(212,157,255,0.58);
+  color: #dfc2ff;
+  background: rgba(212,157,255,0.16);
+}
+
+.rr-trainer-role-pill--committee-other {
+  border-color: rgba(0,171,214,0.48);
+  color: #5fd8ff;
+  background: rgba(0,171,214,0.14);
+}
+
+.rr-trainer-role-pill--lokalansvarig {
+  border-color: rgba(82,225,180,0.55);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-trainer-role-pill--dataskyddsombud {
+  border-color: rgba(212,157,255,0.58);
+  color: #dfc2ff;
+  background: rgba(212,157,255,0.16);
+}
+
+.rr-trainer-role-pill--cafe-receptionsansvarig {
+  border-color: rgba(255,140,77,0.58);
+  color: #ffc0a0;
+  background: rgba(255,140,77,0.16);
+}
+
+.rr-trainer-role-pill--ungdom-kommitteansvarig,
+.rr-trainer-role-pill--ungdom-kommittegrupp {
+  border-color: rgba(82,225,180,0.55);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-trainer-role-pill--teknik-kommitteansvarig,
+.rr-trainer-role-pill--teknik-kommittegrupp {
+  border-color: rgba(55,197,255,0.55);
+  color: #84dcff;
+  background: rgba(55,197,255,0.16);
+}
+
+.rr-trainer-role-pill--fest-kommitteansvarig,
+.rr-trainer-role-pill--fest-kommittegrupp {
+  border-color: rgba(255,149,40,0.55);
+  color: #ffd7a6;
+  background: rgba(255,149,40,0.20);
+}
+
+.rr-dance-role-item--vacant {
+  margin-top: 0.15rem;
+}
+
+.rr-committee-role-section {
+  margin-top: 1.25rem;
+  --trainer-section-accent: linear-gradient(90deg, #00abd6, #23c6ef);
+}
+
+.rr-committee-responsible-pill {
+  border-color: rgba(255,149,40,0.55);
+  color: #ffd7a6;
+  background: rgba(255,149,40,0.20);
+  font-weight: 800;
+}
+
+.rr-committee-section-pill {
+  border-color: rgba(82,225,180,0.55);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-committee-section-pill--bugg {
+  border-color: rgba(0,171,214,0.58);
+  color: #73dcf7;
+  background: rgba(0,171,214,0.16);
+}
+
+.rr-committee-section-pill--fox {
+  border-color: rgba(82,225,180,0.58);
+  color: #96edcf;
+  background: rgba(82,225,180,0.15);
+}
+
+.rr-committee-section-pill--wcs {
+  border-color: rgba(240,180,41,0.58);
+  color: #f7cf73;
+  background: rgba(240,180,41,0.15);
+}
+
+.rr-committee-head-status {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.rr-trainer-role-pill--vacant {
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: rgba(255,105,105,0.72);
+  color: #ffaaaa;
+  background: rgba(255,105,105,0.12);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.rr-dance-role-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.65rem 0 1rem;
+}
+
+.rr-association-roles-section {
+  --trainer-section-accent: linear-gradient(90deg, #00abd6, #23c6ef);
+}
+
+.rr-association-role-overview {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rr-association-role-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.rr-support-function-block {
+  --trainer-section-accent: linear-gradient(90deg, #00abd6, #23c6ef);
+}
+
+.rr-support-role-overview {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rr-support-person-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.rr-dance-role-item {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--b-border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+}
+
+.rr-dance-role-name {
+  color: var(--b-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rr-dance-role-description,
+.rr-dance-section-description {
+  margin: 0.35rem 0 0;
+  color: var(--b-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .rr-trainer-role-pill--coach {
@@ -2838,6 +3312,33 @@ header {
 
 .rr-association-roster-card li + li {
   margin-top: 0.3rem;
+}
+
+.rr-people-role-block {
+  padding: 1rem 0 0.2rem;
+}
+
+.rr-people-role-block + .rr-people-role-block {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--b-border);
+  padding-top: 1.25rem;
+}
+
+.rr-people-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.rr-people-vacant {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  border: 1px dashed var(--b-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: var(--b-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .rr-association-table {
@@ -4056,6 +4557,7 @@ header {
 /* #region Responsiva regler */
 @media (max-width: 991px) {
   .rr-association-layout,
+  .rr-committee-toc,
   .rr-association-link-grid,
   .rr-association-roster-grid {
     grid-template-columns: 1fr;
@@ -4114,7 +4616,27 @@ header {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .rr-people-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .rr-trainer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rr-dance-role-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-association-role-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rr-support-role-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-support-person-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -4134,6 +4656,14 @@ header {
 @media (max-width: 767px) {
   .rr-page-shell {
     padding-bottom: 2rem;
+  }
+
+  .rr-org-diagram-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-org-diagram--wide {
+    grid-column: auto;
   }
 
   .rr-association-page {
@@ -4160,9 +4690,29 @@ header {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .rr-people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .rr-trainer-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
+  }
+
+  .rr-dance-role-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-association-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-support-role-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-support-person-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .rr-trainer-highlights {
@@ -4174,6 +4724,11 @@ header {
     padding-bottom: 0.2rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
+  }
+
+  .rr-trainer-contact-meta {
+    grid-template-columns: 1fr;
+    margin-top: 1.1rem;
   }
 
   .rr-trainer-highlights .rr-trainer-highlight {
@@ -4701,6 +5256,154 @@ header {
   border-color: #8bc95a;
   color: #2d5a11;
   background: #e8f7db;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--danskommitteansvarig {
+  border-color: #d98936;
+  color: #7f3500;
+  background: #ffe9cd;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--tranar-utbildningsansvarig {
+  border-color: #d6ad32;
+  color: #725800;
+  background: #fff3b8;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--kursadministrator {
+  border-color: #42ad76;
+  color: #175b49;
+  background: #daf7e8;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--marknadsforingsansvarig {
+  border-color: #31a8d3;
+  color: #07557d;
+  background: #daf4ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--tavlingsansvarig {
+  border-color: #6971c7;
+  color: #3e4582;
+  background: #e8eaff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--tavlingsverksamhet {
+  border-color: #6971c7;
+  color: #3e4582;
+  background: #e8eaff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--socialdansansvarig {
+  border-color: #6971c7;
+  color: #3e4582;
+  background: #e8eaff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--socialdans {
+  border-color: #9a64cf;
+  color: #59327d;
+  background: #f2e5ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--musikansvarig {
+  border-color: #c95b8a;
+  color: #7a294c;
+  background: #ffe4ef;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--musikgrupp {
+  border-color: #b84da8;
+  color: #702061;
+  background: #fbe2f5;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--socialdansgrupp {
+  border-color: #9a64cf;
+  color: #59327d;
+  background: #f2e5ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--committee-other {
+  border-color: #44a6d6;
+  color: #07557d;
+  background: #dff3ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--lokalansvarig {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--dataskyddsombud {
+  border-color: #9a64cf;
+  color: #59327d;
+  background: #f2e5ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--cafe-receptionsansvarig {
+  border-color: #d96d34;
+  color: #7b3615;
+  background: #ffe7d7;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--ungdom-kommitteansvarig,
+[data-bs-theme=light] .rr-trainer-role-pill--ungdom-kommittegrupp {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--teknik-kommitteansvarig,
+[data-bs-theme=light] .rr-trainer-role-pill--teknik-kommittegrupp {
+  border-color: #31a8d3;
+  color: #07557d;
+  background: #daf4ff;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--fest-kommitteansvarig,
+[data-bs-theme=light] .rr-trainer-role-pill--fest-kommittegrupp {
+  border-color: #d87a2e;
+  color: #7f3500;
+  background: #ffe8d4;
+}
+
+[data-bs-theme=light] .rr-trainer-role-pill--vacant {
+  border: 1.5px dashed #b43b3b;
+  color: #7f1d1d;
+  background: #ffe5e5;
+  font-weight: 800;
+}
+
+[data-bs-theme=light] .rr-committee-responsible-pill {
+  border-color: #d87a2e;
+  color: #7f3500;
+  background: #ffe8d4;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill--bugg {
+  border-color: #259ec2;
+  color: #07557d;
+  background: #dff3ff;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill--fox {
+  border-color: #42ad8d;
+  color: #175b49;
+  background: #daf7ed;
+}
+
+[data-bs-theme=light] .rr-committee-section-pill--wcs {
+  border-color: #c89a24;
+  color: #6f5510;
+  background: #fff2c7;
 }
 
 [data-bs-theme=light] .rr-event-card-title {
