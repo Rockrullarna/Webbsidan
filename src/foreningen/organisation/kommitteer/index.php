@@ -736,8 +736,8 @@
             $economyRoles = $groups[$sourceName]['Ekonomikommitté'] ?? [];
             $economyHead = $commonCommitteeHeadPeople['Ekonomikommitté'] ?? '';
             $economicCommitteeRoles = [
-              'Ekonomikommitté' => is_array($economyRoles) ? $economyRoles : [],
               'Ekonomikommittéansvarig' => $economyHead !== '' ? [$economyHead] : [],
+              'Ekonomikommittégrupp' => is_array($economyRoles) ? $economyRoles : [],
             ];
             showStandaloneCommitteeGroup('Ekonomikommitté', $economicCommitteeRoles, $peopleCatalog);
           ?>

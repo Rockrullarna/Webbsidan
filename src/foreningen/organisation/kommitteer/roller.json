@@ -30,7 +30,9 @@
     "Musikkommitté": [],
     "Huvudansvariga": {
       "Ekonomikommitté": "Annica Kindborg",
-      "Tränarkommitté": "Thomas Modin"
+      "Eventkommitté": "Emil Schyman",
+      "Tränarkommitté": "Thomas Modin",
+      "Marknadsföringskommitté": "Nellie Modin"
     }
   },
   "Sektioner": {
@@ -60,7 +62,7 @@
       "Danskommitté": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson", "Daniel Stephansen", "Åsa Håkansson"],
       "Danskommittéansvarig": ["Kalle Burbeck"],
       "Tränar- och utbildningsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
-      "Kursadministratör": ["Annette Asplund", "Gunnar Håkansson"],
+      "Kursadministratör": ["Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
       "Marknadsföringsansvarig (sociala media)": [],
       "Tävlingsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
       "Socialdansansvarig": ["Regina Holmberg"],
