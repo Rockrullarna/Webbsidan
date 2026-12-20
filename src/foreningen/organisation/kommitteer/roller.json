@@ -1,4 +1,34 @@
 {
+  "UI": {
+    "ExkluderadeRollOrd": ["tränare", "tränar", "assistent", "hjälpdansare"],
+    "Sektioner": {
+      "Barndans": { "id": "barndans-kommitte", "name": "Barndans", "class": "barndans" },
+      "Bugg": { "id": "bugg-kommitte", "name": "Bugg", "class": "bugg" },
+      "Fox": { "id": "fox-kommitte", "name": "Fox", "class": "fox" },
+      "West Coast Swing": { "id": "wcs-kommitte", "name": "West Coast Swing", "class": "wcs" }
+    },
+    "Roller": {
+      "Danskommittéansvarig": { "name": "Danskommittéansvarig", "class": "danskommitteansvarig" },
+      "Danskommitté": { "name": "Danskommitté", "class": "danskommitte" },
+      "Tränar- och utbildningsansvarig": { "name": "Tränar- och utbildningsansvarig", "class": "tranar-utbildningsansvarig" },
+      "Kursadministratör": { "name": "Kursadministratör", "class": "kursadministrator" },
+      "Marknadsföringsansvarig (sociala media)": { "name": "Marknadsföringsansvarig (sociala media)", "class": "marknadsforingsansvarig" },
+      "Tävlingsansvarig": { "name": "Tävlingsansvarig", "class": "tavlingsansvarig" },
+      "Socialdansansvarig": { "name": "Socialdansansvarig", "class": "socialdansansvarig" },
+      "Socialdans": { "name": "Socialdans", "class": "socialdans" },
+      "Socialdansgruppen": { "name": "Socialdansgruppen", "class": "socialdansgrupp" },
+      "Musikansvarig": { "name": "Musikansvarig", "class": "musikansvarig" },
+      "Musikgruppen": { "name": "Musikgruppen", "class": "musikgrupp" },
+      "Ungdomskommittéansvarig": { "name": "Ungdomskommittéansvarig", "class": "ungdom-kommitteansvarig" },
+      "Ungdomskommittégrupp": { "name": "Ungdomskommittégrupp", "class": "ungdom-kommittegrupp" },
+      "Teknikkommittéansvarig": { "name": "Teknikkommittéansvarig", "class": "teknik-kommitteansvarig" },
+      "Teknikkommittégrupp": { "name": "Teknikkommittégrupp", "class": "teknik-kommittegrupp" },
+      "Festkommittéansvarig": { "name": "Festkommittéansvarig", "class": "fest-kommitteansvarig" },
+      "Festkommittégrupp": { "name": "Festkommittégrupp", "class": "fest-kommittegrupp" },
+      "Ekonomikommittéansvarig": { "name": "Ekonomikommittéansvarig", "class": "committee-other" },
+      "Ekonomikommittégrupp": { "name": "Ekonomikommittégrupp", "class": "committee-other" }
+    }
+  },
   "Ungdomskommitté": {
     "Ungdomskommittéansvarig": ["Nellie Modin"],
     "Ungdomskommittégrupp": ["Nellie Modin", "Emma Elfström"]

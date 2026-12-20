@@ -9,10 +9,16 @@
 
   function isCommitteeTrainerRole(string $role): bool {
     $role = mb_strtolower(trim($role), 'UTF-8');
-    return str_contains($role, 'tränare')
-      || str_contains($role, 'tränar')
-      || str_contains($role, 'assistent')
-      || str_contains($role, 'hjälpdansare');
+    $excludedWords = $GLOBALS['committeeUiConfig']['ExkluderadeRollOrd'] ?? [];
+    if (!is_array($excludedWords)) {
+      return false;
+    }
+    foreach ($excludedWords as $excludedWord) {
+      if (str_contains($role, mb_strtolower(trim((string) $excludedWord), 'UTF-8'))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   function getCommitteePersonImageCatalog(array $peopleCatalog, string $name): array {
@@ -50,39 +56,37 @@
     return strcasecmp($left, $right);
   }
 
-  function getCommitteeRoleStyleClass(string $role): string {
-    $roleStyleClasses = [
-      'Danskommittéansvarig' => 'danskommitteansvarig',
-      'Danskommitté' => 'danskommitte',
-      'Tränar- och utbildningsansvarig' => 'tranar-utbildningsansvarig',
-      'Kursadministratör' => 'kursadministrator',
-      'Marknadsföringsansvarig (sociala media)' => 'marknadsforingsansvarig',
-      'Tävlingsansvarig' => 'tavlingsansvarig',
-      'Socialdansansvarig' => 'socialdansansvarig',
-      'Socialdans' => 'socialdans',
-      'Socialdansgrupp' => 'socialdansgrupp',
-      'Socialdansgruppen' => 'socialdansgrupp',
-      'Musikansvarig' => 'musikansvarig',
-      'Musikgrupp' => 'musikgrupp',
-      'Musikgruppen' => 'musikgrupp',
-      'Ungdomskommittéansvarig' => 'ungdom-kommitteansvarig',
-      'Ungdomskommittégrupp' => 'ungdom-kommittegrupp',
-      'Teknikkommittéansvarig' => 'teknik-kommitteansvarig',
-      'Teknikkommittégrupp' => 'teknik-kommittegrupp',
-      'Festkommittéansvarig' => 'fest-kommitteansvarig',
-      'Festkommittégrupp' => 'fest-kommittegrupp',
-      'Musikgruppen' => 'musikgrupp',
-    ];
+  $committeeUiConfig = [];
 
-    return $roleStyleClasses[$role] ?? 'committee-other';
+  function setCommitteeUiConfig(array $config): void {
+    $GLOBALS['committeeUiConfig'] = $config;
+  }
+
+  function getCommitteeRoleMetadata(string $role): array {
+    $roles = $GLOBALS['committeeUiConfig']['Roller'] ?? [];
+    $metadata = is_array($roles[$role] ?? null) ? $roles[$role] : [];
+    return [
+      'name' => (string) ($metadata['name'] ?? $role),
+      'class' => (string) ($metadata['class'] ?? 'committee-other'),
+    ];
+  }
+
+  function getCommitteeRoleStyleClass(string $role): string {
+    return getCommitteeRoleMetadata($role)['class'];
   }
 
   function getCommitteeRoleLabel(string $role): string {
-    $labels = [
-      'Socialdansgrupp' => 'Socialdansgruppen',
-      'Musikgrupp' => 'Musikgruppen',
+    return getCommitteeRoleMetadata($role)['name'];
+  }
+
+  function getCommitteeSectionMetadata(string $sectionName): array {
+    $sections = $GLOBALS['committeeUiConfig']['Sektioner'] ?? [];
+    $metadata = is_array($sections[$sectionName] ?? null) ? $sections[$sectionName] : [];
+    return [
+      'id' => (string) ($metadata['id'] ?? ('danskommitte-' . md5($sectionName))),
+      'name' => (string) ($metadata['name'] ?? $sectionName),
+      'class' => (string) ($metadata['class'] ?? 'committee'),
     ];
-    return $labels[$role] ?? $role;
   }
 
   function showDanceCommitteeGroup(string $sectionName, array $roles, array $peopleCatalog): void {
@@ -159,18 +163,9 @@
     unset($member);
     usort($members, 'compareCommitteePeople');
 
-    $sectionClass = [
-      'Barndans' => 'barndans',
-      'Bugg' => 'bugg',
-      'Fox' => 'fox',
-      'West Coast Swing' => 'wcs',
-    ][$sectionName] ?? 'committee';
-    $sectionId = [
-      'Barndans' => 'barndans-kommitte',
-      'Bugg' => 'bugg-kommitte',
-      'Fox' => 'fox-kommitte',
-      'West Coast Swing' => 'wcs-kommitte',
-    ][$sectionName] ?? 'danskommitte-' . md5($sectionName);
+    $sectionMeta = getCommitteeSectionMetadata($sectionName);
+    $sectionClass = $sectionMeta['class'];
+    $sectionId = $sectionMeta['id'];
 
     echo '<div id="' . htmlspecialchars($sectionId, ENT_QUOTES, 'UTF-8') . '" class="rr-association-roster-block rr-trainer-section rr-trainer-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . ' rr-dance-committee-section rr-dance-committee-section--' . htmlspecialchars($sectionClass, ENT_QUOTES, 'UTF-8') . '" aria-labelledby="' . htmlspecialchars($sectionId . '-heading', ENT_QUOTES, 'UTF-8') . '">';
     echo '<div class="rr-trainer-section-header">';
@@ -622,6 +617,7 @@
   }
 
   $groups = readPersonJson(__DIR__ . '/roller.json');
+  setCommitteeUiConfig(is_array($groups['UI'] ?? null) ? $groups['UI'] : []);
   $sections = $groups['Sektioner'] ?? [];
   $danceRoles = $groups['Danskommitté'] ?? [];
 
