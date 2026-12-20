@@ -9,7 +9,7 @@
 
   function isCommitteeTrainerRole(string $role): bool {
     $role = mb_strtolower(trim($role), 'UTF-8');
-    $excludedWords = $GLOBALS['committeeUiConfig']['ExkluderadeRollOrd'] ?? [];
+    $excludedWords = getCommitteeJsonValue($GLOBALS['committeeUiConfig'], 'ExkluderadeRollOrd', []);
     if (!is_array($excludedWords)) {
       return false;
     }
@@ -56,6 +56,24 @@
     return strcasecmp($left, $right);
   }
 
+  function normalizeCommitteeKey(string $key): string {
+    $key = strtr($key, [
+      'å' => 'a', 'ä' => 'a', 'ö' => 'o', 'é' => 'e',
+      'Å' => 'A', 'Ä' => 'A', 'Ö' => 'O', 'É' => 'E',
+    ]);
+    return preg_replace('/[^A-Za-z0-9]/', '', $key) ?? $key;
+  }
+
+  function getCommitteeJsonValue(array $source, string $key, $default = null) {
+    $normalizedKey = normalizeCommitteeKey($key);
+    foreach ($source as $sourceKey => $value) {
+      if (normalizeCommitteeKey((string) $sourceKey) === $normalizedKey) {
+        return $value;
+      }
+    }
+    return $default;
+  }
+
   $committeeUiConfig = [];
 
   function setCommitteeUiConfig(array $config): void {
@@ -63,8 +81,8 @@
   }
 
   function getCommitteeRoleMetadata(string $role): array {
-    $roles = $GLOBALS['committeeUiConfig']['Roller'] ?? [];
-    $metadata = is_array($roles[$role] ?? null) ? $roles[$role] : [];
+    $roles = getCommitteeJsonValue($GLOBALS['committeeUiConfig'], 'Roller', []);
+    $metadata = getCommitteeJsonValue(is_array($roles) ? $roles : [], $role, []);
     return [
       'name' => (string) ($metadata['name'] ?? $role),
       'class' => (string) ($metadata['class'] ?? 'committee-other'),
@@ -81,8 +99,8 @@
   }
 
   function getCommitteeSectionMetadata(string $sectionName): array {
-    $sections = $GLOBALS['committeeUiConfig']['Sektioner'] ?? [];
-    $metadata = is_array($sections[$sectionName] ?? null) ? $sections[$sectionName] : [];
+    $sections = getCommitteeJsonValue($GLOBALS['committeeUiConfig'], 'Sektioner', []);
+    $metadata = getCommitteeJsonValue(is_array($sections) ? $sections : [], $sectionName, []);
     return [
       'id' => (string) ($metadata['id'] ?? ('danskommitte-' . md5($sectionName))),
       'name' => (string) ($metadata['name'] ?? $sectionName),
@@ -91,15 +109,15 @@
   }
 
   function getCommitteeMainGroupDescription(string $groupName): string {
-    $groups = $GLOBALS['committeeUiConfig']['Huvudgrupper'] ?? [];
-    $metadata = is_array($groups[$groupName] ?? null) ? $groups[$groupName] : [];
+    $groups = getCommitteeJsonValue($GLOBALS['committeeUiConfig'], 'Huvudgrupper', []);
+    $metadata = getCommitteeJsonValue(is_array($groups) ? $groups : [], $groupName, []);
     return trim((string) ($metadata['description'] ?? ''));
   }
 
   function showDanceCommitteeGroup(string $sectionName, array $roles, array $peopleCatalog): void {
     $membersByName = [];
 
-    foreach (($roles['Danskommittéansvarig'] ?? []) as $name) {
+    foreach (getCommitteeJsonValue($roles, 'Danskommitteansvarig', []) as $name) {
       $name = trim((string) $name);
       if ($name !== '') {
         $membersByName[$name] = [
@@ -109,7 +127,7 @@
       }
     }
 
-    foreach (($roles['Socialdansansvarig'] ?? []) as $name) {
+    foreach (getCommitteeJsonValue($roles, 'Socialdansansvarig', []) as $name) {
       $name = trim((string) $name);
       if ($name === '') {
         continue;
@@ -121,7 +139,7 @@
       $membersByName[$name]['roles'][] = 'Socialdansansvarig';
     }
 
-    foreach (($roles['Socialdans'] ?? []) as $name) {
+    foreach (getCommitteeJsonValue($roles, 'Socialdans', []) as $name) {
       $name = trim((string) $name);
       if ($name === '') {
         continue;
@@ -132,7 +150,7 @@
       $membersByName[$name]['roles'][] = 'Socialdansgruppen';
     }
 
-    foreach (($roles['Danskommitté'] ?? []) as $name) {
+    foreach (getCommitteeJsonValue($roles, 'Danskommitte', []) as $name) {
       $name = trim((string) $name);
       if ($name === '') {
         continue;
@@ -144,7 +162,8 @@
     }
 
     foreach ($roles as $role => $names) {
-      if (!is_array($names) || in_array($role, ['Danskommitté', 'Danskommittéansvarig', 'Socialdansansvarig', 'Socialdans'], true)) {
+      $normalizedRole = normalizeCommitteeKey((string) $role);
+      if (!is_array($names) || in_array($normalizedRole, ['Danskommitte', 'Danskommitteansvarig', 'Socialdansansvarig', 'Socialdans'], true)) {
         continue;
       }
       if (isCommitteeTrainerRole((string) $role)) {
@@ -184,7 +203,7 @@
     }
 
     echo '<div class="rr-dance-role-overview" aria-label="Sektionsroller för ' . htmlspecialchars($sectionName, ENT_QUOTES, 'UTF-8') . '">';
-    $overviewRoles = $GLOBALS['committeeUiConfig']['DanskommittéRollOrdning'] ?? [];
+    $overviewRoles = getCommitteeJsonValue($GLOBALS['committeeUiConfig'], 'DanskommitteRollOrdning', []);
     if (!is_array($overviewRoles)) {
       $overviewRoles = [];
     }
@@ -192,7 +211,7 @@
       if ($role === 'Socialdansgruppen') {
         $names = [];
         foreach (['Socialdansansvarig', 'Socialdans'] as $socialRole) {
-          foreach (is_array($roles[$socialRole] ?? null) ? $roles[$socialRole] : [] as $name) {
+          foreach (getCommitteeJsonValue($roles, $socialRole, []) as $name) {
             $name = trim((string) $name);
             if ($name !== '' && !in_array($name, $names, true)) {
               $names[] = $name;
@@ -201,12 +220,12 @@
         }
       } elseif ($role === 'Musikgruppen') {
         $names = array_values(array_filter(
-          is_array($roles['Musikgruppen'] ?? null) ? $roles['Musikgruppen'] : [],
+          getCommitteeJsonValue($roles, 'Musikgruppen', []),
           static fn($name) => is_string($name) && trim($name) !== ''
         ));
       } else {
         $names = array_values(array_filter(
-          is_array($roles[$role] ?? null) ? $roles[$role] : [],
+          getCommitteeJsonValue($roles, $role, []),
           static fn($name) => is_string($name) && trim($name) !== ''
         ));
       }
@@ -451,18 +470,19 @@
     }
     echo '<div class="rr-trainer-sections rr-dance-committee-sections">';
 
-    showSupportFunctionBlock('Ansvariga roller', $groups['Föreningsgemensamma roller'] ?? [], $peopleCatalog);
+    showSupportFunctionBlock('Ansvariga roller', getCommitteeJsonValue($groups, 'Foreningsgemensammaroller', []), $peopleCatalog);
 
-    $economyRoles = $groups['Övriga kommittéer']['Ekonomikommitté'] ?? [];
-    $economyHead = $commonCommitteeHeadPeople['Ekonomikommitté'] ?? '';
+    $otherCommittees = getCommitteeJsonValue($groups, 'Ovrigakommitteer', []);
+    $economyRoles = getCommitteeJsonValue(is_array($otherCommittees) ? $otherCommittees : [], 'Ekonomikommitte', []);
+    $economyHead = getCommitteeJsonValue($commonCommitteeHeadPeople, 'Ekonomikommitte', '');
     showSupportFunctionBlock('Ekonomikommitté', [
       'Ekonomikommittéansvarig' => $economyHead !== '' ? [$economyHead] : [],
       'Ekonomikommittégrupp' => is_array($economyRoles) ? $economyRoles : [],
     ], $peopleCatalog);
 
-    showSupportFunctionBlock('Ungdomskommitté', $groups['Ungdomskommitté'] ?? [], $peopleCatalog);
-    showSupportFunctionBlock('Festkommitté', $groups['Festkommitté'] ?? [], $peopleCatalog);
-    showSupportFunctionBlock('Teknikkommitté', $groups['Teknikkommitté'] ?? [], $peopleCatalog);
+    showSupportFunctionBlock('Ungdomskommitté', getCommitteeJsonValue($groups, 'Ungdomskommitte', []), $peopleCatalog);
+    showSupportFunctionBlock('Festkommitté', getCommitteeJsonValue($groups, 'Festkommitte', []), $peopleCatalog);
+    showSupportFunctionBlock('Teknikkommitté', getCommitteeJsonValue($groups, 'Teknikommitte', []), $peopleCatalog);
 
     echo '</div>';
     echo '</section>';
@@ -563,7 +583,8 @@
       if ($danceRoleKey !== '') {
         $syncedNames = [];
         foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) {
-          foreach (is_array($danceSections[$sectionName][$danceRoleKey] ?? null) ? $danceSections[$sectionName][$danceRoleKey] : [] as $name) {
+          $sectionRoles = getCommitteeJsonValue($danceSections, $sectionName, []);
+          foreach (getCommitteeJsonValue(is_array($sectionRoles) ? $sectionRoles : [], $danceRoleKey, []) as $name) {
             $name = trim((string) $name);
             if ($name !== '' && !in_array($name, $syncedNames, true)) {
               $syncedNames[] = $name;
@@ -589,9 +610,8 @@
       $roleSectionNames = [];
       if ($danceRoleKey !== '') {
         foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) {
-          $sectionNames = is_array($danceSections[$sectionName][$danceRoleKey] ?? null)
-            ? $danceSections[$sectionName][$danceRoleKey]
-            : [];
+          $sectionRoles = getCommitteeJsonValue($danceSections, $sectionName, []);
+          $sectionNames = getCommitteeJsonValue(is_array($sectionRoles) ? $sectionRoles : [], $danceRoleKey, []);
           foreach ($sectionNames as $sectionNamePerson) {
             $sectionNamePerson = trim((string) $sectionNamePerson);
             if ($sectionNamePerson !== '') {
@@ -732,8 +752,8 @@
 
   $groups = readPersonJson(__DIR__ . '/roller.json');
   setCommitteeUiConfig(is_array($groups['UI'] ?? null) ? $groups['UI'] : []);
-  $sections = $groups['Sektioner'] ?? [];
-  $danceRoles = $groups['Danskommitté'] ?? [];
+  $sections = getCommitteeJsonValue($groups, 'Sektioner', []);
+  $danceRoles = getCommitteeJsonValue($groups, 'Danskommitte', []);
 
   $peopleCatalog = [];
   $board = readPersonJson(__DIR__ . '/../styrelsen/medlemmar-styrelsen.json');
@@ -776,7 +796,8 @@
     }
   }
 
-  $commonCommitteeHeadPeople = $groups['Övriga kommittéer']['Huvudansvariga'] ?? [];
+  $otherCommittees = getCommitteeJsonValue($groups, 'Ovrigakommitteer', []);
+  $commonCommitteeHeadPeople = getCommitteeJsonValue(is_array($otherCommittees) ? $otherCommittees : [], 'Huvudansvariga', []);
   if (!is_array($commonCommitteeHeadPeople)) {
     $commonCommitteeHeadPeople = [];
   }
@@ -819,7 +840,7 @@
         <?php } ?>
         <div class="rr-trainer-sections rr-dance-committee-sections">
           <?php foreach (['Bugg', 'Fox', 'West Coast Swing'] as $sectionName) { ?>
-            <?php showDanceCommitteeGroup($sectionName, $sections[$sectionName] ?? $danceRoles, $peopleCatalog); ?>
+            <?php showDanceCommitteeGroup($sectionName, getCommitteeJsonValue($sections, $sectionName, $danceRoles), $peopleCatalog); ?>
           <?php } ?>
         </div>
       </section>
@@ -827,12 +848,17 @@
       <?php foreach ([
         'Gemensamma danskommittéer' => 'Övriga kommittéer',
       ] as $displayName => $sourceName) { ?>
-        <?php if (!isset($groups[$sourceName]) || !is_array($groups[$sourceName])) continue; ?>
+        <?php $sourceGroup = getCommitteeJsonValue($groups, $sourceName, null); ?>
+        <?php if (!is_array($sourceGroup)) continue; ?>
         <?php if ($displayName === 'Gemensamma danskommittéer') { ?>
           <?php
-            $commonCommitteeRoles = $groups[$sourceName];
-            unset($commonCommitteeRoles['Ekonomikommitté']);
-            unset($commonCommitteeRoles['Huvudansvariga']);
+            $commonCommitteeRoles = $sourceGroup;
+            foreach (array_keys($commonCommitteeRoles) as $commonRoleKey) {
+              $normalizedCommonRoleKey = normalizeCommitteeKey((string) $commonRoleKey);
+              if (in_array($normalizedCommonRoleKey, ['Ekonomikommitte', 'Huvudansvariga'], true)) {
+                unset($commonCommitteeRoles[$commonRoleKey]);
+              }
+            }
             $mainGroupDescription = getCommitteeMainGroupDescription('Gemensamma danskommittéer');
             echo '<section class="rr-association-card rr-association-card--section">';
             echo '<p class="rr-style-label" aria-hidden="true">Gemensamma uppdrag</p>';

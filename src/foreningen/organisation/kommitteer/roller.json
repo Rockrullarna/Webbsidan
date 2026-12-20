@@ -1,19 +1,30 @@
 {
   "UI": {
     "Huvudgrupper": {
-      "Danskommittégrupper": { "description": "Ansvariga personer för våra danssektioner." },
-      "Gemensamma danskommittéer": { "description": "Sammansättningar av personer från olika danskommittéerna med samma roll inom föreningens danssektioner." },
-      "Föreningsgemensamma stödfunktioner": { "description": "Personer som ansvarar för föreningens gemensamma stödfunktioner." }
+      "Danskommittegrupper": {
+        "description": "Ansvariga personer för våra danssektioner: Bugg, Fox, West Coast Swing."
+      },
+      "Gemensammadanskommitteer": {
+        "description": "Sammansättningar av personer från olika danskommittéerna med samma roll inom föreningens danssektioner."
+      },
+      "Foreningsgemensammastodfunktioner": {
+        "description": "Personer som ansvarar för föreningens gemensamma stödfunktioner."
+      }
     },
-    "ExkluderadeRollOrd": ["tränare", "tränar", "assistent", "hjälpdansare"],
-    "Föreningsgemensamma stödfunktioner": [
+    "ExkluderadeRollOrd": [
+      "tränare",
+      "tränar",
+      "assistent",
+      "hjälpdansare"
+    ],
+    "Foreningsgemensammastodfunktioner": [
       "Ansvariga roller",
       "Ekonomikommitté",
       "Ungdomskommitté",
       "Festkommitté",
       "Teknikkommitté"
     ],
-    "DanskommittéRollOrdning": [
+    "DanskommitteRollOrdning": [
       "Danskommittéansvarig",
       "Tränar- och utbildningsansvarig",
       "Kursadministratör",
@@ -25,99 +36,195 @@
       "Musikgruppen"
     ],
     "Sektioner": {
-      "Barndans": { "id": "barndans-kommitte", "name": "Barndans", "class": "barndans", "description": "" },
-      "Bugg": { "id": "bugg-kommitte", "name": "Bugg", "class": "bugg", "description": "" },
-      "Fox": { "id": "fox-kommitte", "name": "Fox", "class": "fox", "description": "" },
-      "West Coast Swing": { "id": "wcs-kommitte", "name": "West Coast Swing", "class": "wcs", "description": "" }
+      "Barndans": {
+        "id": "barndans-kommitte",
+        "name": "Barndans",
+        "class": "barndans",
+        "description": ""
+      },
+      "Bugg": {
+        "id": "bugg-kommitte",
+        "name": "Bugg",
+        "class": "bugg",
+        "description": ""
+      },
+      "Fox": {
+        "id": "fox-kommitte",
+        "name": "Fox",
+        "class": "fox",
+        "description": ""
+      },
+      "WestCoastSwing": {
+        "id": "wcs-kommitte",
+        "name": "West Coast Swing",
+        "class": "wcs",
+        "description": ""
+      }
     },
     "Roller": {
-      "Danskommittéansvarig": { "name": "Danskommittéansvarig", "class": "danskommitteansvarig", "description": "" },
-      "Danskommitté": { "name": "Danskommitté", "class": "danskommitte" },
-      "Tränar- och utbildningsansvarig": { "name": "Tränar- och utbildningsansvarig", "class": "tranar-utbildningsansvarig" },
-      "Kursadministratör": { "name": "Kursadministratör", "class": "kursadministrator" },
-      "Marknadsföringsansvarig (sociala media)": { "name": "Marknadsföringsansvarig (sociala media)", "class": "marknadsforingsansvarig" },
-      "Tävlingsansvarig": { "name": "Tävlingsansvarig", "class": "tavlingsansvarig" },
-      "Socialdansansvarig": { "name": "Socialdansansvarig", "class": "socialdansansvarig" },
-      "Socialdans": { "name": "Socialdans", "class": "socialdans" },
-      "Socialdansgruppen": { "name": "Socialdansgruppen", "class": "socialdansgrupp" },
-      "Musikansvarig": { "name": "Musikansvarig", "class": "musikansvarig" },
-      "Musikgruppen": { "name": "Musikgruppen", "class": "musikgrupp" },
-      "Ungdomskommittéansvarig": { "name": "Ungdomskommittéansvarig", "class": "ungdom-kommitteansvarig" },
-      "Ungdomskommittégrupp": { "name": "Ungdomskommittégrupp", "class": "ungdom-kommittegrupp" },
-      "Teknikkommittéansvarig": { "name": "Teknikkommittéansvarig", "class": "teknik-kommitteansvarig" },
-      "Teknikkommittégrupp": { "name": "Teknikkommittégrupp", "class": "teknik-kommittegrupp" },
-      "Festkommittéansvarig": { "name": "Festkommittéansvarig", "class": "fest-kommitteansvarig" },
-      "Festkommittégrupp": { "name": "Festkommittégrupp", "class": "fest-kommittegrupp" },
-      "Ekonomikommittéansvarig": { "name": "Ekonomikommittéansvarig", "class": "committee-other" },
-      "Ekonomikommittégrupp": { "name": "Ekonomikommittégrupp", "class": "committee-other" }
+      "Danskommitteansvarig": {
+        "name": "Danskommittéansvarig",
+        "class": "danskommitteansvarig",
+        "description": ""
+      },
+      "Danskommitte": {
+        "name": "Danskommitté",
+        "class": "danskommitte",
+        "description": ""
+      },
+      "Tranarochutbildningsansvarig": {
+        "name": "Tränar- och utbildningsansvarig",
+        "class": "tranar-utbildningsansvarig",
+        "description": ""
+      },
+      "Kursadministrator": {
+        "name": "Kursadministratör",
+        "class": "kursadministrator",
+        "description": ""
+      },
+      "Marknadsforingsansvarigsocialamedia": {
+        "name": "Marknadsföringsansvarig (sociala media)",
+        "class": "marknadsforingsansvarig",
+        "description": ""
+      },
+      "Tavlingsansvarig": {
+        "name": "Tävlingsansvarig",
+        "class": "tavlingsansvarig",
+        "description": ""
+      },
+      "Socialdansansvarig": {
+        "name": "Socialdansansvarig",
+        "class": "socialdansansvarig",
+        "description": ""
+      },
+      "Socialdans": {
+        "name": "Socialdans",
+        "class": "socialdans",
+        "description": ""
+      },
+      "Socialdansgruppen": {
+        "name": "Socialdansgruppen",
+        "class": "socialdansgrupp",
+        "description": ""
+      },
+      "Musikansvarig": {
+        "name": "Musikansvarig",
+        "class": "musikansvarig",
+        "description": ""
+      },
+      "Musikgruppen": {
+        "name": "Musikgruppen",
+        "class": "musikgrupp",
+        "description": ""
+      },
+      "Ungdomskommitteansvarig": {
+        "name": "Ungdomskommittéansvarig",
+        "class": "ungdom-kommitteansvarig",
+        "description": ""
+      },
+      "Ungdomskommittegrupp": {
+        "name": "Ungdomskommittégrupp",
+        "class": "ungdom-kommittegrupp",
+        "description": ""
+      },
+      "Teknikkommitteansvarig": {
+        "name": "Teknikkommittéansvarig",
+        "class": "teknik-kommitteansvarig",
+        "description": ""
+      },
+      "Teknikkommittegrupp": {
+        "name": "Teknikkommittégrupp",
+        "class": "teknik-kommittegrupp",
+        "description": ""
+      },
+      "Festkommitteansvarig": {
+        "name": "Festkommittéansvarig",
+        "class": "fest-kommitteansvarig",
+        "description": ""
+      },
+      "Festkommittegrupp": {
+        "name": "Festkommittégrupp",
+        "class": "fest-kommittegrupp",
+        "description": ""
+      },
+      "Ekonomikommitteansvarig": {
+        "name": "Ekonomikommittéansvarig",
+        "class": "committee-other",
+        "description": ""
+      },
+      "Ekonomikommittegrupp": {
+        "name": "Ekonomikommittégrupp",
+        "class": "committee-other",
+        "description": ""
+      }
     }
   },
-  "Ungdomskommitté": {
-    "Ungdomskommittéansvarig": ["Nellie Modin"],
-    "Ungdomskommittégrupp": ["Nellie Modin", "Emma Elfström"]
+  "Ungdomskommitte": {
+    "Ungdomskommitteansvarig": ["Nellie Modin"],
+    "Ungdomskommittegrupp": ["Nellie Modin", "Emma Elfström"]
   },
-  "Teknikkommitté": {
-    "Teknikkommittéansvarig": ["Jonas Arvidson"],
-    "Teknikkommittégrupp": ["Jonas Arvidson"]
+  "Teknikkommitte": {
+    "Teknikkommitteansvarig": ["Jonas Arvidson"],
+    "Teknikkommittegrupp": ["Jonas Arvidson"]
   },
-  "Festkommitté": {
-    "Festkommittéansvarig": [],
-    "Festkommittégrupp": ["Anna Gahm"]
+  "Festkommitte": {
+    "Festkommitteansvarig": [],
+    "Festkommittegrupp": ["Anna Gahm"]
   },
-  "Föreningsgemensamma roller": {
+  "Foreningsgemensammaroller": {
     "Utbildningsansvarig": [],
     "Bidragsansvarig": ["Andreas Milton"],
-    "Marknadsföringsansvarig": ["Nellie Modin", "Ylva Carlsson"],
+    "Marknadsforingsansvarig": ["Nellie Modin", "Ylva Carlsson"],
     "Lokalansvarig": ["Jonas Arvidson"],
     "Dataskyddsombud": ["Jonas Arvidson"],
-    "Café och receptionsansvarig": ["Anna Gahm"]
+    "Cafeochreceptionsansvarig": ["Anna Gahm"]
   },
-  "Övriga kommittéer": {
-    "Ekonomikommitté": ["Annica Kindborg", "Jonas Arvidson"],
-    "Eventkommitté": ["Emil Schyman"],
-    "Tävlingskommitté": ["Thomas Modin", "Jens Wiklund", "Håkan Viklund", "Elin Reuterwall"],
-    "Marknadsföringskommitté": ["Nellie Modin", "Ylva Carlsson"],
-    "Kursadministrationskommitté": ["Thomas Modin", "Linda-Marie Wahlstedt", "David Säflund", "Jens Wiklund", "Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
-    "Tränarkommitté": [],
-    "Socialdanskommitté": [],
-    "Musikkommitté": [],
+  "Ovrigakommitteer": {
+    "Ekonomikommitte": ["Annica Kindborg", "Jonas Arvidson"],
+    "Eventkommitte": ["Emil Schyman"],
+    "Tavlingskommitte": ["Thomas Modin", "Jens Wiklund", "Håkan Viklund", "Elin Reuterwall"],
+    "Marknadsforingskommitte": ["Nellie Modin", "Ylva Carlsson"],
+    "Kursadministrationskommitte": ["Thomas Modin", "Linda-Marie Wahlstedt", "David Säflund", "Jens Wiklund", "Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
+    "Tranarkommitte": [],
+    "Socialdanskommitte": [],
+    "Musikkommitte": [],
     "Huvudansvariga": {
-      "Ekonomikommitté": "Annica Kindborg",
-      "Eventkommitté": "Emil Schyman",
-      "Tränarkommitté": "Thomas Modin",
-      "Marknadsföringskommitté": "Nellie Modin"
+      "Ekonomikommitte": ["Annica Kindborg"],
+      "Eventkommitte": ["Emil Schyman"],
+      "Tranarkommitte": ["Thomas Modin"],
+      "Marknadsforingskommitte": ["Nellie Modin"]
     }
   },
   "Sektioner": {
     "Bugg": {
-      "Danskommitté": ["Linnea Sohlberg Modin", "Thomas Modin", "Nellie Modin"],
-      "Danskommittéansvarig": ["Linnea Sohlberg Modin"],
-      "Tränar- och utbildningsansvarig": ["Thomas Modin"],
-      "Kursadministratör": ["Thomas Modin", "Linda-Marie Wahlstedt"],
-      "Marknadsföringsansvarig (sociala media)": ["Nellie Modin"],
-      "Tävlingsansvarig": ["Thomas Modin"],
+      "Danskommitte": ["Linnea Sohlberg Modin", "Thomas Modin", "Nellie Modin"],
+      "Danskommitteansvarig": ["Linnea Sohlberg Modin"],
+      "Tranarochutbildningsansvarig": ["Thomas Modin"],
+      "Kursadministrator": ["Thomas Modin", "Linda-Marie Wahlstedt"],
+      "Marknadsforingsansvarigsocialamedia": ["Nellie Modin"],
+      "Tavlingsansvarig": ["Thomas Modin"],
       "Socialdansansvarig": ["Thomas Modin"],
       "Musikansvarig": [],
       "Musikgruppen": []
     },
     "Fox": {
-      "Danskommitté": ["Jens Wiklund", "Camilla Wellsén", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Åsa Nyström"],
-      "Danskommittéansvarig": ["Jens Wiklund"],
-      "Tränar- och utbildningsansvarig": ["Jens Wiklund"],
-      "Kursadministratör": ["David Säflund", "Jens Wiklund"],
-      "Marknadsföringsansvarig (sociala media)": ["Jens Wiklund"],
-      "Tävlingsansvarig": ["Jens Wiklund"],
+      "Danskommitte": ["Jens Wiklund", "Camilla Wellsén", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Åsa Nyström"],
+      "Danskommitteansvarig": ["Jens Wiklund"],
+      "Tranarochutbildningsansvarig": ["Jens Wiklund"],
+      "Kursadministrator": ["David Säflund", "Jens Wiklund"],
+      "Marknadsforingsansvarigsocialamedia": ["Jens Wiklund"],
+      "Tavlingsansvarig": ["Jens Wiklund"],
       "Socialdansansvarig": ["Ulrika Aronsson"],
       "Musikansvarig": ["Jens Wiklund"],
       "Musikgruppen": []
     },
-    "West Coast Swing": {
-      "Danskommitté": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson", "Daniel Stephansen", "Åsa Håkansson"],
-      "Danskommittéansvarig": ["Kalle Burbeck"],
-      "Tränar- och utbildningsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
-      "Kursadministratör": ["Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
-      "Marknadsföringsansvarig (sociala media)": [],
-      "Tävlingsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
+    "WestCoastSwing": {
+      "Danskommitte": ["Kalle Burbeck", "Håkan Viklund", "Elin Reuterwall", "Annette Asplund", "Gunnar Håkansson", "Regina Holmberg", "Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson", "Daniel Stephansen", "Åsa Håkansson"],
+      "Danskommitteansvarig": ["Kalle Burbeck"],
+      "Tranarochutbildningsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
+      "Kursadministrator": ["Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
+      "Marknadsforingsansvarigsocialamedia": [],
+      "Tavlingsansvarig": ["Håkan Viklund", "Elin Reuterwall"],
       "Socialdansansvarig": ["Regina Holmberg"],
       "Musikansvarig": ["Alf Hulldin"],
       "Musikgruppen": ["Alf Hulldin", "Anna Vellet", "Johan Haglert", "Elvira Jonsson"],
