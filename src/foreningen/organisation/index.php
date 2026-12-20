@@ -31,11 +31,28 @@
         <aside class="rr-association-card rr-association-card--aside" aria-labelledby="organisation-snabblankar-heading">
           <p class="rr-style-label" aria-hidden="true">Utforska</p>
           <h2 id="organisation-snabblankar-heading">Viktiga delar</h2>
-          <ul class="rr-association-list">
-            <li><strong>Styrelsen</strong><br /><a href="./styrelsen" title="Styrelsen">Nuvarande styrelse</a></li>
-            <li><strong>Valberedning och revisorer</strong><br /><a href="./valberedningen" title="Valberedningen">Valberedningen</a> och <a href="./revisorer" title="Revisorer">revisorer</a></li>
-            <li><strong>Kommittéer</strong><br /><a href="./kommitteer" title="Kommittéer">Se kommittéer och ansvariga personer</a></li>
-          </ul>
+          <div class="rr-association-meta">
+            <a class="rr-association-meta-item rr-association-meta-link" href="./styrelsen" title="Nuvarande styrelse">
+              <strong>Styrelsen</strong>
+              <p>Nuvarande styrelse</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="./valberedningen" title="Valberedningen">
+              <strong>Valberedningen</strong>
+              <p>Valberedningens arbete och medlemmar</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="./revisorer" title="Revisorer">
+              <strong>Revisorer</strong>
+              <p>Revisorernas uppdrag och kontakt</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="./kommitteer" title="Kommittéer">
+              <strong>Kommittéer</strong>
+              <p>Se kommittéer och ansvariga personer</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="./tranare" title="Tränare och assistenter">
+              <strong>Tränare</strong>
+              <p>Tränare och assistenter per dansstil</p>
+            </a>
+          </div>
         </aside>
       </section>
 

@@ -323,14 +323,14 @@
           <p class="rr-style-label" aria-hidden="true">Fler organisationssidor</p>
           <h2 id="tranare-lankar-heading">Andra uppdrag</h2>
           <div class="rr-association-meta">
-            <div class="rr-association-meta-item">
+            <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer" title="Se kommittéer och ansvarsroller">
               <strong>Kommittéer</strong>
-              <p><a href="/foreningen/organisation/kommitteer">Se kommittéer och ansvarsroller</a></p>
-            </div>
-            <div class="rr-association-meta-item">
+              <p>Se kommittéer och ansvarsroller</p>
+            </a>
+            <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/styrelsen" title="Se styrelsen och dess ledamöter">
               <strong>Styrelsen</strong>
-              <p><a href="/foreningen/organisation/styrelsen">Se styrelsen och dess ledamöter</a></p>
-            </div>
+              <p>Se styrelsen och dess ledamöter</p>
+            </a>
           </div>
         </aside>
       </section>

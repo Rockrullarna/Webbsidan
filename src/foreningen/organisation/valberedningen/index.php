@@ -56,10 +56,10 @@
           <p class="rr-style-label" aria-hidden="true">Kontakt</p>
           <h2 id="valberedningen-kontakt-heading">Nominera någon</h2>
           <div class="rr-association-meta">
-            <div class="rr-association-meta-item">
+            <a class="rr-association-meta-item rr-association-meta-link" href="mailto:valberedningen@rockrullarna.se" title="Mejla till valberedningen">
               <strong>E-post</strong>
-              <p><a href="mailto:valberedningen@rockrullarna.se" title="Mejla till valberedningen">valberedningen@rockrullarna.se</a></p>
-            </div>
+              <p>valberedningen@rockrullarna.se</p>
+            </a>
           </div>
         </aside>
       </section>
