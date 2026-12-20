@@ -93,9 +93,15 @@
             <h2 id="bugg-trainers-heading">Möt våra <em>buggtränare</em></h2>
           </div>
         </div>
-        <div class="rr-association-note">
-          <p>Vill du se vilka som tränar, assisterar och hjälper till inom bugg? På tränarsidan hittar du alla personer med bilder och roller.</p>
-          <p><a class="rr-btn-inline" href="/foreningen/organisation/tranare#bugg" title="Se tränare inom bugg">Gå till buggens tränare</a></p>
+        <div class="rr-courses-links-grid">
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#bugg" title="Se tränare inom bugg">
+            <strong>Tränare</strong>
+            <p>Möt buggens tränare, assistenter och hjälpdansare.</p>
+          </a>
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#bugg-kommitte" title="Se ansvariga i buggkommittén">
+            <strong>Ansvariga i danskommittén</strong>
+            <p>Möt buggkommitténs ansvariga personer och roller.</p>
+          </a>
         </div>
       </section>
 

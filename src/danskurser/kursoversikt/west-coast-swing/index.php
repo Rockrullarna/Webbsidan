@@ -93,9 +93,15 @@
             <h2 id="wcs-trainers-heading">Möt våra ledare i <em>West Coast Swing</em></h2>
           </div>
         </div>
-        <div class="rr-association-note">
-          <p>Vill du veta vilka som undervisar i WCS? På tränarsidan hittar du hela teamet med bilder, roller och vilka sektioner de är aktiva i.</p>
-          <p><a class="rr-btn-inline" href="/foreningen/organisation/tranare#wcs" title="Se tränare inom West Coast Swing">Gå till WCS-tränarna</a></p>
+        <div class="rr-courses-links-grid">
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#wcs" title="Se tränare inom West Coast Swing">
+            <strong>Tränare</strong>
+            <p>Möt WCS-tränare, assistenter och ledare.</p>
+          </a>
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#wcs-kommitte" title="Se ansvariga i WCS-kommittén">
+            <strong>Ansvariga i danskommittén</strong>
+            <p>Möt WCS-kommitténs ansvariga personer och roller.</p>
+          </a>
         </div>
       </section>
 

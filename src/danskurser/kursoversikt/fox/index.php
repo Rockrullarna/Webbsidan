@@ -93,9 +93,15 @@
             <h2 id="fox-trainers-heading">Möt våra <em>foxtränare</em></h2>
           </div>
         </div>
-        <div class="rr-association-note">
-          <p>På tränarsidan ser du vilka som håller i fox som tränare, assistenter och hjälpdansare, inklusive bilder och rollfördelning.</p>
-          <p><a class="rr-btn-inline" href="/foreningen/organisation/tranare#fox" title="Se tränare inom fox">Gå till foxens tränare</a></p>
+        <div class="rr-courses-links-grid">
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#fox" title="Se tränare inom fox">
+            <strong>Tränare</strong>
+            <p>Möt foxens tränare, assistenter och hjälpdansare.</p>
+          </a>
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#fox-kommitte" title="Se ansvariga i foxkommittén">
+            <strong>Ansvariga i danskommittén</strong>
+            <p>Möt foxkommitténs ansvariga personer och roller.</p>
+          </a>
         </div>
       </section>
 
