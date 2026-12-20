@@ -2767,35 +2767,37 @@ header {
 
 .rr-trainer-jump-link--barndans,
 .rr-trainer-jump-link--barndans:visited {
-  border-color: rgba(0,171,214,0.58);
-  background: rgba(0,171,214,0.16);
-  color: #091117;
+  border-color: rgba(124,92,255,0.55);
+  background: rgba(124,92,255,0.16);
+  color: #b8aaff;
 }
 
 .rr-trainer-jump-link--bugg,
 .rr-trainer-jump-link--bugg:visited {
   border-color: rgba(0,171,214,0.58);
   background: rgba(0,171,214,0.16);
-  color: #091117;
+  color: #5fd8ff;
 }
 
 .rr-trainer-jump-link--fox,
 .rr-trainer-jump-link--fox:visited {
-  border-color: rgba(0,171,214,0.58);
-  background: rgba(0,171,214,0.16);
-  color: #091117;
+  border-color: rgba(56,193,114,0.58);
+  background: rgba(56,193,114,0.16);
+  color: #8fe3ae;
 }
 
 .rr-trainer-jump-link--wcs,
 .rr-trainer-jump-link--wcs:visited {
-  border-color: rgba(0,171,214,0.58);
-  background: rgba(0,171,214,0.16);
-  color: #091117;
+  border-color: rgba(240,180,41,0.58);
+  background: rgba(240,180,41,0.16);
+  color: #ffd77a;
 }
 
 .rr-trainer-jump-link:hover,
 .rr-trainer-jump-link:focus-visible {
-  filter: brightness(1.18);
+  border-color: #00abd6 !important;
+  background: rgba(0,171,214,0.30) !important;
+  color: #091117 !important;
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(0,0,0,0.18);
   color: #091117;
