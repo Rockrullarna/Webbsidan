@@ -285,7 +285,15 @@
           <nav class="rr-trainer-jump-nav" aria-label="Hoppa till danssektion">
             <?php foreach ($trainer_sections as $sectionName) { ?>
               <?php if (!empty($trainer_section_ids[$sectionName])) { ?>
-                <a class="rr-trainer-jump-link" href="#<?php echo htmlspecialchars($trainer_section_ids[$sectionName]); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
+                <?php
+                  $jumpClass = [
+                    'Barndans' => 'barndans',
+                    'Bugg' => 'bugg',
+                    'Fox' => 'fox',
+                    'West Coast Swing' => 'wcs',
+                  ][$sectionName] ?? 'committee';
+                ?>
+                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($jumpClass); ?>" href="#<?php echo htmlspecialchars($trainer_section_ids[$sectionName]); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
               <?php } ?>
             <?php } ?>
           </nav>

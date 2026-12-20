@@ -2765,6 +2765,34 @@ header {
   border-color: rgba(0,171,214,0.52);
 }
 
+.rr-trainer-jump-link--barndans,
+.rr-trainer-jump-link--barndans:visited {
+  border-color: rgba(124,92,255,0.55);
+  background: rgba(124,92,255,0.16);
+  color: #b8aaff;
+}
+
+.rr-trainer-jump-link--bugg,
+.rr-trainer-jump-link--bugg:visited {
+  border-color: rgba(0,171,214,0.58);
+  background: rgba(0,171,214,0.16);
+  color: #5fd8ff;
+}
+
+.rr-trainer-jump-link--fox,
+.rr-trainer-jump-link--fox:visited {
+  border-color: rgba(56,193,114,0.58);
+  background: rgba(56,193,114,0.16);
+  color: #8fe3ae;
+}
+
+.rr-trainer-jump-link--wcs,
+.rr-trainer-jump-link--wcs:visited {
+  border-color: rgba(240,180,41,0.58);
+  background: rgba(240,180,41,0.16);
+  color: #ffd77a;
+}
+
 .rr-trainer-highlight {
   display: grid;
   gap: 0.2rem;
