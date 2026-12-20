@@ -106,6 +106,9 @@ function productionPersonImageUrl(string $image): string {
     return '';
   }
 
+  $image = str_replace('https://rockrullarna.se/beta', 'https://rockrullarna.se', $image);
+  $image = str_replace('/beta/filer/bilder/webb/personer/', '/filer/bilder/webb/personer/', $image);
+
   $marker = '/filer/bilder/webb/personer/';
   $markerIndex = strpos($image, $marker);
   if ($markerIndex !== false) {

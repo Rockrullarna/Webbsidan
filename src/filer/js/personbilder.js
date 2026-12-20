@@ -2,6 +2,9 @@
   'use strict'
 
   const productionPersonImageUrl = (src) => {
+    src = src.replace('https://rockrullarna.se/beta', 'https://rockrullarna.se')
+    src = src.replace('/beta/filer/bilder/webb/personer/', '/filer/bilder/webb/personer/')
+
     const marker = '/filer/bilder/webb/personer/'
     const markerIndex = src.indexOf(marker)
 
