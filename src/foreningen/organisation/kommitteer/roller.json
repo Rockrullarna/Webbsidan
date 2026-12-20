@@ -4,8 +4,8 @@
     "Ungdomskommittégrupp": ["Nellie Modin", "Emma Elfström"]
   },
   "Teknikkommitté": {
-    "Teknikkommittéansvarig": [],
-    "Teknikkommittégrupp": []
+    "Teknikkommittéansvarig": ["Jonas Arvidson"],
+    "Teknikkommittégrupp": ["Jonas Arvidson"]
   },
   "Festkommitté": {
     "Festkommittéansvarig": [],
@@ -22,9 +22,9 @@
   "Övriga kommittéer": {
     "Ekonomikommitté": ["Annica Kindborg", "Jonas Arvidson"],
     "Eventkommitté": ["Emil Schyman", "Jonas Arvidson"],
-    "Tävlingskommitté": ["Pernilla Söderqvist", "Jens Wiklund", "Elin Nordeman"],
-    "Marknadsföringskommitté": [],
-    "Kursadministrationskommitté": [],
+    "Tävlingskommitté": ["Thomas Modin", "Jens Wiklund", "Håkan Viklund", "Elin Reuterwall"],
+    "Marknadsföringskommitté": ["Nellie Modin", "Ylva Carlsson"],
+    "Kursadministrationskommitté": ["Thomas Modin", "Linda-Marie Wahlstedt", "David Säflund", "Jens Wiklund", "Annette Asplund", "Gunnar Håkansson", "Jonas Arvidson"],
     "Tränarkommitté": [],
     "Socialdanskommitté": [],
     "Musikkommitté": [],
@@ -49,7 +49,7 @@
       "Danskommitté": ["Jens Wiklund", "Camilla Wellsén", "Milla Olsson", "Ulrika Aronsson", "Elin Östlund", "Åsa Nyström"],
       "Danskommittéansvarig": ["Jens Wiklund"],
       "Tränar- och utbildningsansvarig": ["Jens Wiklund"],
-      "Kursadministratör": ["David Säflund"],
+      "Kursadministratör": ["David Säflund", "Jens Wiklund"],
       "Marknadsföringsansvarig (sociala media)": ["Jens Wiklund"],
       "Tävlingsansvarig": ["Jens Wiklund"],
       "Socialdansansvarig": ["Ulrika Aronsson"],
