@@ -107,8 +107,8 @@
       "role": "Assistent"
     },
     {
-      "id": "tranare-fox-socialdans",
-      "category": "tranare",
+      "id": "kommitteer-fox-socialdans",
+      "category": "kommitteer",
       "section": "Fox",
       "role": "Socialdans"
     },
@@ -664,7 +664,8 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        "styrelsen-styrelsen-suppleant"
+        "styrelsen-styrelsen-suppleant",
+        "kommitteer-west-coast-swing-socialdans"
       ]
     },
     {
@@ -923,8 +924,7 @@
       "image": "",
       "thumbnailOffsetY": 50,
       "assignments": [
-        "tranare-fox-tranare",
-        "kommitteer-fox-danskommitte"
+        "tranare-fox-tranare"
       ]
     },
     {
@@ -933,7 +933,8 @@
       "image": "/filer/bilder/webb/personer/lars-norman.jpg",
       "thumbnailOffsetY": 20,
       "assignments": [
-        "tranare-fox-tranare"
+        "tranare-fox-tranare",
+        "kommitteer-fox-socialdans"
       ]
     },
     {
@@ -963,6 +964,33 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         "tranare-west-coast-swing-tranare",
+        "kommitteer-west-coast-swing-socialdans"
+      ]
+    },
+    {
+      "id": "charlotte-hulldin",
+      "name": "Charlotte Hulldin",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "kommitteer-west-coast-swing-socialdans"
+      ]
+    },
+    {
+      "id": "martin-persson",
+      "name": "Martin Persson",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "kommitteer-west-coast-swing-socialdans"
+      ]
+    },
+    {
+      "id": "ulrika-widen-persson",
+      "name": "Ulrika Widén Persson",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
         "kommitteer-west-coast-swing-socialdans"
       ]
     },
@@ -1060,9 +1088,18 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         "tranare-fox-assistent",
-        "tranare-fox-socialdans",
+        "kommitteer-fox-socialdans",
         "kommitteer-fox-danskommitte",
         "kommitteer-fox-socialdansansvarig"
+      ]
+    },
+    {
+      "id": "martin-hedlund",
+      "name": "Martin Hedlund",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "kommitteer-fox-socialdans"
       ]
     },
     {
@@ -1129,7 +1166,8 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         "kommitteer-west-coast-swing-danskommitte",
-        "kommitteer-west-coast-swing-kursadministrator"
+        "kommitteer-west-coast-swing-kursadministrator",
+        "kommitteer-west-coast-swing-socialdans"
       ]
     },
     {
