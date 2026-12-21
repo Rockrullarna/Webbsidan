@@ -1,6 +1,6 @@
 {
   "meta": {
-    "senastUppdaterad": "2026-09-24",
+    "senastUppdaterad": "2026-12-21",
     "notes": "Lista över huvudtränare, tränare, assistenter och hjälpdansare. En person kan ha flera roller i flera sektioner. Editera gärna nedan.",
     "sektioner": [
       "Barndans",
@@ -775,6 +775,24 @@
       "assignments": [
         "tranare-fox-tranare",
         "kommitteer-fox-danskommitte"
+      ]
+    },
+    {
+      "id": "emil-ojala",
+      "name": "Emil Ojala",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "tranare-fox-tranare"
+      ]
+    },
+    {
+      "id": "astrid-pekkari",
+      "name": "Astrid Pekkari",
+      "image": "",
+      "thumbnailOffsetY": 50,
+      "assignments": [
+        "tranare-fox-tranare"
       ]
     },
     {
