@@ -68,6 +68,62 @@ main {
 .rr-last-updated {
   margin-bottom: 1rem;
 }
+
+main[id="ContentStart"] h1,
+main[id="ContentStart"] h2,
+main[id="ContentStart"] h3,
+main[id="ContentStart"] h4 {
+  scroll-margin-top: calc(var(--rr-fixed-nav-offset) + 1rem);
+}
+
+.rr-page-toc {
+  float: right;
+  width: min(100%, 24rem);
+  margin: 0.5rem 0 1.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--b-border);
+  border-radius: 0.75rem;
+  background: var(--b-surface);
+}
+
+.rr-page-toc summary {
+  color: var(--b-accent-strong);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.rr-page-toc nav {
+  margin-top: 0.5rem;
+}
+
+.rr-page-toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.rr-page-toc li {
+  padding-left: 0.25rem;
+}
+
+.rr-page-toc .rr-page-toc-link {
+  display: block;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.25rem;
+}
+
+.rr-page-toc .rr-page-toc-link.active {
+  color: var(--b-text);
+  background: color-mix(in srgb, var(--b-accent) 20%, transparent);
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .rr-page-toc {
+    float: none;
+    width: 100%;
+    margin: 0.5rem 0 1.5rem;
+  }
+}
 /* #endregion Base Layout */
 
 /* #region Links */

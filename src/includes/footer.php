@@ -218,6 +218,7 @@
       })();
     </script>
     <?php } ?>
+    <script src="/filer/js/page-contents.js"></script>
     <!-- Bootstrap 5 CDN Links --><script src="/filer/bootstrap-v5.3.8-dist/bootstrap.bundle.min.js"></script>
     <script src="/filer/js/rr-dropdown-shift.js"></script>
   </footer>
