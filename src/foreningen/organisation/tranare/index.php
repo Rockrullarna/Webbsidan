@@ -2,7 +2,7 @@
   $header_title = "Tränare - Organisation - Föreningen";
   $header_description = "Klubbens tränare, assistenter och hjälpdansare inom Barndans, Bugg, Fox och West Coast Swing";
 
-  $page_updated = "2026-12-25 09:59";
+  $page_updated = "2026-12-25 10:06";
   $page_url = "/foreningen/organisation/tranare";
   $page_contact_name = "Tränare";
   $page_contact_email = "info@rockrullarna.se";
@@ -15,6 +15,19 @@
 
   function normalizeTrainerRoleClass(string $role): string {
     $normalized = strtolower(trim($role));
+    $normalized = strtr($normalized, [
+      'å' => 'a',
+      'ä' => 'a',
+      'ö' => 'o',
+      'é' => 'e',
+      'ü' => 'u',
+    ]);
+    $normalized = preg_replace('/[^a-z0-9]+/', '-', $normalized);
+    return trim((string) $normalized, '-');
+  }
+
+  function getTrainerSectionAnchor(string $sectionName): string {
+    $normalized = strtolower(trim($sectionName));
     $normalized = strtr($normalized, [
       'å' => 'a',
       'ä' => 'a',
@@ -210,9 +223,7 @@
           <nav class="rr-trainer-jump-nav" aria-label="Hoppa till danssektion">
             <?php foreach ($trainer_sections as $sectionName) { ?>
               <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
-              <?php if (!empty($sectionMeta['id'])) { ?>
-                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars($sectionMeta['id']); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
-              <?php } ?>
+              <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars(getTrainerSectionAnchor($sectionName)); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
             <?php } ?>
           </nav>
 
@@ -272,7 +283,7 @@
           <?php foreach ($trainer_sections as $sectionName) { ?>
             <?php $sectionCards = $section_members[$sectionName] ?? []; ?>
             <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
-            <div id="<?php echo htmlspecialchars($sectionMeta['id'] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section rr-trainer-section--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
+            <div id="<?php echo htmlspecialchars(getTrainerSectionAnchor($sectionName)); ?>" class="rr-association-roster-block rr-trainer-section rr-trainer-section--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
               <div class="rr-trainer-section-header">
                 <h3 id="tranare-sektion-<?php echo md5($sectionName); ?>" class="rr-association-roster-title"><?php echo htmlspecialchars($sectionName); ?></h3>
                 <p class="rr-association-roster-meta"><?php echo count($sectionCards); ?> personer</p>

@@ -14,6 +14,7 @@
 - Personer och deras uppdrag hanteras i `src/foreningen/organisation/personer/personer.json`.
 - Organisationssidorna kan lasa uppdragen fran den gemensamma katalogen. Andra inte personer i flera separata manuella listor nar katalogen kan anvandas.
 - Kom ihag att lagen om svenska tecken (`å`, `ä`, `ö`) och bildsokvagar.
+- Tränarsidans sektionsankare ska vara direkta dansstilsnamn, exempelvis `#fox`, inte kommittéankare som `#fox-kommitte`.
 
 ## Personer och roller
 
