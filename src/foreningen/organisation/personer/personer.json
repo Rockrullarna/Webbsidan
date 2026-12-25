@@ -1,6 +1,6 @@
 {
   "meta": {
-    "senastUppdaterad": "2026-12-21",
+    "senastUppdaterad": "2026-12-25",
     "notes": "Lista över huvudtränare, tränare, assistenter och hjälpdansare. En person kan ha flera roller i flera sektioner. Editera gärna nedan.",
     "sektioner": [
       "Barndans",
@@ -673,7 +673,8 @@
       "image": "/filer/bilder/webb/personer/elin-sorman.jpg",
       "thumbnailOffsetY": 50,
       "assignments": [
-        "styrelsen-styrelsen-ledamot"
+        "styrelsen-styrelsen-ledamot",
+        "tranare-fox-assistent"
       ]
     },
     {
@@ -915,6 +916,7 @@
       "thumbnailOffsetY": 50,
       "assignments": [
         "tranare-bugg-assistent",
+        "tranare-fox-assistent",
         "kommitteer-fox-kursadministrator"
       ]
     },
