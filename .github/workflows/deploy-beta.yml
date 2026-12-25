@@ -43,6 +43,12 @@ jobs:
             -exec sed -i 's|"/filer/|"/beta/filer/|g' {} + \
             -exec sed -i 's|url("/|url("/beta/|g' {} +
 
+          # Personbilder ska alltid peka på produktionsdomänen, även i beta.
+          find ./src/includes/person-data.php ./src/filer/js/personbilder.js \
+            -exec sed -i 's|/beta/filer/bilder/webb/personer/|/filer/bilder/webb/personer/|g' {} +
+          find ./src/includes/person-data.php \
+            -exec sed -i 's|https://rockrullarna\.se/beta/filer/|https://rockrullarna.se/filer/|g' {} +
+
       - name: Deploy files
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:

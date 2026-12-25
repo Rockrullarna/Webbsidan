@@ -7,7 +7,8 @@
   $page_contact_name = "Revisorerna";
   $page_contact_email = "ekonomi@rockrullarna.se";
 
-  $roles = json_decode((string) file_get_contents(__DIR__ . '/../kommitteer/roller.json'), true);
+  include_once __DIR__ . '/../../../includes/person-data.php';
+  $auditors = getOrganisationPeopleWithAssignments('revisorer');
 
   include_once '../../../includes/header.php'
 ?>
@@ -49,9 +50,9 @@
           <p>Revisorerna ska även granska att styrelsen följer föreningens stadgar och de beslut som årsmötet fattat.</p>
         </div>
         <ul class="rr-association-inline-list">
-          <?php foreach (['Revisor', 'Revisorersättare'] as $role) { ?>
-            <?php foreach (($roles['Revisor'][$role] ?? []) as $name) { ?>
-              <li><strong><?php echo htmlspecialchars($role, ENT_QUOTES, 'UTF-8'); ?> (1 år):</strong> <?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></li>
+          <?php foreach ($auditors as $person) { ?>
+            <?php foreach ($person['assignments'] as $assignment) { ?>
+              <li><strong><?php echo htmlspecialchars((string) $assignment['role'], ENT_QUOTES, 'UTF-8'); ?> (1 år):</strong> <?php echo htmlspecialchars((string) $person['name'], ENT_QUOTES, 'UTF-8'); ?></li>
             <?php } ?>
           <?php } ?>
         </ul>
