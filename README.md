@@ -86,6 +86,11 @@ Bra att känna till:
 .\dev-scripts\clear-cache.ps1 -Rebuild
 ```
 
+## Personer och roller
+Personer och deras uppdrag hanteras i `src/foreningen/organisation/personer/personer.json`. Lägg till ett uppdrag i `availableAssignments` och referera dess `id` med `assignmentId` i personens `assignments`-lista. En person anges en gång och kan ha flera uppdragsreferenser. Organisationssidorna hämtar personerna och uppdragen från den gemensamma filen.
+
+`/foreningen/organisation/personer/` visar personerna och deras uppdrag. JSON-API:t finns på `/foreningen/organisation/personer/data.php` och kan filtreras med `person`, `section` och `role`; upprepa parametrar eller ange kommaseparerade värden för flera val, till exempel `/foreningen/organisation/personer/data.php?section=Fox&role=Tränare`.
+
 ## Dokumentation / wiki
 
 Samlad projektdokumentation finns i [wiki/ReadMe.md](wiki/ReadMe.md).

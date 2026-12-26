@@ -2,7 +2,7 @@
   $header_title = "Fox - Kursöversikt - Danskurser";
   $header_description = "Svensk fox, är en modern utveckling av den traditionella dansen Foxtrot. Det är en pardans med fokus på samspel i paret";
 
-  $page_updated = "2026-07-25 20:10";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/danskurser/kursoversikt/fox";
   $page_contact_name = "Kurser";
   $page_contact_email = "kurser@rockrullarna.se";
@@ -89,13 +89,19 @@
       <section class="rr-courses-links-section" aria-labelledby="fox-trainers-heading">
         <div class="rr-courses-links-header">
           <div>
-            <p class="rr-style-label" aria-hidden="true">Tränarteamet</p>
-            <h2 id="fox-trainers-heading">Möt våra <em>foxtränare</em></h2>
+            <p class="rr-style-label" aria-hidden="true">Teamet bakom</p>
+            <h2 id="fox-trainers-heading">Möt våra ledare inom <em>Fox</em></h2>
           </div>
         </div>
-        <div class="rr-association-note">
-          <p>På tränarsidan ser du vilka som håller i fox som tränare, assistenter och hjälpdansare, inklusive bilder och rollfördelning.</p>
-          <p><a class="rr-btn-inline" href="/foreningen/organisation/tranare#fox" title="Se tränare inom fox">Gå till foxens tränare</a></p>
+        <div class="rr-courses-links-grid">
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#fox" title="Se tränare inom fox">
+            <strong>Tränare</strong>
+            <p>Möt foxens tränare och assistenter.</p>
+          </a>
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#fox-kommitte" title="Se ansvariga i foxkommittén">
+            <strong>Danskommitténs ansvariga</strong>
+            <p>Möt fox-kommitténs ansvariga personer och roller.</p>
+          </a>
         </div>
       </section>
 
