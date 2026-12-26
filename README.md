@@ -1,5 +1,5 @@
 # Rockrullarna / Webbsidan
-Kod-biblioteket [GitHub.com/Rockrullarna/Webbsidan](https://github.com/Rockrullarna/Webbsidan) för vår webbsida v14.x
+Kod-biblioteket [GitHub.com/Rockrullarna/Webbsidan](https://github.com/Rockrullarna/Webbsidan) för vår webbsida v15.x
 
 ## Vart finns källkoden?
 Källkoden finns under [mappen src (SouRce Code, eller källkod på svenska)](https://github.com/Rockrullarna/Webbsidan/tree/main/src)
@@ -111,5 +111,5 @@ De som har access till GitHub-organisationen Rockrullarna, kan se en guide för 
 <br />
   
 ## Versionshistorik
-Detta är generation/version 14 av hemsidan och hur den har sett ut genom åren.  
+Detta är generation/version 15 av hemsidan och hur den har sett ut genom åren.
 Historik kan hittas via exempelvis: Wayback machine. De som har tillgång till den privata koden under Rockrullarnas GitHub-organisation: https://github.com/orgs/Rockrullarna/repositories , kan hitta historiken för de olika sidorna via: https://github.com/Rockrullarna/Webbsidan-backup  

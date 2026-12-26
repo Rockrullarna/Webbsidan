@@ -11,7 +11,7 @@ test('person-API:t returnerar gemensamma personer och kan kombinera filter', asy
   expect(allPeople.data).toContainEqual(expect.objectContaining({
     name: 'Petra Johansson',
     assignments: expect.arrayContaining([
-      expect.objectContaining({ section: 'Styrelsen', role: 'Ordförande', term: '2 år', assignmentId: expect.any(String) }),
+      expect.objectContaining({ section: 'Styrelsen', role: 'Ordförande', term: '1 år', id: expect.any(String) }),
     ]),
   }));
 
@@ -35,7 +35,7 @@ test('person-API:t returnerar gemensamma personer och kan kombinera filter', asy
   expect(filteredTrainer.count).toBe(1);
   expect(filteredTrainer.data[0].name).toBe('Jonas Arvidson');
   expect(filteredTrainer.data[0].assignments).toEqual([
-    expect.objectContaining({ section: 'Fox', role: 'Tränare', assignmentId: expect.any(String) }),
+    expect.objectContaining({ section: 'Fox', role: 'Tränare', id: expect.any(String) }),
   ]);
 
   const committeeRole = await request.get(
@@ -63,8 +63,8 @@ test('personkatalogen håller uppdragen centralt och listar personer på översi
     expect(person).not.toHaveProperty('section');
     expect(person.assignments.length).toBeGreaterThan(0);
     for (const assignment of person.assignments) {
-      expect(assignmentIds).toContain(assignment.assignmentId);
-      expect(assignment).not.toHaveProperty('name');
+      expect(typeof assignment).toBe('string');
+      expect(assignmentIds).toContain(assignment);
     }
   }
 
