@@ -87,9 +87,9 @@ Bra att känna till:
 ```
 
 ## Personer och roller
-Översikten på `/foreningen/organisation/personer` hämtar styrelse, valberedning och tränare från deras respektive JSON-filer i `src/foreningen/organisation/`. För valberedningen kan fältet `role` vara `Ordförande` eller `Ledamot`; saknas det visas personen med rollen ej angiven.
+Personer och deras uppdrag hanteras i `src/foreningen/organisation/personer/personer.json`. Lägg till ett uppdrag i `availableAssignments` och referera dess `id` med `assignmentId` i personens `assignments`-lista. En person anges en gång och kan ha flera uppdragsreferenser. Organisationssidorna hämtar personerna och uppdragen från den gemensamma filen.
 
-Övriga uppdrag och revisorer underhålls i `src/foreningen/organisation/personer/roller.json`. Lägg personnamn i listan för önskad roll; en tom lista visas som ”Vakant”. Danskommitténs möjliga roller finns under `Danskommitté`, medan personerna fördelas under respektive dansstil i `Sektioner`, exempelvis `"Bugg": { "Danskommittéansvarig": ["Förnamn Efternamn"] }`. Tränaruppdrag hanteras fortsatt i `tranare/klubbens-tranare.json`. Samma person kan förekomma i flera roller.
+`/foreningen/organisation/personer/` visar personerna och deras uppdrag. JSON-API:t finns på `/foreningen/organisation/personer/data.php` och kan filtreras med `person`, `section` och `role`; upprepa parametrar eller ange kommaseparerade värden för flera val, till exempel `/foreningen/organisation/personer/data.php?section=Fox&role=Tränare`.
 
 ## Dokumentation / wiki
 

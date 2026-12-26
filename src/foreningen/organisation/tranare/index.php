@@ -2,12 +2,11 @@
   $header_title = "Tränare - Organisation - Föreningen";
   $header_description = "Klubbens tränare, assistenter och hjälpdansare inom Barndans, Bugg, Fox och West Coast Swing";
 
-  $page_updated = "2026-12-20 13:37";
+  $page_updated = "2026-12-25 10:06";
   $page_url = "/foreningen/organisation/tranare";
   $page_contact_name = "Tränare";
   $page_contact_email = "info@rockrullarna.se";
 
-  $trainerCatalogFile = __DIR__ . DIRECTORY_SEPARATOR . 'klubbens-tranare.json';
   $trainer_sections = ['Barndans', 'Bugg', 'Fox', 'West Coast Swing'];
   $trainer_meta = [
     'senastUppdaterad' => '2026-09-24',
@@ -16,6 +15,19 @@
 
   function normalizeTrainerRoleClass(string $role): string {
     $normalized = strtolower(trim($role));
+    $normalized = strtr($normalized, [
+      'å' => 'a',
+      'ä' => 'a',
+      'ö' => 'o',
+      'é' => 'e',
+      'ü' => 'u',
+    ]);
+    $normalized = preg_replace('/[^a-z0-9]+/', '-', $normalized);
+    return trim((string) $normalized, '-');
+  }
+
+  function getTrainerSectionAnchor(string $sectionName): string {
+    $normalized = strtolower(trim($sectionName));
     $normalized = strtr($normalized, [
       'å' => 'a',
       'ä' => 'a',
@@ -103,106 +115,50 @@
 
   $trainer_people = [];
 
-  if (is_file($trainerCatalogFile)) {
-    $catalogContent = @file_get_contents($trainerCatalogFile);
+  $catalogMeta = getOrganisationPeople()['meta'] ?? [];
+  $trainer_meta['senastUppdaterad'] = trim((string) ($catalogMeta['senastUppdaterad'] ?? ''));
+  $trainer_meta['notes'] = trim((string) ($catalogMeta['notes'] ?? ''));
+  if (is_array($catalogMeta['sektioner'] ?? null)) {
+    $customSections = [];
 
-    if ($catalogContent !== false && $catalogContent !== '') {
-      $catalogPayload = json_decode($catalogContent, true);
-
-      if (is_array($catalogPayload)) {
-        if (is_array($catalogPayload['meta'] ?? null)) {
-          $catalogMeta = $catalogPayload['meta'];
-
-          $trainer_meta['senastUppdaterad'] = trim((string) ($catalogMeta['senastUppdaterad'] ?? ''));
-          $trainer_meta['notes'] = trim((string) ($catalogMeta['notes'] ?? ''));
-          if (is_array($catalogMeta['sektioner'] ?? null)) {
-            $customSections = [];
-
-            foreach ($catalogMeta['sektioner'] as $sectionName) {
-              $sectionName = trim((string) $sectionName);
-
-              if ($sectionName === '') {
-                continue;
-              }
-
-              $customSections[$sectionName] = true;
-            }
-
-            if (!empty($customSections)) {
-              $trainer_sections = array_keys($customSections);
-            }
-          }
-        }
-
-        if (is_array($catalogPayload['data'] ?? null)) {
-          foreach ($catalogPayload['data'] as $index => $person) {
-            if (!is_array($person)) {
-              continue;
-            }
-
-            $name = trim((string) ($person['name'] ?? ''));
-
-            if ($name === '') {
-              continue;
-            }
-
-            $image = trim((string) ($person['image'] ?? ''));
-            $thumbnailOffsetY = clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50);
-            $personId = trim((string) ($person['id'] ?? ''));
-
-            if ($personId === '') {
-              $personId = 'trainer-' . (string) $index . '-' . md5($name);
-            }
-
-            $assignments = [];
-            $personSections = [];
-
-            if (is_array($person['assignments'] ?? null)) {
-              foreach ($person['assignments'] as $assignment) {
-                if (!is_array($assignment)) {
-                  continue;
-                }
-
-                $section = trim((string) ($assignment['section'] ?? ''));
-
-                if ($section === '') {
-                  continue;
-                }
-
-                $role = trim((string) ($assignment['role'] ?? ''));
-
-                if ($role === '') {
-                  $role = 'Tränare';
-                }
-                if (!in_array($role, ['Huvudtränare', 'Tränare', 'Assistent'], true)) {
-                  continue;
-                }
-
-                $assignments[] = [
-                  'section' => $section,
-                  'role' => $role,
-                ];
-
-                $personSections[$section] = true;
-              }
-            }
-
-            if (empty($assignments)) {
-              continue;
-            }
-
-            $trainer_people[] = [
-              'id' => $personId,
-              'name' => $name,
-              'image' => $image,
-              'thumbnailOffsetY' => $thumbnailOffsetY,
-              'assignments' => $assignments,
-              'sections' => array_keys($personSections),
-            ];
-          }
-        }
+    foreach ($catalogMeta['sektioner'] as $sectionName) {
+      $sectionName = trim((string) $sectionName);
+      if ($sectionName !== '') {
+        $customSections[$sectionName] = true;
       }
     }
+
+    if ($customSections !== []) {
+      $trainer_sections = array_keys($customSections);
+    }
+  }
+
+  foreach (getOrganisationPeopleWithAssignments('tranare') as $person) {
+    $assignments = [];
+    $personSections = [];
+    foreach ($person['assignments'] as $assignment) {
+      $section = trim((string) ($assignment['section'] ?? ''));
+      $role = trim((string) ($assignment['role'] ?? ''));
+      if ($section === '' || !in_array($role, ['Huvudtränare', 'Tränare', 'Assistent'], true)) {
+        continue;
+      }
+
+      $assignments[] = ['section' => $section, 'role' => $role];
+      $personSections[$section] = true;
+    }
+
+    if ($assignments === []) {
+      continue;
+    }
+
+    $trainer_people[] = [
+      'id' => (string) ($person['id'] ?? ''),
+      'name' => (string) ($person['name'] ?? ''),
+      'image' => trim((string) ($person['image'] ?? '')),
+      'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+      'assignments' => $assignments,
+      'sections' => array_keys($personSections),
+    ];
   }
 
   $section_members = [];
@@ -267,9 +223,7 @@
           <nav class="rr-trainer-jump-nav" aria-label="Hoppa till danssektion">
             <?php foreach ($trainer_sections as $sectionName) { ?>
               <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
-              <?php if (!empty($sectionMeta['id'])) { ?>
-                <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars($sectionMeta['id']); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
-              <?php } ?>
+              <a class="rr-trainer-jump-link rr-trainer-jump-link--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" href="#<?php echo htmlspecialchars(getTrainerSectionAnchor($sectionName)); ?>"><?php echo htmlspecialchars($sectionName); ?></a>
             <?php } ?>
           </nav>
 
@@ -329,7 +283,7 @@
           <?php foreach ($trainer_sections as $sectionName) { ?>
             <?php $sectionCards = $section_members[$sectionName] ?? []; ?>
             <?php $sectionMeta = getOrganisationSectionMetadata($sectionName); ?>
-            <div id="<?php echo htmlspecialchars($sectionMeta['id'] ?? ('tranare-' . md5($sectionName))); ?>" class="rr-association-roster-block rr-trainer-section rr-trainer-section--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
+            <div id="<?php echo htmlspecialchars(getTrainerSectionAnchor($sectionName)); ?>" class="rr-association-roster-block rr-trainer-section rr-trainer-section--<?php echo htmlspecialchars($sectionMeta['class'] ?? 'committee'); ?>" aria-labelledby="tranare-sektion-<?php echo md5($sectionName); ?>">
               <div class="rr-trainer-section-header">
                 <h3 id="tranare-sektion-<?php echo md5($sectionName); ?>" class="rr-association-roster-title"><?php echo htmlspecialchars($sectionName); ?></h3>
                 <p class="rr-association-roster-meta"><?php echo count($sectionCards); ?> personer</p>

@@ -66,7 +66,9 @@
 
   function committeeSlug(string $name): string {
     $slug = normalizeCommitteeKey($name);
-    return strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $slug) ?? $slug);
+    $slug = strtolower(preg_replace('/([a-z])([A-Z])/', '$1-$2', $slug) ?? $slug);
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', $slug) ?? $slug, '-');
+    return $slug;
   }
 
   function getCommitteeJsonValue(array $source, string $key, $default = null) {
@@ -274,7 +276,7 @@
       $vacantText = 'Vakant – saknas, rekrytering pågår';
 
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">'
         . htmlspecialchars($names ? implode(', ', $names) : $vacantText, ENT_QUOTES, 'UTF-8') . '</span>';
       $roleDescription = getCommitteeRoleMetadata($role)['description'];
@@ -312,7 +314,7 @@
         foreach ($member['roles'] as $role) {
           $roleClass = getCommitteeRoleStyleClass((string) $role);
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+            . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
         }
         echo '</div></div></article>';
       }
@@ -374,7 +376,7 @@
       ));
       $roleClass = getCommitteeRoleStyleClass($role);
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . (empty($names) ? ' rr-trainer-role-pill--vacant' : '') . '">'
         . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8') . '</span>';
       echo '</div>';
@@ -406,7 +408,7 @@
         foreach ($member['roles'] as $role) {
           $roleClass = getCommitteeRoleStyleClass((string) $role);
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+            . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
         }
         echo '</div></div></article>';
       }
@@ -455,7 +457,7 @@
       ));
       $roleClass = getCommitteeRoleStyleClass($role);
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . (empty($names) ? ' rr-trainer-role-pill--vacant' : '') . '">'
         . htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8') . '</span>';
       echo '</div>';
@@ -487,7 +489,7 @@
         foreach ($member['roles'] as $role) {
           $roleClass = getCommitteeRoleStyleClass((string) $role);
           echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+            . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
         }
         echo '</div></div></article>';
       }
@@ -512,7 +514,11 @@
     $economyHeadNames = is_array($economyHead) ? $economyHead : ($economyHead !== '' ? [$economyHead] : []);
     showSupportFunctionBlock('Ekonomikommitté', [
       'Ekonomikommittéansvarig' => $economyHeadNames,
-      'Ekonomikommittégrupp' => ['Annica Kindborg', 'Jonas Arvidson'],
+      'Ekonomikommittégrupp' => getCommitteeJsonValue(
+        getCommitteeJsonValue($groups, 'Ekonomikommitte', []),
+        'Ekonomikommittegrupp',
+        []
+      ),
     ], $peopleCatalog);
 
     showSupportFunctionBlock('Eventkommitté', [
@@ -553,7 +559,7 @@
       $roleClass = getCommitteeRoleStyleClass($role);
       $vacantClass = empty($names) ? ' rr-trainer-role-pill--vacant' : '';
       echo '<div class="rr-dance-role-item">';
-      echo '<span class="rr-dance-role-name">' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8') . '</span>';
+      echo '<span class="rr-dance-role-name">' . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . $vacantClass . '">';
       echo htmlspecialchars($names ? implode(', ', $names) : 'Vakant – saknas, rekrytering pågår', ENT_QUOTES, 'UTF-8');
       echo '</span></div>';
@@ -596,7 +602,7 @@
       foreach ($member['roles'] as $role) {
         $roleClass = getCommitteeRoleStyleClass((string) $role);
         echo '<span class="rr-trainer-role-pill rr-trainer-role-pill--' . htmlspecialchars($roleClass, ENT_QUOTES, 'UTF-8') . '">'
-          . htmlspecialchars((string) $role, ENT_QUOTES, 'UTF-8') . '</span>';
+          . htmlspecialchars(getCommitteeRoleLabel((string) $role), ENT_QUOTES, 'UTF-8') . '</span>';
       }
       echo '</div></div></article>';
     }
@@ -802,13 +808,13 @@
     }
   }
 
-  $groups = readPersonJson(__DIR__ . '/roller.json');
+  $groups = getOrganisationCommitteeGroups();
   setCommitteeUiConfig(is_array($groups['UI'] ?? null) ? $groups['UI'] : []);
   $sections = getCommitteeJsonValue($groups, 'Sektioner', []);
   $danceRoles = getCommitteeJsonValue($groups, 'Danskommitte', []);
 
   $peopleCatalog = [];
-  $board = readPersonJson(__DIR__ . '/../styrelsen/medlemmar-styrelsen.json');
+  $board = getOrganisationPeopleWithAssignments('styrelsen');
   foreach ($board as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {
@@ -818,8 +824,18 @@
       ];
     }
   }
-  $trainers = readPersonJson(__DIR__ . '/../tranare/klubbens-tranare.json');
-  foreach ($trainers['data'] ?? [] as $person) {
+  $trainers = getOrganisationPeopleWithAssignments('tranare');
+  foreach ($trainers as $person) {
+    $name = trim((string) ($person['name'] ?? ''));
+    if ($name !== '') {
+      $peopleCatalog[$name] = [
+        'image' => trim((string) ($person['image'] ?? '')),
+        'thumbnailOffsetY' => clampPersonThumbnailOffset($person['thumbnailOffsetY'] ?? 50),
+      ];
+    }
+  }
+  $committeeMembers = getOrganisationPeopleWithAssignments('kommitteer');
+  foreach ($committeeMembers as $person) {
     $name = trim((string) ($person['name'] ?? ''));
     if ($name !== '') {
       $peopleCatalog[$name] = [
