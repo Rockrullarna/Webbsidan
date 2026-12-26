@@ -2,7 +2,7 @@
   $header_title = "West Coast Swing - Kursöversikt - Danskurser";
   $header_description = "West Coast Swing (WCS) är en cool pardans med rötter i Lindy hop";
 
-  $page_updated = "2026-07-25 20:10";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/danskurser/kursoversikt/west-coast-swing";
   $page_contact_name = "Kurser";
   $page_contact_email = "kurser@rockrullarna.se";
@@ -89,13 +89,19 @@
       <section class="rr-courses-links-section" aria-labelledby="wcs-trainers-heading">
         <div class="rr-courses-links-header">
           <div>
-            <p class="rr-style-label" aria-hidden="true">Tränarteamet</p>
-            <h2 id="wcs-trainers-heading">Möt våra ledare i <em>West Coast Swing</em></h2>
+            <p class="rr-style-label" aria-hidden="true">Teamet bakom</p>
+            <h2 id="wcs-trainers-heading">Möt våra ledare inom <em>West Coast Swing</em></h2>
           </div>
         </div>
-        <div class="rr-association-note">
-          <p>Vill du veta vilka som undervisar i WCS? På tränarsidan hittar du hela teamet med bilder, roller och vilka sektioner de är aktiva i.</p>
-          <p><a class="rr-btn-inline" href="/foreningen/organisation/tranare#wcs" title="Se tränare inom West Coast Swing">Gå till WCS-tränarna</a></p>
+        <div class="rr-courses-links-grid">
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/tranare#wcs" title="Se tränare inom West Coast Swing">
+            <strong>Tränare</strong>
+            <p>Möt WCS-tränare och assistenter.</p>
+          </a>
+          <a class="rr-association-meta-item rr-association-meta-link" href="/foreningen/organisation/kommitteer#wcs-kommitte" title="Se ansvariga i WCS-kommittén">
+            <strong>Danskommitténs ansvariga</strong>
+            <p>Möt WCS-kommitténs ansvariga personer och roller.</p>
+          </a>
         </div>
       </section>
 

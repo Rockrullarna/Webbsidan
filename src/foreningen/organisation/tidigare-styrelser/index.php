@@ -25,10 +25,10 @@
           <p class="rr-style-label" aria-hidden="true">Kontakt</p>
           <h2 id="tidigare-styrelser-kontakt-heading">Nuvarande styrelse</h2>
           <div class="rr-association-meta">
-            <div class="rr-association-meta-item">
+            <a class="rr-association-meta-item rr-association-meta-link" href="mailto:styrelsen@rockrullarna.se" title="Mejla till styrelsen@rockrullarna.se">
               <strong>Gemensam e-post</strong>
-              <p><a href="mailto:styrelsen@rockrullarna.se" title="Mejla till styrelsen@rockrullarna.se">styrelsen@rockrullarna.se</a></p>
-            </div>
+              <p>styrelsen@rockrullarna.se</p>
+            </a>
           </div>
         </aside>
       </section>

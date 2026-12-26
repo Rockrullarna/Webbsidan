@@ -23,7 +23,7 @@ jobs:
       - name: Add version.txt file
         run: |
           VERSION_DateTimeTZ="$(TZ=Europe/Stockholm date +'%Y%m%d.%H%M')"
-          echo "v14.${VERSION_DateTimeTZ}" > ./src/version.txt
+          echo "v15.${VERSION_DateTimeTZ}" > ./src/version.txt
 
       - name: Deploy files
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4

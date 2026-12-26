@@ -9,16 +9,16 @@ Versionsfilen skapas i deploy-workflows:
 
 Nuvarande format:
 
-- Produktion: `v14.yyyyMMdd.hhmm`
-- Beta: `v14.yyyyMMdd.hhmm-beta`
+- Produktion: `v15.yyyyMMdd.hhmm`
+- Beta: `v15.yyyyMMdd.hhmm-beta`
 
-`14` avser webbplatsens nuvarande huvudgeneration (v14) och uppdateras bara vid byte till ny huvudgeneration.
+`15` avser webbplatsens nuvarande huvudgeneration (v15) och uppdateras bara vid byte till ny huvudgeneration.
 
 Exempel från workflow:
 
 ```yml
 - name: Add version.txt file
-  run: echo "v14.$(date +'%Y%m%d').$(date +'%H%M')" > ./src/version.txt
+  run: echo "v15.$(date +'%Y%m%d').$(date +'%H%M')" > ./src/version.txt
 ```
 
 ## Hur versionen visas på sajten

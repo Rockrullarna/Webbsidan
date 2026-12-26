@@ -12,7 +12,7 @@
   if ($versionContent === false) {
     // Misslyckades att läsa innehållet från version.txt,
     // skriver ut en hårdkodad version från nu när denna automatiska inläsning lades till
-    $page_updated = "2026-04-02 22:02"; // Hårdkodad version som används om det inte går att läsa från version.txt - uppdaterad för första version 14 av sidan, som lanseras 2026-04-02
+    $page_updated = "2026-12-20 13:37"; // Hårdkodad version som används om det inte går att läsa från version.txt - uppdaterad för första version 15 av sidan
   } else {
     // Skriver ut datum och tid från version.txt
     $versionString = $versionContent;
@@ -30,9 +30,9 @@
 
       $page_updated = $formattedDateTime; // "2026-04-02 22:02"
     } else {
-      // Visar datum/tid för senaste version v14.20260402.2202
+      // Visar datum/tid för senaste version v15.20261220.1337
       // om det inte går att läsa innehållet från version.txt
-      $page_updated = "2026-04-02 22:02";
+      $page_updated = "2026-12-20 13:37";
     }
   }
 

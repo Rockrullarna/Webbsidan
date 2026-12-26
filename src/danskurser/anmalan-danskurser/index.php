@@ -2,7 +2,7 @@
   $header_title = "Anmälan till danskurser";
   $header_description = "Här finner du anmälningslänkar till alla våra danskurser! Välkommen med din anmälan";
 
-  $page_updated = "2026-05-26 21:20";
+  $page_updated = "2026-12-20 13:37";
   $page_url = "/danskurser/anmalan-danskurser";
   $page_contact_name = "Kurser";
   $page_contact_email = "kurser@rockrullarna.se";
