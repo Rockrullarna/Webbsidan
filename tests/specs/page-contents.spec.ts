@@ -172,7 +172,7 @@ test.describe('Innehåll på sidan', () => {
     expect(fontSize).toBeLessThan(16);
   });
 
-  test('keeps the home hero full width and reveals its contents after the hero', async ({ page }) => {
+  test('shows the contents from the start beside the full-width home hero', async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto('/');
 
@@ -181,7 +181,7 @@ test.describe('Innehåll på sidan', () => {
     const toc = main.locator('.rr-page-toc');
 
     await expect(main).toHaveClass(/rr-page-toc-home/);
-    await expect(toc).toHaveCSS('visibility', 'hidden');
+    await expect(toc).toHaveCSS('visibility', 'visible');
 
     const mainBounds = await main.boundingBox();
     const heroBounds = await hero.boundingBox();
@@ -193,5 +193,24 @@ test.describe('Innehåll på sidan', () => {
 
     await page.locator('#intro-heading').evaluate((heading) => heading.scrollIntoView());
     expect((await toc.boundingBox())?.y).toBe(tocTopBeforeScroll);
+  });
+
+  test('fades the home contents out above the hero and back in below it', async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 400 });
+    await page.goto('/');
+
+    const toc = page.locator('#ContentStart .rr-page-toc');
+
+    await expect(toc).toHaveCSS('visibility', 'hidden');
+    const transitionDurations = await toc.evaluate((element) => getComputedStyle(element).transitionDuration);
+    expect(transitionDurations.split(',').some((duration) => Number.parseFloat(duration) > 0)).toBe(true);
+
+    await page.evaluate(() => window.scrollTo(0, 300));
+    await expect(toc).toHaveCSS('visibility', 'visible');
+    await expect(toc).toHaveCSS('opacity', '1');
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(toc).toHaveCSS('visibility', 'hidden');
+    await expect(toc).toHaveCSS('opacity', '0');
   });
 });

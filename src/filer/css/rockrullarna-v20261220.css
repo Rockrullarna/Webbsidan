@@ -237,9 +237,28 @@ main[id="ContentStart"] h4 {
   }
 }
 
+main#ContentStart.rr-page-toc-home > .rr-page-toc {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease;
+}
+
 main#ContentStart.rr-page-toc-home:not(.rr-page-toc-visible) > .rr-page-toc {
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+main#ContentStart.rr-page-toc-home.rr-page-toc-visible > .rr-page-toc {
+  pointer-events: auto;
+  transition: opacity 0.25s ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main#ContentStart.rr-page-toc-home > .rr-page-toc {
+    transition: none;
+  }
 }
 /* #endregion Base Layout */
 

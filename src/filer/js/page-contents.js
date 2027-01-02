@@ -209,9 +209,7 @@
       return;
     }
 
-    var navbar = document.querySelector('.navbar.fixed-top');
-    var threshold = (navbar ? navbar.getBoundingClientRect().height : 0) + 16;
-    var isPastHero = pageHero.getBoundingClientRect().bottom <= threshold;
+    var isPastHero = pageHero.getBoundingClientRect().bottom <= window.innerHeight;
 
     main.classList.toggle('rr-page-toc-visible', isPastHero);
   }
