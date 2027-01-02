@@ -84,12 +84,14 @@ main[id="ContentStart"] h4 {
   border: 1px solid var(--b-border);
   border-radius: 0.75rem;
   background: var(--b-surface);
+  font-size: 0.9rem;
 }
 
 .rr-page-toc summary {
   color: var(--b-accent-strong);
   cursor: pointer;
   font-weight: 700;
+  font-size: 0.95rem;
 }
 
 .rr-page-toc nav {
@@ -118,20 +120,25 @@ main[id="ContentStart"] h4 {
   font-weight: 700;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1279.98px) {
   .rr-page-toc {
     position: fixed;
     z-index: 1040;
-    right: 1rem;
-    bottom: 1rem;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
     width: auto;
     max-width: calc(100vw - 2rem);
-    max-height: calc(100vh - 2rem);
+    max-height: min(65vh, 32rem);
     margin: 0;
     padding: 0;
     overflow-y: auto;
     border-radius: 0.9rem;
     box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+  }
+
+  .rr-page-toc[open] {
+    max-height: min(65vh, 32rem);
+    max-height: min(65dvh, 32rem);
   }
 
   .rr-page-toc summary {
@@ -191,6 +198,34 @@ main[id="ContentStart"] h4 {
 
   .rr-page-toc nav {
     margin-top: 0.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  main#ContentStart.rr-page-toc-layout {
+    max-width: 92rem;
+    padding-right: 21rem;
+  }
+
+  .rr-page-toc {
+    position: fixed;
+    z-index: 1040;
+    top: calc(var(--rr-fixed-nav-offset) + 1rem);
+    right: 1rem;
+    width: clamp(14rem, 16vw, 18rem);
+    max-height: calc(100vh - var(--rr-fixed-nav-offset) - 2rem);
+    max-height: calc(100dvh - var(--rr-fixed-nav-offset) - 2rem);
+    margin: 0;
+    padding: 0.75rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+  }
+
+  .rr-page-toc .rr-page-toc-link {
+    padding: 0.2rem 0.3rem;
+    font-size: 0.85rem;
+    line-height: 1.35;
   }
 }
 /* #endregion Base Layout */

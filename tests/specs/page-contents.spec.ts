@@ -122,4 +122,43 @@ test.describe('Innehåll på sidan', () => {
     await summary.click();
     await expect(toc).not.toHaveAttribute('open', '');
   });
+
+  test('uses the collapsible contents control on a portrait tablet', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 1024 });
+    await page.goto('/kontakt/');
+
+    const toc = page.locator('.rr-page-toc');
+
+    await expect(toc).not.toHaveAttribute('open', '');
+    await expect(toc).toHaveCSS('position', 'fixed');
+    await toc.locator('summary').click();
+    await expect(toc).toHaveAttribute('open', '');
+  });
+
+  test('keeps the compact contents sidebar at the right on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 1000 });
+    await page.goto('/kontakt/');
+
+    const toc = page.locator('.rr-page-toc');
+    const main = page.locator('#ContentStart');
+
+    await expect(toc).toHaveAttribute('open', '');
+    await expect(toc).toHaveCSS('position', 'fixed');
+    await expect(toc).toHaveCSS('right', '16px');
+    await expect(main).toHaveClass(/rr-page-toc-layout/);
+
+    const contentBounds = await main.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      const paddingRight = Number.parseFloat(getComputedStyle(element).paddingRight);
+      return { width: bounds.width, contentRight: bounds.right - paddingRight };
+    });
+    const tocLeft = await toc.evaluate((element) => element.getBoundingClientRect().left);
+    const fontSize = Number.parseFloat(
+      await toc.locator('.rr-page-toc-link').first().evaluate((element) => getComputedStyle(element).fontSize),
+    );
+
+    expect(contentBounds.width).toBeGreaterThan(1320);
+    expect(contentBounds.contentRight).toBeLessThan(tocLeft);
+    expect(fontSize).toBeLessThan(16);
+  });
 });

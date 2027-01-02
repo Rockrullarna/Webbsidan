@@ -133,7 +133,7 @@
 
   var details = document.createElement('details');
   details.className = 'rr-page-toc';
-  details.open = window.matchMedia('(min-width: 768px)').matches;
+  details.open = window.matchMedia('(min-width: 1280px)').matches;
 
   var summary = document.createElement('summary');
   summary.textContent = 'Innehåll på sidan';
@@ -202,8 +202,9 @@
   nav.appendChild(rootList);
   details.appendChild(nav);
   main.insertBefore(details, main.firstChild);
+  main.classList.add('rr-page-toc-layout');
 
-  var desktop = window.matchMedia('(min-width: 768px)');
+  var desktop = window.matchMedia('(min-width: 1280px)');
   desktop.addEventListener('change', function (event) {
     details.open = event.matches;
   });
