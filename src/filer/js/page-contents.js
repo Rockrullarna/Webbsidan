@@ -88,7 +88,17 @@
     return headingCopy.textContent.replace(/\s+/g, ' ').trim();
   }
 
-  var headings = Array.from(main.querySelectorAll('h1, h2, h3, h4'))
+  var allHeadings = Array.from(main.querySelectorAll('h1, h2, h3, h4'));
+  var firstH1 = allHeadings.find(function (heading) {
+    return heading.tagName === 'H1';
+  });
+  var headings = allHeadings
+    .filter(function (heading) {
+      return heading !== firstH1;
+    })
+    .filter(function (heading) {
+      return !heading.matches('.rr-trainer-name, .rr-board-name');
+    })
     .filter(function (heading) {
       return getHeadingText(heading) !== '';
     });
@@ -134,10 +144,29 @@
 
   var rootList = document.createElement('ol');
   var headingStack = [];
+  var headingNumbers = [0, 0, 0];
 
   headings.forEach(function (heading, index) {
     var level = Number(heading.tagName.substring(1));
     var id = createHeadingId(heading, index);
+    var numberingLevel = level - 2;
+    var numbering = [];
+
+    if (numberingLevel >= 0 && numberingLevel < headingNumbers.length) {
+      for (var currentLevel = 0; currentLevel <= numberingLevel; currentLevel += 1) {
+        if (headingNumbers[currentLevel] === 0) {
+          headingNumbers[currentLevel] = 1;
+        } else if (currentLevel === numberingLevel) {
+          headingNumbers[currentLevel] += 1;
+        }
+
+        numbering.push(headingNumbers[currentLevel]);
+      }
+
+      for (var resetLevel = numberingLevel + 1; resetLevel < headingNumbers.length; resetLevel += 1) {
+        headingNumbers[resetLevel] = 0;
+      }
+    }
 
     while (headingStack.length > 0 && headingStack[headingStack.length - 1].level >= level) {
       headingStack.pop();
@@ -163,7 +192,7 @@
     link.className = 'rr-page-toc-link';
     link.href = '#' + encodeURIComponent(id);
     link.dataset.headingId = id;
-    link.textContent = headingLabels[index];
+    link.textContent = (numbering.length > 0 ? numbering.join('.') + '. ' : '') + headingLabels[index];
 
     listItem.appendChild(link);
     currentList.appendChild(listItem);

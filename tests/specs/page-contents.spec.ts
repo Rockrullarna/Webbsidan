@@ -8,11 +8,14 @@ test.describe('Innehåll på sidan', () => {
     const toc = page.locator('.rr-page-toc');
     const headings = page.locator('#ContentStart h1, #ContentStart h2, #ContentStart h3, #ContentStart h4');
     const links = toc.locator('.rr-page-toc-link');
+    const headingCount = await headings.count();
+    const firstH1Count = await page.locator('#ContentStart h1').count();
+    const personNameHeadingCount = await page.locator('#ContentStart .rr-trainer-name, #ContentStart .rr-board-name').count();
 
     await expect(toc).toHaveAttribute('open', '');
     await expect(toc.locator('nav')).toHaveAttribute('aria-label', 'Innehåll på sidan');
-    await expect(links).toHaveCount(await headings.count());
-    await expect(toc.locator('ol ol')).toHaveCount(2);
+    await expect(links).toHaveCount(headingCount - Math.min(firstH1Count, 1) - personNameHeadingCount);
+    await expect(toc.locator('ol ol')).toHaveCount(1);
 
     const targetLink = links.filter({ hasText: 'Vanliga frågor först' });
     await targetLink.click();
@@ -49,12 +52,14 @@ test.describe('Innehåll på sidan', () => {
     const headings = page.locator('#ContentStart h1, #ContentStart h2, #ContentStart h3, #ContentStart h4');
     const levelFourHeadings = page.locator('#ContentStart h4');
     const links = page.locator('.rr-page-toc-link');
+    const personNameHeadings = page.locator('#ContentStart .rr-trainer-name, #ContentStart .rr-board-name');
 
     await expect(levelFourHeadings).not.toHaveCount(0);
-    await expect(links).toHaveCount(await headings.count());
+    await expect(links).toHaveCount(await headings.count() - 1 - await personNameHeadings.count());
 
-    const firstLevelFourHeading = (await levelFourHeadings.first().innerText()).trim();
-    await expect(links.filter({ hasText: firstLevelFourHeading })).toHaveCount(1);
+    for (const heading of await personNameHeadings.all()) {
+      await expect(links.filter({ hasText: (await heading.innerText()).trim() })).toHaveCount(0);
+    }
   });
 
   test('uses the existing contents list and scroll-spy on curated pages', async ({ page }) => {
@@ -75,18 +80,46 @@ test.describe('Innehåll på sidan', () => {
     await page.goto('/');
     await page.setContent(`
       <main id="ContentStart">
-        <h1>Top-level section</h1>
+        <h1>Page title</h1>
+        <h2>First section</h2>
+        <h4 class="rr-trainer-name">Trainer name</h4>
+        <h3>First subsection</h3>
+        <h3>Second subsection</h3>
+        <h4>Nested detail</h4>
+        <h2>Second section</h2>
         <h3>Deep subsection</h3>
-        <h2>Next subsection</h2>
+        <h4 class="rr-board-name">Board member name</h4>
       </main>
     `);
     await page.addScriptTag({ url: '/filer/js/page-contents.js' });
 
-    const rootSection = page.locator('.rr-page-toc > nav > ol > li');
-    const subsections = rootSection.locator(':scope > ol > li');
+    const links = page.locator('.rr-page-toc-link');
 
-    await expect(subsections).toHaveCount(2);
-    await expect(subsections.nth(0).locator('a')).toHaveText('Deep subsection');
-    await expect(subsections.nth(1).locator('a')).toHaveText('Next subsection');
+    await expect(links).toHaveText([
+      '1. First section',
+      '1.1. First subsection',
+      '1.2. Second subsection',
+      '1.2.1. Nested detail',
+      '2. Second section',
+      '2.1. Deep subsection',
+    ]);
+    await expect(links.filter({ hasText: 'Page title' })).toHaveCount(0);
+    await expect(links.filter({ hasText: 'Trainer name' })).toHaveCount(0);
+    await expect(links.filter({ hasText: 'Board member name' })).toHaveCount(0);
+  });
+
+  test('shows a fixed, collapsible contents control on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/kontakt/');
+
+    const toc = page.locator('.rr-page-toc');
+    const summary = toc.locator('summary');
+
+    await expect(toc).not.toHaveAttribute('open', '');
+    await expect(toc).toHaveCSS('position', 'fixed');
+    await summary.click();
+    await expect(toc).toHaveAttribute('open', '');
+    await summary.click();
+    await expect(toc).not.toHaveAttribute('open', '');
   });
 });

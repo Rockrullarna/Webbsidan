@@ -99,6 +99,7 @@ main[id="ContentStart"] h4 {
 .rr-page-toc ol {
   margin: 0;
   padding-left: 1.25rem;
+  list-style: none;
 }
 
 .rr-page-toc li {
@@ -119,9 +120,77 @@ main[id="ContentStart"] h4 {
 
 @media (max-width: 767.98px) {
   .rr-page-toc {
-    float: none;
-    width: 100%;
-    margin: 0.5rem 0 1.5rem;
+    position: fixed;
+    z-index: 1040;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border-radius: 0.9rem;
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+  }
+
+  .rr-page-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+  }
+
+  .rr-page-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rr-page-toc:not([open]) {
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .rr-page-toc:not([open]) summary {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--b-border);
+    border-radius: 999px;
+    background: var(--b-surface);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+  }
+
+  .rr-page-toc[open] {
+    width: min(42rem, calc(100vw - 2rem));
+    padding: 0.75rem;
+    background: var(--b-surface);
+    overscroll-behavior: contain;
+  }
+
+  .rr-page-toc[open] summary {
+    position: sticky;
+    top: -0.75rem;
+    z-index: 1;
+    padding: 0.25rem 0.5rem 0.75rem;
+    border-bottom: 2px solid var(--b-accent);
+    background: var(--b-surface);
+  }
+
+  .rr-page-toc[open] summary::after {
+    content: "×";
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--b-text) 8%, transparent);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .rr-page-toc nav {
+    margin-top: 0.5rem;
   }
 }
 /* #endregion Base Layout */
