@@ -123,7 +123,7 @@ main[id="ContentStart"] h4 {
 @media (max-width: 1279.98px) {
   .rr-page-toc {
     position: fixed;
-    z-index: 1040;
+    z-index: 1020;
     right: max(1rem, env(safe-area-inset-right));
     bottom: max(1rem, env(safe-area-inset-bottom));
     width: auto;
@@ -209,7 +209,7 @@ main[id="ContentStart"] h4 {
 
   .rr-page-toc {
     position: fixed;
-    z-index: 1040;
+    z-index: 1020;
     top: calc(var(--rr-fixed-nav-offset) + 1rem);
     right: 1rem;
     width: clamp(14rem, 16vw, 18rem);

@@ -65,9 +65,11 @@ test.describe('Innehåll på sidan', () => {
     await page.goto('/foreningen/organisation/kommitteer/');
 
     const existingToc = page.locator('.rr-committee-toc');
+    const pageToc = page.locator('.rr-page-toc');
 
     await expect(existingToc).toBeVisible();
-    await expect(page.locator('.rr-page-toc')).toHaveCount(0);
+    await expect(pageToc).toBeVisible();
+    await expect(pageToc.locator('.rr-page-toc-link').first()).toHaveText('Kommittéer');
     await expect(existingToc.locator('a[aria-current="location"]')).toHaveCount(1);
 
     const nextLink = existingToc.locator('a[href^="#"]').nth(1);
@@ -146,6 +148,14 @@ test.describe('Innehåll på sidan', () => {
     await expect(toc).toHaveCSS('right', '16px');
     await expect(main).toHaveClass(/rr-page-toc-layout/);
 
+    const navbarZIndex = Number.parseInt(
+      await page.locator('.navbar.fixed-top').evaluate((element) => getComputedStyle(element).zIndex),
+      10,
+    );
+    const tocZIndex = Number.parseInt(
+      await toc.evaluate((element) => getComputedStyle(element).zIndex),
+      10,
+    );
     const contentBounds = await main.evaluate((element) => {
       const bounds = element.getBoundingClientRect();
       const paddingRight = Number.parseFloat(getComputedStyle(element).paddingRight);
@@ -156,6 +166,7 @@ test.describe('Innehåll på sidan', () => {
       await toc.locator('.rr-page-toc-link').first().evaluate((element) => getComputedStyle(element).fontSize),
     );
 
+    expect(navbarZIndex).toBeGreaterThan(tocZIndex);
     expect(contentBounds.width).toBeGreaterThan(1320);
     expect(contentBounds.contentRight).toBeLessThan(tocLeft);
     expect(fontSize).toBeLessThan(16);

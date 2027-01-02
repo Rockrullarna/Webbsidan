@@ -23,10 +23,6 @@
       })
       .filter(Boolean);
 
-    if (existingLinks.length === 0) {
-      return;
-    }
-
     function updateExistingContentsActiveLink() {
       var navbar = document.querySelector('.navbar.fixed-top');
       var threshold = (navbar ? navbar.getBoundingClientRect().height : 0) + 80;
@@ -71,7 +67,6 @@
     }, { passive: true });
 
     updateExistingContentsActiveLink();
-    return;
   }
 
   if (main.querySelector('#navbar-scrollspy')) {
