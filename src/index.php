@@ -434,7 +434,7 @@
           <div class="rr-calendar-card">
             <div>
               <p class="rr-style-label" aria-hidden="true">Schema i danssalarna</p>
-              <h2 id="aktiviteter-heading">Aktivitetskalender</h2>
+              <h2 id="aktivitetskalender-heading">Aktivitetskalender</h2>
             </div>
             <p class="rr-calendar-intro">
               Här hittar du våra kommande aktiviteter, kursstarter och socialdanser från <a href="/aktivitetskalender" title="Gå till aktivitetskalendern">aktivitetskalendern</a>.

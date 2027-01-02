@@ -208,6 +208,8 @@ test.describe('Innehåll på sidan', () => {
     const toc = main.locator('.rr-page-toc');
 
     await expect(main).toHaveClass(/rr-page-toc-home/);
+    await expect(page.locator('#aktiviteter-heading')).toHaveCount(1);
+    await expect(page.locator('#aktivitetskalender-heading')).toHaveCount(1);
     await expect(toc).toHaveCSS('visibility', 'hidden');
 
     const mainBounds = await main.boundingBox();
