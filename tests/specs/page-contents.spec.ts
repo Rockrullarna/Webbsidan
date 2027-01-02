@@ -9,13 +9,12 @@ test.describe('Innehåll på sidan', () => {
     const headings = page.locator('#ContentStart h1, #ContentStart h2, #ContentStart h3, #ContentStart h4');
     const links = toc.locator('.rr-page-toc-link');
     const headingCount = await headings.count();
-    const firstH1Count = await page.locator('#ContentStart h1').count();
     const personNameHeadingCount = await page.locator('#ContentStart .rr-trainer-name, #ContentStart .rr-board-name').count();
 
     await expect(toc).toHaveAttribute('open', '');
     await expect(toc.locator('nav')).toHaveAttribute('aria-label', 'Innehåll på sidan');
-    await expect(links).toHaveCount(headingCount - Math.min(firstH1Count, 1) - personNameHeadingCount);
-    await expect(toc.locator('ol ol')).toHaveCount(1);
+    await expect(links).toHaveCount(headingCount - personNameHeadingCount);
+    await expect(toc.locator('ol ol')).toHaveCount(2);
 
     const targetLink = links.filter({ hasText: 'Vanliga frågor först' });
     await targetLink.click();
@@ -55,7 +54,7 @@ test.describe('Innehåll på sidan', () => {
     const personNameHeadings = page.locator('#ContentStart .rr-trainer-name, #ContentStart .rr-board-name');
 
     await expect(levelFourHeadings).not.toHaveCount(0);
-    await expect(links).toHaveCount(await headings.count() - 1 - await personNameHeadings.count());
+    await expect(links).toHaveCount(await headings.count() - await personNameHeadings.count());
 
     for (const heading of await personNameHeadings.all()) {
       await expect(links.filter({ hasText: (await heading.innerText()).trim() })).toHaveCount(0);
@@ -96,6 +95,7 @@ test.describe('Innehåll på sidan', () => {
     const links = page.locator('.rr-page-toc-link');
 
     await expect(links).toHaveText([
+      'Page title',
       '1. First section',
       '1.1. First subsection',
       '1.2. Second subsection',
@@ -103,7 +103,6 @@ test.describe('Innehåll på sidan', () => {
       '2. Second section',
       '2.1. Deep subsection',
     ]);
-    await expect(links.filter({ hasText: 'Page title' })).toHaveCount(0);
     await expect(links.filter({ hasText: 'Trainer name' })).toHaveCount(0);
     await expect(links.filter({ hasText: 'Board member name' })).toHaveCount(0);
   });

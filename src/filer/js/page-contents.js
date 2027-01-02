@@ -89,13 +89,7 @@
   }
 
   var allHeadings = Array.from(main.querySelectorAll('h1, h2, h3, h4'));
-  var firstH1 = allHeadings.find(function (heading) {
-    return heading.tagName === 'H1';
-  });
   var headings = allHeadings
-    .filter(function (heading) {
-      return heading !== firstH1;
-    })
     .filter(function (heading) {
       return !heading.matches('.rr-trainer-name, .rr-board-name');
     })
