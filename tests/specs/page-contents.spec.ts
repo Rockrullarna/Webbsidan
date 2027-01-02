@@ -171,4 +171,27 @@ test.describe('Innehåll på sidan', () => {
     expect(contentBounds.contentRight).toBeLessThan(tocLeft);
     expect(fontSize).toBeLessThan(16);
   });
+
+  test('keeps the home hero full width and reveals its contents after the hero', async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 1000 });
+    await page.goto('/');
+
+    const main = page.locator('#ContentStart');
+    const hero = main.locator('.rr-hero');
+    const toc = main.locator('.rr-page-toc');
+
+    await expect(main).toHaveClass(/rr-page-toc-home/);
+    await expect(toc).toHaveCSS('visibility', 'hidden');
+
+    const mainBounds = await main.boundingBox();
+    const heroBounds = await hero.boundingBox();
+    expect(heroBounds?.width).toBeGreaterThan((mainBounds?.width ?? 0) - 40);
+
+    await page.locator('#dansstilar-heading').evaluate((heading) => heading.scrollIntoView());
+    await expect(toc).toHaveCSS('visibility', 'visible');
+    const tocTopBeforeScroll = (await toc.boundingBox())?.y;
+
+    await page.locator('#intro-heading').evaluate((heading) => heading.scrollIntoView());
+    expect((await toc.boundingBox())?.y).toBe(tocTopBeforeScroll);
+  });
 });

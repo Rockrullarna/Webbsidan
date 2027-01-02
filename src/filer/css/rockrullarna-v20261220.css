@@ -207,6 +207,14 @@ main[id="ContentStart"] h4 {
     padding-right: 21rem;
   }
 
+  main#ContentStart.rr-page-toc-layout.rr-page-toc-home {
+    padding-right: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+  }
+
+  main#ContentStart.rr-page-toc-layout.rr-page-toc-home > :not(.rr-hero):not(.rr-page-toc) {
+    margin-right: 21rem;
+  }
+
   .rr-page-toc {
     position: fixed;
     z-index: 1020;
@@ -227,6 +235,11 @@ main[id="ContentStart"] h4 {
     font-size: 0.85rem;
     line-height: 1.35;
   }
+}
+
+main#ContentStart.rr-page-toc-home:not(.rr-page-toc-visible) > .rr-page-toc {
+  visibility: hidden;
+  pointer-events: none;
 }
 /* #endregion Base Layout */
 

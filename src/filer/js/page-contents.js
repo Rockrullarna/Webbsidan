@@ -193,12 +193,32 @@
   main.insertBefore(details, main.firstChild);
   main.classList.add('rr-page-toc-layout');
 
+  var pageHero = main.querySelector('.rr-hero');
+
+  if (pageHero) {
+    main.classList.add('rr-page-toc-home');
+  }
+
   var desktop = window.matchMedia('(min-width: 1280px)');
   desktop.addEventListener('change', function (event) {
     details.open = event.matches;
   });
 
+  function updatePageTocVisibility() {
+    if (!pageHero) {
+      return;
+    }
+
+    var navbar = document.querySelector('.navbar.fixed-top');
+    var threshold = (navbar ? navbar.getBoundingClientRect().height : 0) + 16;
+    var isPastHero = pageHero.getBoundingClientRect().bottom <= threshold;
+
+    main.classList.toggle('rr-page-toc-visible', isPastHero);
+  }
+
   function updateActiveHeading() {
+    updatePageTocVisibility();
+
     var navbar = document.querySelector('.navbar.fixed-top');
     var threshold = (navbar ? navbar.getBoundingClientRect().height : 0) + 32;
     var currentHeading = headings[0];
@@ -240,6 +260,7 @@
       updateScheduled = true;
     }
   }, { passive: true });
+  window.addEventListener('resize', updatePageTocVisibility, { passive: true });
 
   nav.addEventListener('click', function (event) {
     var link = event.target.closest('.rr-page-toc-link');
