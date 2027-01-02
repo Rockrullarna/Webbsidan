@@ -97,12 +97,10 @@
     return;
   }
 
-  function createHeadingId(heading, index) {
-    if (heading.id) {
-      return heading.id;
-    }
+  var usedHeadingIds = new Set();
 
-    var baseId = headingLabels[index]
+  function createHeadingId(heading, index) {
+    var baseId = heading.id || headingLabels[index]
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
@@ -111,12 +109,16 @@
     var id = baseId;
     var suffix = 2;
 
-    while (document.getElementById(id) && document.getElementById(id) !== heading) {
+    while (usedHeadingIds.has(id) || (document.getElementById(id) && document.getElementById(id) !== heading)) {
       id = baseId + '-' + suffix;
       suffix += 1;
     }
 
-    heading.id = id;
+    if (heading.id !== id) {
+      heading.id = id;
+    }
+
+    usedHeadingIds.add(id);
     return id;
   }
 
@@ -209,7 +211,7 @@
       return;
     }
 
-    var isPastHero = pageHero.getBoundingClientRect().bottom <= window.innerHeight;
+    var isPastHero = !desktop.matches || window.scrollY > 700;
 
     main.classList.toggle('rr-page-toc-visible', isPastHero);
   }

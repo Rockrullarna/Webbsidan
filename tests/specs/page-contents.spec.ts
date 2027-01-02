@@ -109,6 +109,33 @@ test.describe('Innehåll på sidan', () => {
     await expect(links.filter({ hasText: 'Board member name' })).toHaveCount(0);
   });
 
+  test('keeps headings with duplicate IDs as separate active links', async ({ page }) => {
+    await page.goto('/');
+    await page.setContent(`
+      <main id="ContentStart">
+        <h1>Page title</h1>
+        <h2 id="shared-heading">First section</h2>
+        <div style="height: 900px"></div>
+        <h2 id="shared-heading">Second section</h2>
+      </main>
+    `);
+    await page.addScriptTag({ url: '/filer/js/page-contents.js' });
+
+    const links = page.locator('.rr-page-toc-link');
+
+    await expect(links).toHaveText([
+      'Page title',
+      '1. First section',
+      '2. Second section',
+    ]);
+    await expect(links.nth(1)).toHaveAttribute('href', '#shared-heading');
+    await expect(links.nth(2)).toHaveAttribute('href', '#shared-heading-2');
+
+    await page.locator('#shared-heading').evaluate((heading) => heading.scrollIntoView({ block: 'start' }));
+    await expect(links.nth(1)).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.rr-page-toc-link[aria-current="location"]')).toHaveCount(1);
+  });
+
   test('shows a fixed, collapsible contents control on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/kontakt/');
@@ -172,7 +199,7 @@ test.describe('Innehåll på sidan', () => {
     expect(fontSize).toBeLessThan(16);
   });
 
-  test('shows the contents from the start beside the full-width home hero', async ({ page }) => {
+  test('shows the contents after a short desktop scroll and keeps the hero full width', async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 1000 });
     await page.goto('/');
 
@@ -181,11 +208,14 @@ test.describe('Innehåll på sidan', () => {
     const toc = main.locator('.rr-page-toc');
 
     await expect(main).toHaveClass(/rr-page-toc-home/);
-    await expect(toc).toHaveCSS('visibility', 'visible');
+    await expect(toc).toHaveCSS('visibility', 'hidden');
 
     const mainBounds = await main.boundingBox();
     const heroBounds = await hero.boundingBox();
     expect(heroBounds?.width).toBeGreaterThan((mainBounds?.width ?? 0) - 40);
+
+    await page.evaluate(() => window.scrollTo(0, 750));
+    await expect(toc).toHaveCSS('visibility', 'visible');
 
     await page.locator('#dansstilar-heading').evaluate((heading) => heading.scrollIntoView());
     await expect(toc).toHaveCSS('visibility', 'visible');
@@ -205,7 +235,7 @@ test.describe('Innehåll på sidan', () => {
     const transitionDurations = await toc.evaluate((element) => getComputedStyle(element).transitionDuration);
     expect(transitionDurations.split(',').some((duration) => Number.parseFloat(duration) > 0)).toBe(true);
 
-    await page.evaluate(() => window.scrollTo(0, 300));
+    await page.evaluate(() => window.scrollTo(0, 750));
     await expect(toc).toHaveCSS('visibility', 'visible');
     await expect(toc).toHaveCSS('opacity', '1');
 
